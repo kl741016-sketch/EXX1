@@ -1,0 +1,4 @@
+0x0            0x100010000    	2024-07-16 11:06:05	T2X99002424A	init FW Ctrl Version
+0x100010000    0x300000000    	2024-07-23 11:41:10	T2X99002424A	update FW control version to 03.00.00 for t_7602
+0x300000000    0x300000001    	2024-07-23 12:07:26	T2X99002424A	update FW Control Version to align fw sub version 76021:03.00.01
+0x300000001    0x500000002    	2025-05-07 15:56:26	amoslin-System-Product-Name	Update for RD0D, and based on 76V7

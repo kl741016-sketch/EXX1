@@ -1,0 +1,52 @@
+# **********************************************************
+# (c) Copyright Kioxia Corporation 2023 All Rights Reserved.
+# Confidential.
+# **********************************************************
+################################################################################
+################################################################################
+#                             SysInfo Map                                      #
+################################################################################
+################################################################################
+
+# Rules:
+# Main area must stay at top, then following the body area
+# Structure must be uppercase
+# Tag length must be 4
+
+# Structure     Name            SubHeaderName       NandTbl     Total_size    Read    Write    Tag
+# MAIN #
+HEADER          Header          Header              MAIN        4k            TRUE    TRUE     SYIN
+MISC            MiscData        Misc                MAIN        24k           TRUE    TRUE     MISC
+PLSTCNT         PlistCnt        PlistCnt            MAIN        4k            TRUE    TRUE     PLST
+MPINFO          MPInfo          MPInfo              MAIN        4k            TRUE    TRUE     MPIN
+NVME            NVMeData        NVMe                MAIN        32k           TRUE    TRUE     NVMe
+LOGINFO         LogInfo         NVMeLog             MAIN        64k           TRUE    TRUE     LOGI
+#AGING           AgingData       Aging               MAIN        32k           TRUE    TRUE     AGIN
+#GLIST           GList           GList               MAIN        32k           TRUE    TRUE     GLST
+#UNCT            Unct            UncTable            MAIN        16k           TRUE    TRUE     UNCT
+NVEC            NVEC            NVEC                MAIN        4k            TRUE    TRUE     NVEC
+FTL             FtlData         FTL                 MAIN        32k           TRUE    FALSE    FTLT
+#ECNT            ECnt            ECnt                MAIN        32k           TRUE    TRUE     ECNT
+FDE             FdeData         Fde                 MAIN        4k            FALSE   FALSE    FDET
+TCG             TcgData         TcgData             MAIN        40k           TRUE    TRUE     TCGT
+PLMTMGR         PlmtMgr         PlmtMgr             MAIN        52k           TRUE    TRUE     PLMT
+VPINFONM        VpInfoNM        VpInfoNM            MAIN        10k           TRUE    TRUE     VPNM
+PARITYPU        ParityPu        ParityPu            MAIN        4k            TRUE    TRUE     RAPU
+DIRECTIVE       Directive       Directive           MAIN        4k            TRUE    TRUE     DRTV
+UNCTBL          UncTable        UncTable            MAIN        20k           TRUE    TRUE     UNCT
+TLCBADBLK       TlcBadBlk       TlcBadBlk           MAIN        8k            FALSE   FALSE    BBLK
+
+# BODY #
+PLIST           PList1          PList1              PLIST       256k          TRUE    FALSE    PLT1
+PLIST           PList2          PList2              PLIST       256k          TRUE    FALSE    PLT2
+PURUPLBMP       PuRuPlBmp       PuRuPlBmp           PURUPLBMP   256k          TRUE    FALSE    PRBT
+PELS            PersEvtLog      Pselog              PSTELOG     1536k         TRUE    FALSE    PELS
+#AGERRINFO       AgingEI         AgingEI             AGINGEI     6m            TRUE    TRUE     AGEI
+SECURITY        Security        Security            SECURITY    128k          FALSE   FALSE    SECY
+FIRMWARE        Firmware        Firmware            FIRMWARE    8m            FALSE   FALSE    FIRM
+RUNODE          RuNodeList      RuNodeList          RUNODE      8m            FALSE   FALSE    RUND
+RUMGRVAC        RuMgrVac        RuMgrVac            RUVAC       2m            FALSE   FALSE    RVAC
+TRIMESN         TrimEsn         TrimEsn             TRIMESN     2m            FALSE   FALSE    TRIM
+PUMGR           PuMgr           PuMgr               PUMGR       128k          TRUE    TRUE     PUMG
+TELEMETRY       Telemetry       Telemetry           TLELMTY     256k          TRUE    TRUE     TELE
+

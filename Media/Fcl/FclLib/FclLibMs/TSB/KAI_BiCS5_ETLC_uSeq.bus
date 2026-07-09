@@ -1,0 +1,353 @@
+// =================================================================================
+//
+//  Copyright (C) 2022 Marvell International Ltd.
+//  All rights reserved.
+//
+//  This  file contains information that is confidential and proprietary to Marvell
+//  International Ltd.  Commercial  use of this code is subject to licensing terms
+//  and  is permitted only on semiconductor devices manufactured by or on behalf of
+//  Marvell International Ltd or its affiliates.  Distribution  subject to written
+//  consent from Marvell International Ltd.
+//
+// =================================================================================
+//       = C O M P A N Y      P R O P R I E T A R Y      M A T E R I A L =
+// =================================================================================
+
+// =================================================================================
+//!
+//! @file KAI_BiCS5_uSeq.bus
+//! @brief  Operation Memory for Kioxia BiCS5 NAND
+//! @remark This file uses #define. Please add "-p" at compile. For example: fctc -p -hex microcode.usl
+//!
+// =================================================================================
+// Timing Defines
+#define tADL                 301  // W/O I/F: 300, W I/F: 301
+#define tCS                  027  // W/O I/F: 020, W I/F: 027 ******
+#define tCS2                 031  // W/O I/F: 030, W I/F: 031
+#define tWHR                 121  // W/O I/F: 120, W I/F: 121
+#define tWHR2                620  // W/O I/F: 300, W I/F: 620 ******
+#define tWHRT                620  // W/O I/F: 125, W I/F: 620
+#define tRPRE                016  // W/O I/F: 015, W I/F: 016
+#define tRPRE2               031  // W/O I/F: 030, W I/F: 031
+#define tRPP                 050  // W/O I/F: 030, W I/F: 050 No use
+#define tRPST                045  // W/O I/F: 030, W I/F: 045 ******
+#define tRPSTH               046  // W/O I/F: 030, W I/F: 046 ******
+#define tWPRE                016  // W/O I/F: 015, W I/F: 016
+#define tWPRE2               031  // W/O I/F: 025, W I/F: 031 ******
+#define tWPST                017  // W/O I/F: 007, W I/F: 017 ******
+#define tWPST2               017  // W/O I/F: 025, W I/F: 017
+#define tWPSTH               046  // W/O I/F: 025, W I/F: 046
+#define tCWAW                301  // W/O I/F: 300, W I/F: 301
+#define tWB                  110  // W/O I/F: 100, W I/F: 110
+#define tRR                  006  // W/O I/F: 005, W I/F: 006
+#define tCOH                 005
+#define tWPSTT               101
+#define tFEATWT              300  // No Busy Time Setting for set Feature Doc, Need Waiting time:120ns
+
+// Miscellaneous
+#define tIDLE                015
+#define tIDLE0               015
+#define tRDRST_H             007
+#define tRDRST_L             031
+#define tTESTMODE_IDLE       500
+
+
+#define CEn         CE          // inverse
+#define WPn         WP          // inverse
+#define WEn         WE          // inverse
+
+// BCT - Bus Control Type  (0-Deterministic, 1-Non-deterministic)
+// CES - CE Mapping Table Select
+// DR  - Data Rate (DDR/SDR)
+// ODT - Controller On-Die Termination Enable
+// PT  - Pulse Width Type (0 - time base, 1 - clock cycle)
+// DQS - Data Strobe, Bi-directional
+// RE  - Read Enable
+// WE  - Write Enable
+// WP  - Write Protect
+// ALE - Address Latch Enable
+// CLE - Command Latch Enable
+// CE  - Chip Enable
+//
+// BCT Driven Mode signals:
+//   RDR - Read Data FIFO Reset
+//   RCE - Receive Enable
+//   DOE - Data Output Enable
+//   DQE - Data strobe output Enable
+
+// FIXME ODT enable: tCALS2, tCS2, tRPRE2, tWPRE2
+// FIXME tRDRST_H_ same as tRDRST2_H_
+BusLib lib
+{
+    entry tADL_                 {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tADL;   }
+    entry tCS0_                 {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tCS;    }
+    entry tCS0_CLE1             {BCT = 0, CEn = 0, CLE = 1, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tCS;    }
+    entry tCS_                  {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tCS;    }
+    entry tWHR_                 {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWHR;   }
+    entry tWHR0_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWHR;   }
+    entry tWHR2_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWHR2;  }
+    entry tWHRT_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWHR2;  }
+    entry tRPRE_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 1, ET = tRPRE;  }
+    entry tRPRE2_               {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 1, ET = tRPRE2; }
+    entry tRPP_                 {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 1, ET = tRPP;   }
+    entry tRPST_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 0, ET = tRPST;  }
+    entry tRPSTH_CE0_ALE0_CLE1_ {BCT = 0, CEn = 0, CLE = 1, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 0, ET = tRPSTH; }
+    entry tRPSTH_CE0_ALE1_CLE0_ {BCT = 0, CEn = 0, CLE = 0, ALE = 1, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 1, DQE = 0, ET = tRPSTH; }
+    entry tRPSTH_CE1_ALE0_CLE0_ {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 0, ET = tRPSTH; }
+    entry tWPRE_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPRE;  }
+    entry tWPRE2_               {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPRE2; }
+    entry tWPST_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPST;  }
+    entry tWPST2_               {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPST2; }
+    entry tWPSTT_               {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPSTT; }
+    entry tWPSTH_CE0_ALE0_CLE1_ {BCT = 0, CEn = 0, CLE = 1, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPSTH; }
+    entry tWPSTH_CE0_ALE1_CLE0_ {BCT = 0, CEn = 0, CLE = 0, ALE = 1, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPSTH; }
+    entry tWPSTH_CE1_ALE0_CLE0_ {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPSTH; }
+    entry tWPSTH_CE0_ALE0_CLE0_ {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPSTH; }
+    entry tCOH_CE1_ALE0_CLE0_   {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 0, ET = tCOH;   }
+    entry tCWAW_                {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 1, DQE = 1, ET = tCWAW;  }
+    entry tWB_                  {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWB;    }
+    entry tWB2_                 {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWB;    }
+    entry tRR_                  {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tRR;    }
+    entry tRPRE_RE1_            {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 1, ET = tRPRE;  }
+    entry tIDLE_                {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tIDLE;  }
+    entry tIDLE0_               {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tIDLE0; }
+
+    entry tRDRST_H_             {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 1, ET = tRDRST_H;}
+    entry tRDRST2_H_            {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 1, ET = tRDRST_H;}
+    entry tRDRST_L_             {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 0, RCE = 1, DOE = 0, DQE = 1, ET = tRDRST_L;}
+    entry tRDRST_L_RE1_         {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 0, RCE = 1, DOE = 0, DQE = 0, ET = tRDRST_L;}
+    entry tRDRST_H_RE1_         {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 1, DOE = 0, DQE = 0, ET = tRDRST_H;}
+    entry tRPRE_NDPHY_          {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 1, CES = 0, RDR = 1, RCE = 1, DOE = 1, DQE = 1, ET = 53;      }
+    entry tRPRE2_NDPHY_         {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 0, DQS = 0, DR = 0, ODT = 1, CES = 0, RDR = 1, RCE = 1, DOE = 1, DQE = 1, ET = 68;      }
+
+    entry tIDLE_NON_DET_        {BCT = 1, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, PT = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, PW = 5; }
+    entry tADDR_                {BCT = 1, CEn = 0, CLE = 0, ALE = 1, WPn = 1, WE = 2, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, PT = 0, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 4;}
+    entry tADDR1_               {BCT = 1, CEn = 0, CLE = 0, ALE = 1, WPn = 1, WE = 2, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, PT = 0, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 4;}
+    entry tCMD_                 {BCT = 1, CEn = 0, CLE = 1, ALE = 0, WPn = 1, WE = 2, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, PT = 0, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 4;}
+    entry DATA_IN_DDR_          {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 2, DQS = 1, DR = 1, ODT = 1, CES = 0, PT = 1, RDR = 1, RCE = 1, DOE = 0, DQE = 0, PW = 0; }
+    entry DATA_IN_SDR_TGL_      {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 2, DQS = 1, DR = 0, ODT = 1, CES = 0, PT = 1, RDR = 1, RCE = 1, DOE = 0, DQE = 0, PW = 1; }
+    entry DATA_IN_SDR_LGC_      {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 2, DQS = 0, DR = 0, ODT = 0, CES = 0, PT = 1, RDR = 1, RCE = 1, DOE = 0, DQE = 0, PW = 4; }
+    entry DATA_OUT_DDR_         {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 2, DR = 1, ODT = 0, CES = 0, PT = 1, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 0; }
+    entry DATA_OUT_SDR_TGL_     {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 2, DR = 0, ODT = 0, CES = 0, PT = 1, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 4; }
+    entry DATA_OUT_SDR_LGC_     {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 2, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, PT = 1, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 4; }
+
+    entry TEST_MODE_tIDLE0_     {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tIDLE0; }
+    entry TEST_MODE_tCS0_       {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tCS;    }
+    entry TEST_MODE_tCMD_       {BCT = 1, CEn = 0, CLE = 1, ALE = 0, WPn = 1, WE = 2, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, PT = 0, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 11;}
+    entry TEST_MODE_tIDLE1_     {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tTESTMODE_IDLE; }
+    entry TEST_MODE_tWPRE_      {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPRE;  }
+    entry TEST_MODE_DATA_OUT_   {BCT = 1, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 2, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, PT = 1, RDR = 1, RCE = 0, DOE = 1, DQE = 1, PW = 3; }
+    entry TEST_MODE_tWPST_      {BCT = 0, CEn = 0, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPST;  }
+    entry TEST_MODE_tWPSTH_CE1_ALE0_CLE0_  {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 1, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tWPSTH; }
+
+    entry tFEATWT_              {BCT = 0, CEn = 1, CLE = 0, ALE = 0, WPn = 1, WE = 1, RE = 1, DQS = 0, DR = 0, ODT = 0, CES = 0, RDR = 1, RCE = 0, DOE = 0, DQE = 1, ET = tFEATWT; }
+}
+
+BusSeq tCMD_
+{
+    use lib.tCMD_;
+}
+
+BusSeq tADDR_
+{
+    use lib.tADDR_;
+}
+
+BusSeq tIDLE_NON_DET_
+{
+    use lib.tIDLE_NON_DET_;
+}
+
+BusSeq tIDLE_tCS_tCMD_
+{
+    use lib.tIDLE0_;
+    use lib.tCS0_CLE1;
+    use lib.tCMD_;
+}
+
+BusSeq tIDLE_tCS_tCMD_tWHR_
+{
+    use lib.tIDLE_;
+    use lib.tCS0_CLE1;
+    use lib.tCMD_;
+    use lib.tWHR_;
+}
+
+BusSeq tCMD_tWHR2_
+{
+    use lib.tCMD_;
+    use lib.tWHR2_;
+}
+
+BusSeq tADDR_tADL_
+{
+    use lib.tADDR1_;
+    use lib.tADL_;
+}
+
+BusSeq tADDR_tWHR_
+{
+    use lib.tADDR_;
+    use lib.tWHR0_;
+}
+
+BusSeq tADDR_tWHRT_
+{
+    use lib.tADDR_;
+    use lib.tWHRT_;
+}
+
+BusSeq tDDR_DataOut
+{
+    use lib.tWPRE2_;
+    use lib.DATA_OUT_DDR_;
+    use lib.tWPST2_;
+    use lib.tWPSTH_CE0_ALE0_CLE1_;
+}
+
+BusSeq tDDR_DataOut_CE0_CLE0
+{
+    use lib.tWPRE2_;
+    use lib.DATA_OUT_DDR_;
+    use lib.tWPST2_;
+    use lib.tWPSTH_CE0_ALE0_CLE0_;
+}
+
+BusSeq tDDR_DataOut_CE1_CLE0
+{
+    use lib.tWPRE2_;
+    use lib.DATA_OUT_DDR_;
+    use lib.tWPST2_;
+    use lib.tWPSTH_CE1_ALE0_CLE0_;
+}
+
+BusSeq tDDR_DataOut_WRITE_TRAIN
+{
+    use lib.tWPRE2_;
+    use lib.DATA_OUT_DDR_;
+    use lib.tWPSTT_;
+    use lib.tWPSTH_CE1_ALE0_CLE0_;
+}
+
+BusSeq tIDLE_tCS_tCMD_tWB_tIDLE_
+{
+    use lib.tIDLE_;
+    use lib.tCS0_CLE1;
+    use lib.tCMD_;
+    use lib.tWB_;
+    use lib.tIDLE_;
+}
+
+BusSeq tCMD_tWB_
+{
+    use lib.tCMD_;
+    use lib.tWB2_;
+}
+
+BusSeq tCMD_tWB_tIDLE_
+{
+    use lib.tCMD_;
+    use lib.tWB2_;
+    use lib.tIDLE0_;
+}
+
+BusSeq tADDR_tWB_tIDLE_
+{
+    use lib.tADDR1_;
+    use lib.tWB_;
+    use lib.tIDLE_;
+}
+
+BusSeq tADDR_tWB_
+{
+    use lib.tADDR1_;
+    use lib.tWB_;
+}
+
+BusSeq tDDR_DataIn
+{
+    use lib.tRPRE2_;
+    use lib.tRDRST_L_;
+    use lib.tRDRST2_H_;
+    use lib.DATA_IN_DDR_;
+    use lib.tRPST_;
+    use lib.tRPSTH_CE1_ALE0_CLE0_;
+}
+
+BusSeq tSDR_LegacyDataIn
+{
+    use lib.tRPRE_RE1_;
+    use lib.tRDRST_L_RE1_;
+    use lib.tRDRST_H_RE1_;
+    use lib.DATA_IN_SDR_LGC_;
+    use lib.tIDLE0_;
+}
+
+BusSeq tSDR_ToggleDataIn
+{
+    use lib.tRPRE_;
+    use lib.tRDRST_L_;
+    use lib.tRDRST_H_;
+    use lib.DATA_IN_SDR_TGL_;
+    use lib.tRPST_;
+    use lib.tRPSTH_CE1_ALE0_CLE0_;
+}
+
+BusSeq tSDR_ToggleDataOut
+{
+    use lib.tWPRE_;
+    use lib.DATA_OUT_SDR_TGL_ ;
+    use lib.tWB2_;
+    use lib.tWPSTH_CE1_ALE0_CLE0_;
+}
+
+BusSeq tSDR_ToggleDataOut_CE0
+{
+    use lib.tWPRE2_;
+    use lib.DATA_OUT_SDR_TGL_ ;
+    use lib.tWB2_;
+    use lib.tWPSTH_CE0_ALE0_CLE0_;
+}
+
+BusSeq tIDLE_tCS_tCMD_BBC
+{
+    use lib.TEST_MODE_tIDLE0_;
+    use lib.TEST_MODE_tCS0_;
+    use lib.TEST_MODE_tCMD_;
+    use lib.TEST_MODE_tIDLE1_;
+}
+
+BusSeq tSDR_LegacyDataOut
+{
+    use lib.TEST_MODE_tWPRE_;
+    use lib.TEST_MODE_DATA_OUT_;
+    use lib.TEST_MODE_tWPST_;
+    use lib.TEST_MODE_tWPSTH_CE1_ALE0_CLE0_;
+}
+
+BusSeq tSDR_LegacyDataIn_BBC
+{
+    use lib.tRPRE_RE1_;
+    use lib.tRDRST_L_RE1_;
+    use lib.tRDRST_H_RE1_;
+    use lib.DATA_IN_SDR_LGC_;
+    use lib.TEST_MODE_tIDLE0_;
+}
+
+BusSeq tIDLE_tCS_tCMD_WO_IDLE1
+{
+    use lib.TEST_MODE_tIDLE0_;
+    use lib.tCS_;
+    use lib.TEST_MODE_tCMD_;
+}
+
+BusSeq tSDR_ToggleDataOut_SFEAT
+{
+    use lib.tWPRE_;
+    use lib.DATA_OUT_SDR_TGL_ ;
+    use lib.tWB2_;
+    use lib.tWPSTH_CE1_ALE0_CLE0_;
+    use lib.tFEATWT_;
+}
+
+BusSeq pad_end  {entry zeros {LE = 0;}}

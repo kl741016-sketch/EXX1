@@ -1,0 +1,55 @@
+;-----------------------------------------------------------------------------
+;
+; Copyright (c) 2020 Marvell International Ltd. and its affiliates.
+; All rights reserved.
+;
+;-----------------------------------------------------------------------------
+#include "MemoryMapR8.h"
+#include "MemoryMapShared.h"
+
+;----------------------------------------------------------------------------
+; ROM layout : single linear region VS multiple scattered regions
+;----------------------------------------------------------------------------
+#define LOADER_BASE_OFFSET      (0x00200000)                             ///  Offset of Iceloader loaction at IDS memory
+#define LOADER_EXE_ADDR         (HW_IDS_ADDR + LOADER_BASE_OFFSET)       /// Iceloader execution base address
+#define LOADER_MAX_SIZE         (0x00040000) /// Loader Limit 256 KB
+#define LOADER_CODE_MAX         (0x00020000) /// Loader code Limit 128 KB
+
+;----------------------------------------------------------------------------
+; ROM CODE LOAD
+;----------------------------------------------------------------------------
+
+
+MEMORY_LOADER   LOADER_EXE_ADDR LOADER_MAX_SIZE
+{
+    ; Loader execution region
+    LOADER_EXE  +0
+    {
+        * (+RO)
+        * (+RW)
+        ;* (+ZI)
+    }
+
+    ; To get last used address
+    LOADER_USED_LAST +0  UNINIT
+    {
+        * (ld_used_last)
+    }
+    ; To check overflow
+    LOADER_LAST     (LOADER_EXE_ADDR + LOADER_CODE_MAX)   EMPTY -0x10
+    {
+    }
+
+    USER_HEAP       (LOADER_EXE_ADDR + LOADER_CODE_MAX) (LOADER_MAX_SIZE - LOADER_CODE_MAX - 0x800)
+    ;USER_HEAP       (LOADER_EXE_ADDR + LOADER_CODE_MAX) UNINIT
+    {
+        * (+ZI)
+    }
+    ; Set up the Stack and heap region for arm lib
+    ARM_LIB_STACK   (LOADER_EXE_ADDR + LOADER_MAX_SIZE - 0x400) ALIGN 8 EMPTY -0x400
+    {
+    }
+    ARM_LIB_HEAP    +0  EMPTY 0x400
+    {
+    }
+}

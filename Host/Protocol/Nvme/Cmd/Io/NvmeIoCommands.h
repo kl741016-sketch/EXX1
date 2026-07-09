@@ -1,0 +1,156 @@
+// =================================================================================
+//
+//  Copyright (C) 2020 Marvell International Ltd.
+//  All rights reserved.
+//
+//  This file contains information that is confidential and proprietary to Marvell
+//  International Ltd. Commercial use of this code is subject to licensing terms
+//  and is permitted only on semiconductor devices manufactured by or on behalf of
+//  Marvell International Ltd or its affiliates. Distribution subject to written
+//  consent from Marvell International Ltd.
+//
+// =================================================================================
+// =         C O M P A N Y      P R O P R I E T A R Y      M A T E R I A L         =
+// =================================================================================
+#pragma once
+
+//=============================================================================
+//
+//! @file  NvmeIoCommands.h
+//! @brief NVMe I/O command header
+//!
+//=============================================================================
+
+//-----------------------------------------------------------------------------
+//  Include files:
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+//  Constants definitions:
+//-----------------------------------------------------------------------------
+/// Opcodes for I/O commands
+static const uint8_t cNvmFlush = 0x00;               
+static const uint8_t cNvmWrite = 0x01;               
+static const uint8_t cNvmRead = 0x02;                
+static const uint8_t cNvmWriteUncorrectable = 0x04;  
+static const uint8_t cNvmCompare = 0x05;             
+static const uint8_t cNvmWriteZeroes = 0x08;         
+static const uint8_t cNvmDatasetManagement = 0x09;   
+static const uint8_t cNvmReservationRegister = 0x0D; 
+static const uint8_t cNvmReservationReport = 0x0E;   
+static const uint8_t cNvmReservationAcquire = 0x11;  
+static const uint8_t cNvmReservationRelease = 0x15;  
+#define NAND_CHAR             (0)
+
+#if (NAND_CHAR == FEATURE_SUPPORTED) && ((NAND_CHAR_NVME_VU_ADVANCED == FEATURE_SUPPORTED) || NAND_CHAR_NVME_VU_SIMPLE == FEATURE_SUPPORTED)
+static const uint8_t cVuNandCharRead = 0xC0;  
+static const uint8_t cVuNandCharWrite = 0xC1;  
+#endif
+//-----------------------------------------------------------------------------
+//  Macros definitions:
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+//  Data type definitions: typedef, struct or class
+//-----------------------------------------------------------------------------
+/// @brief NVMe SGL Descriptor Format
+typedef struct
+{
+    /// Descriptor Type Specific
+    uint64_t descriptorTypeSpecificL;      ///< Descriptor Type Specific (bytes[7:0])
+    uint64_t descriptorTypeSpecificH:56;   ///< Descriptor Type Specific (bytes[14:8])
+
+    /// SGL Identifier
+    uint64_t descriptorTypeSpecific:4;   ///< Descriptor Type Specific (byte[15] bits[3:0])
+    uint64_t sglDescriptorType:4;        ///< SGL Descriptor Type (byte[15] bits[7:4])
+
+} NvmeSglDescriptorFormat_t;
+COMPILE_ASSERT(sizeof(NvmeSglDescriptorFormat_t) == 16, "NVMe SGL Descriptor Format size shall be 16");
+
+/// @brief NVMe Type Specific SGL Descriptor Format - Data Block
+typedef struct
+{
+    uint64_t address;       ///< The Address field specifies the starting 64-bit memory byte address of the data block (bytes[7:0])
+    uint32_t length;        ///< length in bytes of the data block (bytes[11:8])
+    uint8_t  reserved[3];    ///< Reserved (bytes[14:12])
+
+    /// SGL Identifier
+    uint8_t zero:4;        ///< The Zero field shall have the value of 0h (byte[15] bits[3:0])
+    uint8_t sglDescriptorType:4;    ///< SGL Descriptor Type (byte[15] bits[7:4])
+
+} NvmeSglDescriptorFormatDataBlock_t;
+COMPILE_ASSERT(sizeof(NvmeSglDescriptorFormatDataBlock_t) == 16, "NVMe SGL Descriptor Format size shall be 16");
+
+/// @brief NVMe Type Specific SGL Descriptor Format - Bit Bucket
+typedef struct
+{
+    uint64_t reserved0;      ///< Reserved (bytes[7:0])
+    uint32_t length;         ///< the number of bytes to be discarded (bytes[11:8])
+    uint8_t  reserved12[3];  ///< Reserved (bytes[14:12])
+
+    /// SGL Identifier
+    uint8_t  zero:4;              ///< The Zero field shall have the value of 0h (byte[15] bits[3:0])
+    uint8_t  sglDescriptorType:4;        ///< SGL Descriptor Type (byte[15] bits[7:4])
+
+} NvmeSglDescriptorFormatBitBucket_t;
+COMPILE_ASSERT(sizeof(NvmeSglDescriptorFormatBitBucket_t) == 16, "NVMe SGL Descriptor Format size shall be 16");
+
+/// @brief NVMe Type Specific SGL Descriptor Format - Segment descriptor
+typedef struct
+{
+    uint64_t address;        ///< the starting 64-bit memory byte address of the next SGL segment (bytes[7:0])
+    uint32_t length;         ///< the length in bytes of the next SGL segment (bytes[11:8])
+    uint8_t  reserved12[3];  ///< Reserved (bytes[14:12])
+
+    /// SGL Identifier
+    uint8_t  zero:4;              ///< The Zero field shall have the value of 0h (byte[15] bits[3:0])
+    uint8_t  sglDescriptorType:4;        ///< SGL Descriptor Type (byte[15] bits[7:4])
+
+} NvmeSglDescriptorFormatSegmentdescriptor_t;
+COMPILE_ASSERT(sizeof(NvmeSglDescriptorFormatSegmentdescriptor_t) == 16, "NVMe SGL Descriptor Format size shall be 16");
+
+/// @brief NVMe Type Specific SGL Descriptor Format - Last Segment descriptor
+typedef struct
+{
+    uint64_t address;        ///< the starting 64-bit memory byte address of the next(last) SGL segment (bytes[7:0])
+    uint32_t length;         ///< the length in bytes of the next SGL segment (bytes[11:8])
+    uint8_t  reserved12[3];  ///< Reserved (bytes[14:12])
+
+    /// SGL Identifier
+    uint8_t  zero:4;              ///< The Zero field shall have the value of 0h (byte[15] bits[3:0])
+    uint8_t  sglDescriptorType:4;        ///< SGL Descriptor Type (byte[15] bits[7:4])
+
+} NVMeSGLDescriptorFormatLastSegmentdescriptor_t;
+COMPILE_ASSERT(sizeof(NVMeSGLDescriptorFormatLastSegmentdescriptor_t) == 16, "NVMe SGL Descriptor Format size shall be 16");
+
+/// @brief NVMe I/O Command structure - Common Definitions Dword9..0
+typedef struct
+{
+    uint32_t OPC:8;         ///< Opcode DW0[7:0]
+    uint32_t FUSE:2;        ///< Fused Operation (00=normal, 01=fused 1st command, 10=fused last command, 11=reserved) DW0[9:8]
+    uint32_t reserved0:4;   ///< Reserved DW0[13:10]
+    uint32_t PSDT:2;        ///< PRP or SGL for Data Transfer(PSDT) DW0[15:14]
+    uint32_t CID:16;        ///< Command Identifier DW0[31:16]
+
+    uint32_t NSID;          ///< Namespace Identifier (DW1)
+    uint32_t reserved2[2];  ///< Reserved DW3..2
+    uint64_t MPTR_MSGLP;    ///< Metadata Pointer (DW5..4)
+    uint64_t PRP1_SGL1;     ///< PRP Entry 1 (DW7..6)
+    uint64_t PRP2_SGL1;     ///< PRP Entry 2 (DW9..8)
+
+} IoCommandCommon_t;
+COMPILE_ASSERT(sizeof(IoCommandCommon_t)==40, "NVMe command common part size shall be 40");
+
+//-----------------------------------------------------------------------------
+//  Exported variable reference
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+//  Exported function reference
+//-----------------------------------------------------------------------------
+
+//Read
+ATTR_ALWAYS_INLINE void Host_IpcSendReadAllocCacheMsg(HostCmd_t* pHcmdQ);
+
+// Verify
+ATTR_ALWAYS_INLINE void Host_ChkVerifyInfo(NvmeFwIoCmdFmtExt_t *pCmdInfo, HostCmd_t *pCmd, uint32_t nsId);

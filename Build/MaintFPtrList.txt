@@ -1,0 +1,2636 @@
+  ===================================================
+  _out/Loader/bin/IceLoader.txt:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> FirmwareImage_SecondBootFromNor
+		FunctionPointer:
+	---------------------------------------------
+	> HalDram_CaRegdump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_DqcDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_VrefDllDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_VrefDqcDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_WriteLevelingDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> Mctp_MsgRecvHandler
+		FunctionPointer:
+	---------------------------------------------
+	> Mon_ExecuteCmd
+		FunctionPointer:
+			CmdReboot
+			CmdDownloadIceLoader
+			CmdDownloadFirmwareMain
+			CmdEraseAllSflash
+			CmdBlockEraseSflash
+			CmdSectorEraseSflash
+			CmdReadSerialflash
+			CmdWriteSerialFlash
+			CmdInitSpi
+			CmdReadMemory
+			CmdWriteMemory
+			CmdDdrParamLoad
+			CmdDdrBurnInTest
+			CmdDdrFullTest
+			CmdDdrCaTraining
+			CmdDdrDqcSweep
+			CmdDdrVrefDllSweep
+			CmdDdrVrefDqcSweep
+			CmdDramFX1CmdTest
+			CmdDramAddressTest
+			CmdGpioStatus
+			CmdFwCfgTab
+			CmdGetBootMode
+			CmdDownloadSBL
+			CmdDram64bitRead
+			CmdDram64bitWrite
+			CmdDramFullTraining
+			CmdDramshowDramClock
+			CmdDramRandomPatternTest
+			CmdDramEccTest
+			CmdDramLargeTest
+			CmdFwVerionInfo
+	---------------------------------------------
+	> PutCharFile
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> Mctp_SendMsg
+		FunctionPointer:
+	---------------------------------------------
+	> SmbusI2c_IrqHandler
+		FunctionPointer:
+			SmbusI2c_RxFullHandler
+			SmbusI2c_StopHandler
+			SmbusI2c_TxAbrtHandler
+			SmbusI2c_RdReqHandler
+			SmbusI2c_Slv2VPDHandler
+			SmbusI2c_Slv3BMHandler
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+	---------------------------------------------
+  ===================================================
+  _out/Loader/bin/SBL.txt:
+	---------------------------------------------
+	> Fcl_HandleIoCmdCompletion
+		FunctionPointer:
+			ReadCmdCallback
+			WriteCmdCallback
+			EraseCmdCallback
+	---------------------------------------------
+	> FirmwareImage_BootFw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> HalDram_CaRegdump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_DqcDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_VrefDllDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_VrefDqcDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_WriteLevelingDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFct_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFct_DumpMemU32
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HandleNandPkgOperation
+		FunctionTable (or Register): gNandPkgOpTbl
+			NandPkg_DccTraining
+			NandPkg_IFDccTrainingRead
+			NandPkg_IFDccTrainingWrite
+			NandPkg_ReadDqTraining
+			NandPkg_SubmitFWLLTlcRead
+			NandPkg_SubmitGetFeatureCmd
+			NandPkg_SubmitGetFeatureLunCmd
+			NandPkg_SubmitHWLLTlcRead
+			NandPkg_SubmitMpRead
+			NandPkg_SubmitReadIdCmd
+			NandPkg_SubmitResetCmd
+			NandPkg_SubmitSetFeatureCmd
+			NandPkg_SubmitSetFeatureLunCmd
+			NandPkg_SubmitSetNoBusyCmd
+			NandPkg_SubmitSlcMpErase
+			NandPkg_SubmitSlcMpWrite
+			NandPkg_SubmitSlcRead
+			NandPkg_SubmitSlcSpErase
+			NandPkg_SubmitSlcSpWrite
+			NandPkg_SubmitSlcTouchRead
+			NandPkg_SubmitSpPageRegRead
+			NandPkg_SubmitSpPageRegWrite
+			NandPkg_SubmitTlcMpErase
+			NandPkg_SubmitTlcMpWrite
+			NandPkg_SubmitTlcSpErase
+			NandPkg_SubmitTlcSpWrite
+			NandPkg_SubmitZqCalibrationCmd
+			NandPkg_WriteDqTrainingRead
+			NandPkg_WriteDqTrainingWrite
+	---------------------------------------------
+	> Mon_ExecuteCmd
+		FunctionPointer:
+			CmdReboot
+			CmdDownloadIceLoader
+			CmdXmodemTest
+			CmdDownloadFirmwareMain
+			CmdEraseAllSflash
+			CmdBlockEraseSflash
+			CmdSectorEraseSflash
+			CmdReadSerialflash
+			CmdWriteSerialFlash
+			CmdInitSpi
+			CmdReadMemory
+			CmdWriteMemory
+			CmdDdrParamLoad
+			CmdDdrBurnInTest
+			CmdDdrFullTest
+			CmdDdrDqcSweep
+			CmdDdrVrefDllSweep
+			CmdDdrVrefDqcSweep
+			CmdGpioStatus
+			CmdFwCfgTab
+			CmdGetBootMode
+			CmdDownloadSBL
+			CmdSramScreen
+			CmdMedia_DirectAccess
+			CmdNandInfo
+			CmdFwVerionInfo
+			CmdNKillQuickIndex
+	---------------------------------------------
+	> PutCharFile
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> SmbusI2c_IrqHandler
+		FunctionPointer:
+			SmbusI2c_RxFullHandler
+			SmbusI2c_StopHandler
+			SmbusI2c_TxAbrtHandler
+			SmbusI2c_RdReqHandler
+			SmbusI2c_Slv2VPDHandler
+			SmbusI2c_Slv3BMHandler
+	---------------------------------------------
+	> HalBds_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> BdsDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> BdsMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDsm_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpBusMonitorInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpCqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAcqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimEctLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRaidBuffCtrlTableInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedFifoStatsMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDecSttCamDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> EcuMonitorBusDumpPart1
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart2
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart3
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart4
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart5
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFlc_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> FlcDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			BufferMon_IpcCmdInIsr
+			Data0Mon_IpcCmdInIsr
+			Data1Mon_IpcCmdInIsr
+			LutMon_IpcCmdInIsr
+			MediaMon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Monitor_UartRxIsr
+			Plp_IrqHandler
+			Timer_IrqHandler
+			Timer_TimerHandlerPeriodic1S
+			Timer_Timer3IrqHandler
+			Timer_Timer4IrqHandler
+			HandleWdtIrq
+			FclCqPackIntrHandler
+			FclAcqPackIntrHandler
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+  ===================================================
+  _out/Cluster0/bin/Cluster0_Core0.txt:
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> FindEyeEdges
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+			Debug_Printf
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> FirmwareImage_SecondBootFromNor
+		FunctionPointer:
+	---------------------------------------------
+	> GetBer
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_CaRegdump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_DqcDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_VrefDllDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDram_WriteLevelingDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalNvme_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> HalPcie_DumpCoreInfo
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HalPcie_DumpEom
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HalPcie_DumpIatuInfo
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HalPcie_DumpInfo
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HalPcie_DumpMaskInfo
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HalPcie_DumpPfInfo
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HalPcie_DumpPhyInfo
+		FunctionPointer:
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> HostPendingIOHandle
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> LoadFromStaticArea
+		FunctionTable (or Register): gHostWarmBootLoad
+			HostProtocol_LoadFromStatic
+	---------------------------------------------
+	> MapEye
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NvmeCmd_ProcessCommands
+		FunctionPointer:
+			NvmeCmd_Flush
+			NvmeCmd_Write
+			NvmeCmd_Read
+			NvmeCmd_WriteUncorrectable
+			NvmeCmd_Default
+			NvmeCmd_DatasetManagement
+			NvmeCmd_Verify
+			NvmeCmd_ReWrite
+	---------------------------------------------
+	> OnTimerExpired
+		FunctionPointer:
+			WorkLoadLog_SaveEntry
+	---------------------------------------------
+	> PutCharFile
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> StoreStaticArea
+		FunctionTable (or Register): gHostWarmBootStore
+			HostProtocol_StoreToStatic
+	---------------------------------------------
+	> SystemTimer_TimerDisable
+		FunctionPointer:
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+			Timer_TimerHandlerPeriodic1S
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Monitor_UartRxIsr
+			Timer_IrqHandler
+			Timer_TimerHandlerPeriodic1S
+			HandleWdtIrq
+	---------------------------------------------
+	> HalXor_UpdateJobStatus
+		FunctionPointer:
+	---------------------------------------------
+	> Monitor_ExecuteCmd
+		FunctionPointer:
+			MonCmdHost_Help
+			MonCmdHost_DispInfo
+			MonCmdHost_PCIeStatus
+			MonCmdHost_PCIeInfo
+			MonCmdHost_DumpPerfInfo
+			MonCmdHost_DumpDataReq
+			MonCmdHost_DumpVersion
+			MonCmdHost_CpuLock
+			MonCmdHost_CpuUnlock
+			MonCmdHost_AllocMem
+			MonCmdHost_ReadMem
+			MonCmdHost_WriteMem
+			MonCmdHost_WriteBitsMem
+			MonCmdHost_FindMem
+			MonCmdHost_MemSet
+			MonCmdHost_MemCopy
+			MonCmdHost_MemCmp
+			MonCmdHost_MemCmpOut
+			MonCmdHost_MemFill
+			MonCmdHost_MemAllocate
+			MonCmdHost_MemFree
+			MonCmdHost_PaeMapping
+			MonCmdHost_PaeEnable
+			MonCmdHost_ReadSflash
+			MonCmdHost_EraseSflash
+			MonCmdHost_EraseAllSflash
+			MonCmdHost_ProgramSflash
+			MonCmdHost_EraseMainCode
+			MonCmdHost_XmodemReceive
+			MonCmdHost_XmodemSend
+			MonCmdHost_DownFirmware
+			MonCmdHost_DumpDDRMap
+			MonCmdHost_Reboot2SafeMode
+			MonCmdHost_SetSn
+			MonCmdHost_FwInfo
+			MonCmdAdmin_DumpInfo
+			MonCmdHost_Reboot
+			MonCmdHost_WdtInit
+			MonCmdExtra_CmdI2c
+			MonCmdHost_ElapsedTime
+			MonCmdHost_Ela
+			MonCmdHost_DumpIpcc
+			MonCmdHost_TestIpcc
+			MonCmdHost_GenSoftIrq
+			MonCmdHost_McodEnable
+			MonCmdXfer_DumpIpcc
+			MonCmdAdmin_DumpIpcc
+			MonCmdExtra_DumpIpcc
+			MonCmdAdmin_DumpNsInfo
+			MonCmdHost_KillSyInfo
+			MonCmdHost_SyInfo
+			MonCmdHost_DumpSyInfo
+			MonCmdMedia_DumpInfo
+			MonCmdMedia_DirectAccess
+			MonCmdMedia_DumpFctInfo
+			MonCmdMedia_DumpFioJob
+			MonCmdMedia_DumpFioFcl
+			MonCmdMedia_DumpMediaSsd
+			MonCmdMedia_EccScan
+			MonCmdHost_DdrTraining
+			MonCmdHost_EraseDdrTag
+			MonCmdHost_DumpDdrData
+			MonCmdHost_DumpEccErrorCnt
+			MonCmdExtra_InjectDdrEcc
+			MonCmdExtra_Dram_RefreshRate
+			MonCmdLut_DataDbg
+			MonCmdMedia_XorTest
+			MonCmdMedia_XorDump
+			MonCmdMedia_FctPowerCredit
+			MonCmdLut_DumpFtlInfo
+			MonCmdLut_DumpInfo
+			MonCmdLut_DumpIPCC
+			MonCmdLut_XorTest
+			MonCmdLut_XorDump
+			MonCmdLut_DumpRuMgr
+			MonCmdLut_DumpMiniRuMgr
+			MonCmdHost_PLP
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> HalNvme_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpNvmeErrorCodes
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpNvmeRegisters
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpNvmeSram
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpMonitorSignalInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpQueueStatusTable
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpNvmeController
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpSsdTableInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpHwllInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpLceSram
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpPrpCam
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpNvmeFwiaInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpAxiMonitor
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalNvme_DebugDumpHwIoInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DebugDumpMemU32PerLine
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalNvme_DebugDumpBsrm
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpHwIoCmd
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpHwIoSupp
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpNvmeFwiaSqCqInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpFwiaStandaloneQueueInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DumpQueueStatusTableByFidAndQid
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+  ===================================================
+  _out/Cluster0/bin/Cluster0_Core1.txt:
+	---------------------------------------------
+	> DataFetch_HostRequest
+		FunctionTable (or Register): gDataProcHostMsgTable
+			DataMsg_FwCommit
+			DataMsg_HostAbortIO
+			DataMsg_HostGetLbaStatus
+			DataMsg_HostLbaStatusInfo
+			DataMsg_HostRead
+			DataMsg_HostReset
+			DataMsg_HostVendor
+			DataMsg_NotSupport
+			DataMsg_Sanitize
+			DataMsg_Telemetry
+			DataMsg_Verify
+	---------------------------------------------
+	> DataMsg_HostRead
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_ProcMcodReq
+		FunctionPointer:
+	---------------------------------------------
+	> DataMsg_Read_ProcTaaCpl
+		FunctionPointer:
+	---------------------------------------------
+	> DataProc_TaaCpl
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_McodPendingFiber
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_ProcMediaDone
+		FunctionTable (or Register): gCbfCacheReqDone
+			Cache_ReqDone_ReadNoHit
+			Cache_ReqDone_ReadNoHit_4K
+			Cache_ReqDone_ReadPartialHit
+			Cache_ReqDone_ReadFullHit
+			Cache_ReqDone_Exception
+			Cache_ReqDone_ReadHWLL
+			Cache_ReqDone_ReadHWLL_4K
+			Cache_ReqDone_Verify
+			Cache_ReqDone_RaidXOR
+			Cache_ReqDone_RaidDataOut
+	---------------------------------------------
+	> Data_ProcMiscReq
+		FunctionTable (or Register): gDataProcHostMsgTable
+			DataMsg_HostGetLbaStatus
+			DataMsg_HostLbaStatusInfo
+			DataMsg_HostRead
+			DataMsg_HostReset
+			DataMsg_HostVendor
+			DataMsg_Sanitize
+			DataMsg_NotSupport
+			DataMsg_HostAbortIO
+			DataMsg_Verify
+	---------------------------------------------
+	> Data_ProcReleaseJob
+		FunctionTable (or Register): gCbfCacheReqDone
+			Cache_ReqDone_ReadNoHit
+			Cache_ReqDone_ReadNoHit_4K
+			Cache_ReqDone_ReadPartialHit
+			Cache_ReqDone_ReadFullHit
+			Cache_ReqDone_Exception
+			Cache_ReqDone_ReadHWLL
+			Cache_ReqDone_ReadHWLL_4K
+			Cache_ReqDone_Verify
+			Cache_ReqDone_RaidXOR
+			Cache_ReqDone_RaidDataOut
+	---------------------------------------------
+	> Data_Resource_Avaliable
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_TaaCpl
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			Data0Mon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Timer_IrqHandler
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+  ===================================================
+  _out/Cluster0/bin/Cluster0_Core2.txt:
+	---------------------------------------------
+	> BufferCore_HandleFEIpcMsg
+		FunctionPointer:
+		FunctionTable (or Register): gIdleCount
+		FunctionTable (or Register): gBufferProcMsgFuncTable
+			PlmtCtrl_ParseWrite
+			PlmtCtrl_Flush
+			PlmtCtrl_ReleaseBlock
+			PlmtCtrl_ProcHoldBuf
+			Buffer_ShutDown
+			Buffer_Reset
+			PlmtCtrl_PushBlockToCand
+			PlmtCtrl_PushBlockToError
+			PlmtCtrl_ParseHDMWrite
+			Buffer_ReWrite
+			Buffer_Sanitize
+			Buffer_SetBadBlock
+			Buffer_HandleAbortIO
+			Buffer_Telemetry
+	---------------------------------------------
+	> Buffer_ProcMediaDone
+		FunctionTable (or Register): gBufferReqErrorFT
+			PlmtCtrl_ProcParityCmplt
+			RW_ProcReadReqError
+			RW_ProcWriteReqError
+			PlmtCtrl_ProcSporCmplt
+			PlmtCtrl_ProcPlpWriteCmplt
+			GC_ProcReadError
+			GC_ProcWriteError
+			PlmtCtrl_ProcWriteError
+			PlmtCtrl_ProcReqErrXor
+			PlmtCtrl_ProcReqErrDataOut
+			PlmtCtrl_EraseReqError
+			P2L_ReqError_Write
+			P2L_ReqError_Read
+			P2L_ReqError_AUXRead
+		FunctionTable (or Register): gBufferReqDoneFT
+			PlmtCtrl_EraseReqDone
+			PlmtCtrl_ProcParityCmplt
+			PlmtCtrl_ProcWriteCmplt
+			RW_ProcReadReqCmplt
+			RW_ProcWriteReqCmplt
+			GC_ProcReadCmplt
+			GC_ProcWriteCmplt
+			P2L_ReqDone_Write
+			P2L_ReqDone_Read
+			P2L_ReqDone_AUXRead
+			PlmtCtrl_ProcSporCmplt
+			PlmtCtrl_ProcPlpWriteCmplt
+			PlmtCtrl_ProcReqDoneXor
+			PlmtCtrl_ProcReqDoneDataOut
+	---------------------------------------------
+	> Buffer_ServiceLoop
+		FunctionTable (or Register): gBufferProcMsgFuncTable
+			Buffer_HandleAbortIO
+			Buffer_ReWrite
+			Buffer_Reset
+			Buffer_Sanitize
+			Buffer_ShutDown
+			Buffer_SetBadBlock
+			Buffer_Telemetry
+			Buffer_FwCommit
+			PlmtCtrl_Flush
+			PlmtCtrl_ParseHDMWrite
+			PlmtCtrl_ParseWrite
+			PlmtCtrl_ProcHoldBuf
+			PlmtCtrl_PushBlockToCand
+			PlmtCtrl_PushBlockToError
+			PlmtCtrl_ReleaseBlock
+		FunctionTable (or Register): gBufferReqDoneFT
+			PlmtCtrl_ProcWriteCmplt
+			GC_ProcReadCmplt
+			GC_ProcWriteCmplt
+			P2L_ReqDone_Write
+			P2L_ReqDone_Read
+			P2L_ReqDone_AUXRead
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> LoadFromStaticArea
+		FunctionTable (or Register): gBufferWarmBootLoad
+			BuffMgr_LoadFromStatic
+			PlmtCtrl_LoadFromStatic
+			RU_LoadFromStatic
+			P2L_LoadFromStatic
+			GC_LoadFromStatic
+			ACR_LoadFromStatic
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> RW_Main
+		FunctionPointer:
+			RW_CheckNewEntry
+			RW_ReadL2P
+			RW_ProcReadReq
+	---------------------------------------------
+	> StoreStaticArea
+		FunctionTable (or Register): gBufferWarmBootStore
+			BuffMgr_StoreToStatic
+			PlmtCtrl_StoreToStatic
+			RU_StoreToStatic
+			P2L_StoreToStatic
+			GC_StoreToStatic
+			ACR_StoreToStatic
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+			Timer_Timer4IrqHandler
+	---------------------------------------------
+	> GC_Main
+		FunctionTable (or Register): gCbfGC_Service
+			GC_SelSrcRU
+			GC_ForceCloseDest
+			GC_AlocInfBuf
+			GC_AlocDestRU
+			GC_CalHostWeight
+			GC_WaitFtl
+			GC_StartRead
+			GC_AduCopyLoop
+			GC_Loop
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			BufferMon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Plp_IrqHandler
+			Timer_IrqHandler
+			Timer_Timer4IrqHandler
+	---------------------------------------------
+	> HalXor_UpdateJobStatus
+		FunctionPointer:
+	---------------------------------------------
+	> GC_ProcSporShutDown
+		FunctionTable (or Register): gCbfGC_Service
+			GC_SelSrcRU
+			GC_ForceCloseDest
+			GC_AlocInfBuf
+			GC_AlocDestRU
+			GC_CalHostWeight
+			GC_WaitFtl
+			GC_StartRead
+			GC_AduCopyLoop
+			GC_Loop
+	---------------------------------------------
+	> PlmtCtrl_ProcMediaDone
+		FunctionTable (or Register): gBufferReqErrorFT
+			PlmtCtrl_ProcWriteError
+			PlmtCtrl_EraseReqError
+			PlmtCtrl_ProcPlpWriteCmplt
+			PlmtCtrl_ProcSporCmplt
+			GC_ProcReadError
+			GC_ProcWriteError
+			RW_ProcReadReqError
+			RW_ProcWriteReqError
+			P2L_ReqError_Write
+			P2L_ReqError_Read
+			P2L_ReqError_AUXRead
+		FunctionTable (or Register): gBufferReqDoneFT
+			PlmtCtrl_ProcWriteCmplt
+			PlmtCtrl_EraseReqDone
+			PlmtCtrl_ProcPlpWriteCmplt
+			PlmtCtrl_ProcSporCmplt
+			GC_ProcReadCmplt
+			GC_ProcWriteCmplt
+			RW_ProcReadReqCmplt
+			RW_ProcWriteReqCmplt
+			P2L_ReqDone_Write
+			P2L_ReqDone_Read
+			P2L_ReqDone_AUXRead
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> PlmtCtrl_ProcReqDoneXor
+		FunctionTable (or Register): gBufferReqErrorFT
+			PlmtCtrl_ProcParityCmplt
+			RW_ProcReadReqError
+			RW_ProcWriteReqError
+			PlmtCtrl_ProcSporCmplt
+			PlmtCtrl_ProcPlpWriteCmplt
+			GC_ProcReadError
+			GC_ProcWriteError
+			PlmtCtrl_ProcWriteError
+			PlmtCtrl_ProcReqErrXor
+			PlmtCtrl_ProcReqErrDataOut
+			PlmtCtrl_EraseReqError
+			P2L_ReqError_Write
+			P2L_ReqError_Read
+			P2L_ReqError_AUXRead
+	---------------------------------------------
+	> PlmtCtrl_ProcReqDoneDataOut
+		FunctionTable (or Register): gBufferReqDoneFT
+			PlmtCtrl_EraseReqDone
+			PlmtCtrl_ProcParityCmplt
+			PlmtCtrl_ProcWriteCmplt
+			RW_ProcReadReqCmplt
+			RW_ProcWriteReqCmplt
+			GC_ProcReadCmplt
+			GC_ProcWriteCmplt
+			P2L_ReqDone_Write
+			P2L_ReqDone_Read
+			P2L_ReqDone_AUXRead
+			PlmtCtrl_ProcSporCmplt
+			PlmtCtrl_ProcPlpWriteCmplt
+			PlmtCtrl_ProcReqDoneXor
+			PlmtCtrl_ProcReqDoneDataOut
+	---------------------------------------------
+	> PlmtCtrl_ProcReqErrXor
+		FunctionTable (or Register): gBufferReqErrorFT
+			PlmtCtrl_ProcParityCmplt
+			RW_ProcReadReqError
+			RW_ProcWriteReqError
+			PlmtCtrl_ProcSporCmplt
+			PlmtCtrl_ProcPlpWriteCmplt
+			GC_ProcReadError
+			GC_ProcWriteError
+			PlmtCtrl_ProcWriteError
+			PlmtCtrl_ProcReqErrXor
+			PlmtCtrl_ProcReqErrDataOut
+			PlmtCtrl_EraseReqError
+			P2L_ReqError_Write
+			P2L_ReqError_Read
+			P2L_ReqError_AUXRead
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+  ===================================================
+  _out/Cluster0/bin/Cluster0_Core3.txt:
+	---------------------------------------------
+	> DataFetch_AdminRequest
+		FunctionTable (or Register): gDataProcHostMsgTable
+			DataMsg_FwCommit
+			DataMsg_HostAbortIO
+			DataMsg_HostGetLbaStatus
+			DataMsg_HostLbaStatusInfo
+			DataMsg_HostRead
+			DataMsg_HostReset
+			DataMsg_HostVendor
+			DataMsg_LatencyMon
+			DataMsg_NotSupport
+			DataMsg_Sanitize
+			DataMsg_Telemetry
+			DataMsg_Verify
+	---------------------------------------------
+	> DataFetch_HostRequest
+		FunctionTable (or Register): gDataProcHostMsgTable
+			DataMsg_FwCommit
+			DataMsg_HostAbortIO
+			DataMsg_HostGetLbaStatus
+			DataMsg_HostLbaStatusInfo
+			DataMsg_HostRead
+			DataMsg_HostReset
+			DataMsg_HostVendor
+			DataMsg_LatencyMon
+			DataMsg_NotSupport
+			DataMsg_Sanitize
+			DataMsg_Telemetry
+			DataMsg_Verify
+	---------------------------------------------
+	> DataMsg_HostRead
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_ProcMcodReq
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> DataMsg_Read_ProcTaaCpl
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> DataProc_TaaCpl
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_McodPendingFiber
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_ProcMediaDone
+		FunctionTable (or Register): gCbfCacheReqDone
+			Cache_ReqDone_ReadNoHit
+			Cache_ReqDone_ReadNoHit_4K
+			Cache_ReqDone_ReadPartialHit
+			Cache_ReqDone_ReadFullHit
+			Cache_ReqDone_Exception
+			Cache_ReqDone_ReadHWLL
+			Cache_ReqDone_ReadHWLL_4K
+			Cache_ReqDone_Verify
+			Cache_ReqDone_RaidXOR
+			Cache_ReqDone_RaidDataOut
+	---------------------------------------------
+	> Data_ProcMiscReq
+		FunctionTable (or Register): gDataProcHostMsgTable
+			DataMsg_HostGetLbaStatus
+			DataMsg_HostLbaStatusInfo
+			DataMsg_HostRead
+			DataMsg_HostReset
+			DataMsg_HostVendor
+			DataMsg_Sanitize
+			DataMsg_NotSupport
+			DataMsg_HostAbortIO
+			DataMsg_Verify
+	---------------------------------------------
+	> Data_ProcReleaseJob
+		FunctionTable (or Register): gCbfCacheReqDone
+			Cache_ReqDone_ReadNoHit
+			Cache_ReqDone_ReadNoHit_4K
+			Cache_ReqDone_ReadPartialHit
+			Cache_ReqDone_ReadFullHit
+			Cache_ReqDone_Exception
+			Cache_ReqDone_ReadHWLL
+			Cache_ReqDone_ReadHWLL_4K
+			Cache_ReqDone_Verify
+			Cache_ReqDone_RaidXOR
+			Cache_ReqDone_RaidDataOut
+	---------------------------------------------
+	> Data_Resource_Avaliable
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> Data_TaaCpl
+		FunctionTable (or Register): gCbfCacheAlloc
+			Cache_Alloc_ReadNoHit
+			Cache_Alloc_ReadPartialHit
+			Cache_Alloc_ReadFullHit
+			Cache_Alloc_Exception
+			Cache_Alloc_ReadFullHitBlank
+			Cache_Alloc_ReadHWLL
+			Cache_Alloc_ReadHWLL_4K
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			Data1Mon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Timer_IrqHandler
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+	---------------------------------------------
+  ===================================================
+  _out/Cluster1/bin/Cluster1_Core0.txt:
+	---------------------------------------------
+	> AplReadRetry_Entrance
+		FunctionTable (or Register): gCbfReadRetryState
+			ReadRetry_Create
+			ReadRetry_Release
+			ReadRetry_Restore
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> Fcl_HandleIoCmdCompletion
+		FunctionPointer:
+			ReadCmdCallback
+			WriteCmdCallback
+			EraseCmdCallback
+		FunctionTable (or Register): gFioJobInfo
+	---------------------------------------------
+	> HalFct_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFct_DumpMemU32
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HandleNandPkgOperation
+		FunctionTable (or Register): gNandPkgOpTbl
+			NandPkg_DccTraining
+			NandPkg_IFDccTrainingRead
+			NandPkg_IFDccTrainingWrite
+			NandPkg_ReadDqTraining
+			NandPkg_ReadRetryAu
+			NandPkg_ReadRetrySSR
+			NandPkg_ReadRetryVthShift
+			NandPkg_SubmitFWLLTlcRead
+			NandPkg_SubmitGetFeatureCmd
+			NandPkg_SubmitGetFeatureLunCmd
+			NandPkg_SubmitHWLLTlcRead
+			NandPkg_SubmitMpRead
+			NandPkg_SubmitReadIdCmd
+			NandPkg_SubmitResetCmd
+			NandPkg_SubmitSetFeatureCmd
+			NandPkg_SubmitSetFeatureLunCmd
+			NandPkg_SubmitSetNoBusyCmd
+			NandPkg_SubmitSlcMpErase
+			NandPkg_SubmitSlcMpWrite
+			NandPkg_SubmitSlcRead
+			NandPkg_SubmitSlcSpErase
+			NandPkg_SubmitSlcSpWrite
+			NandPkg_SubmitSlcTouchRead
+			NandPkg_SubmitSpPageRegRead
+			NandPkg_SubmitSpPageRegWrite
+			NandPkg_SubmitTlcMpErase
+			NandPkg_SubmitTlcMpWrite
+			NandPkg_SubmitTlcSpErase
+			NandPkg_SubmitTlcSpWrite
+			NandPkg_SubmitZqCalibrationCmd
+			NandPkg_WriteDqTrainingRead
+			NandPkg_WriteDqTrainingWrite
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> Media_CompleteReq
+		FunctionTable (or Register): gMediaNpdJobDone
+			Npd_PatrolRead_JobDone
+			Npd_ReadBack_JobDone
+			Npd_ScanRead_JobDone
+			Npd_TouchRead_JobDone
+	---------------------------------------------
+	> Media_ServiceLoop
+		FunctionPointer:
+			ReadCmdCallback
+			WriteCmdCallback
+			EraseCmdCallback
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			MediaMon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Timer_IrqHandler
+			FclCqPackIntrHandler
+			FclAcqPackIntrHandler
+	---------------------------------------------
+	> HalXor_UpdateJobStatus
+		FunctionPointer:
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> GetErrorCount
+		FunctionPointer:
+			WriteReadLunBuffers
+			MeasureLunReadErrorCount
+			MeasureCeReadErrorCount
+			MeasureChannelReadErrorCount
+	---------------------------------------------
+	> HalBds_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> BdsDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> BdsMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalDsm_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpBusMonitorInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpCqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAcqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimEctLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRaidBuffCtrlTableInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedFifoStatsMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDecSttCamDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> EcuMonitorBusDumpPart1
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart2
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart3
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart4
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart5
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFlc_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> FlcDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+  ===================================================
+  _out/Cluster1/bin/Cluster1_Core1.txt:
+	---------------------------------------------
+	> AplReadRetry_Entrance
+		FunctionTable (or Register): gCbfReadRetryState
+			ReadRetry_Create
+			ReadRetry_Release
+			ReadRetry_Restore
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> Fcl_HandleIoCmdCompletion
+		FunctionTable (or Register): gFioJobInfo
+	---------------------------------------------
+	> HalFct_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFct_DumpMemU32
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HandleNandPkgOperation
+		FunctionTable (or Register): gNandPkgOpTbl
+			NandPkg_DccTraining
+			NandPkg_IFDccTrainingRead
+			NandPkg_IFDccTrainingWrite
+			NandPkg_ReadDqTraining
+			NandPkg_ReadRetryAu
+			NandPkg_ReadRetrySSR
+			NandPkg_ReadRetryVthShift
+			NandPkg_SubmitFWLLTlcRead
+			NandPkg_SubmitGetFeatureCmd
+			NandPkg_SubmitGetFeatureLunCmd
+			NandPkg_SubmitHWLLTlcRead
+			NandPkg_SubmitMpRead
+			NandPkg_SubmitReadIdCmd
+			NandPkg_SubmitResetCmd
+			NandPkg_SubmitSetFeatureCmd
+			NandPkg_SubmitSetFeatureLunCmd
+			NandPkg_SubmitSetNoBusyCmd
+			NandPkg_SubmitSlcMpErase
+			NandPkg_SubmitSlcMpWrite
+			NandPkg_SubmitSlcRead
+			NandPkg_SubmitSlcSpErase
+			NandPkg_SubmitSlcSpWrite
+			NandPkg_SubmitSlcTouchRead
+			NandPkg_SubmitSpPageRegRead
+			NandPkg_SubmitSpPageRegWrite
+			NandPkg_SubmitTlcMpErase
+			NandPkg_SubmitTlcMpWrite
+			NandPkg_SubmitTlcSpErase
+			NandPkg_SubmitTlcSpWrite
+			NandPkg_SubmitZqCalibrationCmd
+			NandPkg_WriteDqTrainingRead
+			NandPkg_WriteDqTrainingWrite
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> Media_CompleteReq
+		FunctionTable (or Register): gMediaNpdJobDone
+			Npd_PatrolRead_JobDone
+			Npd_ReadBack_JobDone
+			Npd_ScanRead_JobDone
+			Npd_TouchRead_JobDone
+	---------------------------------------------
+	> Media_ServiceLoop
+		FunctionPointer:
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			MediaMon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Timer_IrqHandler
+			FclCqPackIntrHandler
+			FclAcqPackIntrHandler
+	---------------------------------------------
+	> HalXor_UpdateJobStatus
+		FunctionPointer:
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> GetErrorCount
+		FunctionPointer:
+			WriteReadLunBuffers
+			MeasureLunReadErrorCount
+			MeasureCeReadErrorCount
+			MeasureChannelReadErrorCount
+	---------------------------------------------
+	> HalDsm_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpBusMonitorInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpCqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAcqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimEctLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRaidBuffCtrlTableInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedFifoStatsMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFlc_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> FlcDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> HalBds_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> BdsDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> BdsMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDecSttCamDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> EcuMonitorBusDumpPart1
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart2
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart3
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart4
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart5
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+  ===================================================
+  _out/Cluster1/bin/Cluster1_Core2.txt:
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> LoadFromStaticArea
+		FunctionTable (or Register): gLutWarmBootLoad
+			SyIn_LoadFromStatic
+			FTL_LoadFromStatic
+			GC_LoadFromStatic
+			ACR_LoadFromStatic
+			SsLog_LoadFromStatic
+	---------------------------------------------
+	> Lut_ProcMediaDone
+		FunctionPointer:
+			Debug_Printf
+		FunctionTable (or Register): gLutReqDoneFT
+			Lut_ReqDone_SI
+			Lut_ReqDone_SSLOG
+			Lut_ReqDone_ProcSlcErase
+			Lut_ReqDone_Shutdown
+			Lut_ReqDone_POR
+			Lut_ReqDone_Raid
+			Lut_ReqDone_SPOR
+			Lut_ReqDone_FullDump
+			Lut_ReqDone_WLL
+		FunctionTable (or Register): gLutReqErrorFT
+			Lut_ReqError_SI
+			Lut_ReqError_SSLOG
+			Lut_ReqError_ProcSlcErase
+			Lut_ReqError_Shutdown
+			Lut_ReqError_POR
+			Lut_ReqError_Raid
+			Lut_ReqError_SPOR
+			Lut_ReqError_FullDump
+			Lut_ReqError_WLL
+	---------------------------------------------
+	> Lut_ServiceLoop
+		FunctionTable (or Register): gLutProcMsgFuncTable
+			LutMsg_DebugFeature
+			LutMsg_Directive
+			LutMsg_Format
+			LutMsg_FwCommit
+			LutMsg_HostGetLbaStatus
+			LutMsg_HostGetLogLbaStatus
+			LutMsg_LogPage
+			LutMsg_LogPagePU
+			LutMsg_NotSupport
+			LutMsg_NpdPatrolReadOp
+			LutMsg_NpdRefreshOp
+			LutMsg_SI
+			LutMsg_Sanitize
+			LutMsg_SendCq
+			LutMsg_ShutDown
+			LutMsg_SmartOp
+			LutMsg_Trim
+			LutMsg_UpdateVac
+			LutMsg_telemetry
+		FunctionTable (or Register): gLutReqDoneFT
+			Lut_ReqDone_SI
+			Lut_ReqDone_SSLOG
+			Lut_ReqDone_ProcSlcErase
+			Lut_ReqDone_Shutdown
+			Lut_ReqDone_POR
+			Lut_ReqDone_Raid
+			Lut_ReqDone_SPOR
+			Lut_ReqDone_FullDump
+			Lut_ReqDone_WLL
+		FunctionTable (or Register): gLutReqErrorFT
+			Lut_ReqError_SI
+			Lut_ReqError_SSLOG
+			Lut_ReqError_ProcSlcErase
+			Lut_ReqError_Shutdown
+			Lut_ReqError_POR
+			Lut_ReqError_Raid
+			Lut_ReqError_SPOR
+			Lut_ReqError_FullDump
+			Lut_ReqError_WLL
+	---------------------------------------------
+	> Npd_LutProcNpdReq
+		FunctionTable (or Register): gLutProcMsgFuncTable
+			LutMsg_DebugFeature
+			LutMsg_Directive
+			LutMsg_Format
+			LutMsg_FwCommit
+			LutMsg_HostGetLbaStatus
+			LutMsg_HostGetLogLbaStatus
+			LutMsg_LogPage
+			LutMsg_LogPagePU
+			LutMsg_NotSupport
+			LutMsg_NpdPatrolReadOp
+			LutMsg_NpdRefreshOp
+			LutMsg_SI
+			LutMsg_Sanitize
+			LutMsg_SendCq
+			LutMsg_ShutDown
+			LutMsg_SmartOp
+			LutMsg_Trim
+			LutMsg_UpdateVac
+			LutMsg_telemetry
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_Printf
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> StoreStaticArea
+		FunctionTable (or Register): gLutWarmBootStore
+			SyIn_StoreToStatic
+			FTL_StoreToStatic
+			GC_StoreToStatic
+			ACR_StoreToStatic
+			SsLog_StoreToStatic
+	---------------------------------------------
+	> SyIn_ReqWait
+		FunctionTable (or Register): gLutReqDoneFT
+			Lut_ReqDone_SI
+			Lut_ReqDone_SSLOG
+			Lut_ReqDone_ProcSlcErase
+			Lut_ReqDone_Shutdown
+			Lut_ReqDone_POR
+			Lut_ReqDone_Raid
+			Lut_ReqDone_SPOR
+			Lut_ReqDone_FullDump
+			Lut_ReqDone_WLL
+		FunctionTable (or Register): gLutReqErrorFT
+			Lut_ReqError_SI
+			Lut_ReqError_SSLOG
+			Lut_ReqError_ProcSlcErase
+			Lut_ReqError_Shutdown
+			Lut_ReqError_POR
+			Lut_ReqError_Raid
+			Lut_ReqError_SPOR
+			Lut_ReqError_FullDump
+			Lut_ReqError_WLL
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+			Timer_Timer3IrqHandler
+	---------------------------------------------
+	> ACR_ProcUpdateReq
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			LutMon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Timer_IrqHandler
+			Timer_Timer3IrqHandler
+	---------------------------------------------
+	> HalXor_UpdateJobStatus
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> Lut_ServiceLoopPLP
+		FunctionTable (or Register): gLutProcMsgFuncTable
+			LutMsg_DebugFeature
+			LutMsg_Directive
+			LutMsg_Format
+			LutMsg_HostGetLbaStatus
+			LutMsg_HostGetLogLbaStatus
+			LutMsg_LogPage
+			LutMsg_LogPagePU
+			LutMsg_NotSupport
+			LutMsg_NpdPatrolReadOp
+			LutMsg_NpdRefreshOp
+			LutMsg_SI
+			LutMsg_Sanitize
+			LutMsg_SendCq
+			LutMsg_ShutDown
+			LutMsg_SmartOp
+			LutMsg_Trim
+			LutMsg_UpdateVac
+			LutMsg_telemetry
+		FunctionTable (or Register): gLutReqDoneFT
+			Lut_ReqDone_SI
+			Lut_ReqDone_SSLOG
+			Lut_ReqDone_ProcSlcErase
+			Lut_ReqDone_Shutdown
+			Lut_ReqDone_POR
+			Lut_ReqDone_Raid
+			Lut_ReqDone_SPOR
+			Lut_ReqDone_FullDump
+			Lut_ReqDone_WLL
+		FunctionTable (or Register): gLutReqErrorFT
+			Lut_ReqError_SI
+			Lut_ReqError_SSLOG
+			Lut_ReqError_ProcSlcErase
+			Lut_ReqError_Shutdown
+			Lut_ReqError_POR
+			Lut_ReqError_Raid
+			Lut_ReqError_SPOR
+			Lut_ReqError_FullDump
+			Lut_ReqError_WLL
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> Lut_OneTimeInit
+		FunctionPointer:
+	---------------------------------------------
+	> Lut_PlpProcMediaDone
+		FunctionTable (or Register): gLutReqDoneFT
+			Lut_ReqDone_FullDump
+			Lut_ReqDone_POR
+			Lut_ReqDone_ProcSlcErase
+			Lut_ReqDone_Raid
+			Lut_ReqDone_SI
+			Lut_ReqDone_SPOR
+			Lut_ReqDone_SSLOG
+			Lut_ReqDone_Shutdown
+			Lut_ReqDone_WLL
+		FunctionTable (or Register): gLutReqErrorFT
+			Lut_ReqError_SI
+			Lut_ReqError_SSLOG
+			Lut_ReqError_ProcSlcErase
+			Lut_ReqError_Shutdown
+			Lut_ReqError_POR
+			Lut_ReqError_Raid
+			Lut_ReqError_SPOR
+			Lut_ReqError_FullDump
+			Lut_ReqError_WLL
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+  ===================================================
+  _out/Cluster1/bin/Cluster1_Core3.txt:
+	---------------------------------------------
+	> AplReadRetry_Entrance
+		FunctionTable (or Register): gCbfReadRetryState
+			ReadRetry_Create
+			ReadRetry_Release
+			ReadRetry_Restore
+	---------------------------------------------
+	> DlForEachCallBack
+		FunctionPointer:
+			DumpTcb
+	---------------------------------------------
+	> Fcl_HandleIoCmdCompletion
+		FunctionTable (or Register): gFioJobInfo
+	---------------------------------------------
+	> HalFct_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFct_DumpMemU32
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HandleNandPkgOperation
+		FunctionTable (or Register): gNandPkgOpTbl
+			NandPkg_DccTraining
+			NandPkg_IFDccTrainingRead
+			NandPkg_IFDccTrainingWrite
+			NandPkg_ReadDqTraining
+			NandPkg_ReadRetryAu
+			NandPkg_ReadRetrySSR
+			NandPkg_ReadRetryVthShift
+			NandPkg_SubmitFWLLTlcRead
+			NandPkg_SubmitGetFeatureCmd
+			NandPkg_SubmitGetFeatureLunCmd
+			NandPkg_SubmitHWLLTlcRead
+			NandPkg_SubmitMpRead
+			NandPkg_SubmitReadIdCmd
+			NandPkg_SubmitResetCmd
+			NandPkg_SubmitSetFeatureCmd
+			NandPkg_SubmitSetFeatureLunCmd
+			NandPkg_SubmitSetNoBusyCmd
+			NandPkg_SubmitSlcMpErase
+			NandPkg_SubmitSlcMpWrite
+			NandPkg_SubmitSlcRead
+			NandPkg_SubmitSlcSpErase
+			NandPkg_SubmitSlcSpWrite
+			NandPkg_SubmitSlcTouchRead
+			NandPkg_SubmitSpPageRegRead
+			NandPkg_SubmitSpPageRegWrite
+			NandPkg_SubmitTlcMpErase
+			NandPkg_SubmitTlcMpWrite
+			NandPkg_SubmitTlcSpErase
+			NandPkg_SubmitTlcSpWrite
+			NandPkg_SubmitZqCalibrationCmd
+			NandPkg_WriteDqTrainingRead
+			NandPkg_WriteDqTrainingWrite
+	---------------------------------------------
+	> Kernel_CheckPreemption
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_Scheduling
+		FunctionPointer:
+	---------------------------------------------
+	> Kernel_TimerIsr
+		FunctionPointer:
+	---------------------------------------------
+	> Media_CompleteReq
+		FunctionTable (or Register): gMediaNpdJobDone
+			Npd_PatrolRead_JobDone
+			Npd_ReadBack_JobDone
+			Npd_ScanRead_JobDone
+			Npd_TouchRead_JobDone
+	---------------------------------------------
+	> Media_ServiceLoop
+		FunctionPointer:
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> PutFormatVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> PutVarFile
+		FunctionPointer:
+	---------------------------------------------
+	> Timer_IrqHandler
+		FunctionPointer:
+			Kernel_TimerIsr
+			Timer_Timer3IrqHandler
+	---------------------------------------------
+	> HalIrqGic_Handler
+		FunctionPointer:
+			MediaMon_IpcCmdInIsr
+			DebugDumpRecord_CaptureData
+			MemEcc_HandleIdsIrq
+			MemEcc_HandleTcmIrq
+			MemEcc_HandleDdrIrq
+			Timer_IrqHandler
+			Timer_Timer3IrqHandler
+			FclCqPackIntrHandler
+			FclAcqPackIntrHandler
+	---------------------------------------------
+	> HalXor_UpdateJobStatus
+		FunctionPointer:
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> GetErrorCount
+		FunctionPointer:
+			WriteReadLunBuffers
+			MeasureLunReadErrorCount
+			MeasureCeReadErrorCount
+			MeasureChannelReadErrorCount
+	---------------------------------------------
+	> HalDsm_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpBusMonitorInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpCqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAcqMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpArqLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSdttInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpAimEctLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpRaidBuffCtrlTableInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedFifoStatsMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorLutInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> DsmDumpSkippedDescriptorMemInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalFlc_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> FlcDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> NfidMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> HalBds_DumpInfo
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> BdsDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> BdsMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDumpRegInfo
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDump
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuDecSttCamDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> EcuMonitorBusDumpPart1
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart2
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart3
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart4
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+	> EcuMonitorBusDumpPart5
+		FunctionPointer:
+			Debug_Printf
+	---------------------------------------------
+  ===================================================
+  _out/Cluster2/bin/Cluster2_Core0.txt:
+	---------------------------------------------
+	> HostAdmin_ProcessIpcMessage
+		FunctionTable (or Register): gAdminProcMsgFuncTable
+			HostAdmin_HandleTrimEvent
+			HostAdmin_HandleResetEvent
+	---------------------------------------------
+	> Nvme_Isr
+		FunctionPointer:
+	---------------------------------------------
+	> PcieIrqHandler
+		FunctionPointer:
+	---------------------------------------------
+	> Pcie_IrqPerstIrqHandler
+		FunctionPointer:
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutCharFile
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> power8
+		FunctionPointer:
+	---------------------------------------------
+	> StoreStaticArea
+		FunctionTable (or Register): gAdminWarmBootStore
+			Admin_StoreToStatic
+	---------------------------------------------
+	> LoadFromStaticArea
+		FunctionTable (or Register): gAdminWarmBootLoad
+			Admin_LoadFromStatic
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> OneTimeInit
+		FunctionPointer:
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> State_RunStateMachine
+		FunctionPointer:
+	---------------------------------------------
+	> NvmeCmd_AsynchronousEventReport
+		FunctionPointer:
+			NvmeCmd_AsynchronousEventNotification
+	---------------------------------------------
+	> I2cCmd_IrqHandler
+		FunctionPointer:
+			I2cCmd_RxFullHandler
+			I2cCmd_TxAbrtHandler
+			I2cCmd_StopDetHandler
+	---------------------------------------------
+	> SmbusI2c_IrqHandler
+		FunctionPointer:
+			SmbusI2c_RxFullHandler
+			SmbusI2c_StopHandler
+			SmbusI2c_TxAbrtHandler
+			SmbusI2c_RdReqHandler
+			SmbusI2c_Slv2VPDHandler
+			SmbusI2c_Slv3BMHandler
+	---------------------------------------------
+	> NvmeCmd_VscNoData
+		FunctionPointer:
+	---------------------------------------------
+	> WriteOnDataTransferDone
+		FunctionPointer:
+	---------------------------------------------
+	> NvmeCmd_VscRead
+		FunctionPointer:
+	---------------------------------------------
+	> NvmeCmd_ProcessPendingList
+		FunctionPointer:
+			DecodeCommand
+			UpdateSanitizeTimerEvent
+	---------------------------------------------
+	> NvmeCmd_ProcessOneAdminCommand
+		FunctionPointer:
+			DecodeCommand
+			UpdateSanitizeTimerEvent
+	---------------------------------------------
+	> HandleAdminTransferDone
+		FunctionPointer:
+			DecodeCommand
+			UpdateSanitizeTimerEvent
+	---------------------------------------------
+	> State_DataXferDone
+		FunctionPointer:
+			DownloadCompletion
+	---------------------------------------------
+	> AdminDataTransferDone
+		FunctionPointer:
+			DownloadCompletion
+	---------------------------------------------
+	> HandleCiiAddrMatch
+		FunctionPointer:
+			Pcie_CiiOverrideVfPcieMsixTblSize
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+  ===================================================
+  _out/Cluster2/bin/Cluster2_Core1.txt:
+	---------------------------------------------
+	> HalSysTick_CheckTimerBitMap
+		FunctionPointer:
+	---------------------------------------------
+	> HalSysTick_IrqHandler
+		FunctionPointer:			
+			PowerDown_IdleAlarm1S
+			Temperature_DumpI2cDeviceValue
+			TMP112_TempDetect
+	---------------------------------------------
+	> I2cCmd_CheckI2cCmdBuf
+		FunctionPointer:
+	---------------------------------------------
+	> Mctp_MsgRecvHandler
+		FunctionPointer:
+	---------------------------------------------
+	> I2cCmd_IrqHandler
+		FunctionPointer:
+			I2cCmd_RxFullHandler
+			I2cCmd_TxAbrtHandler
+			I2cCmd_StopDetHandler
+	---------------------------------------------
+	> OneTimeInit
+		FunctionPointer:
+	---------------------------------------------
+	> PowerDown_CoreIdleEntry
+		FunctionPointer:
+	---------------------------------------------
+	> PutCharFile
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> PutDataFile
+		FunctionPointer:
+			Debug_PrintfNolock
+			HalCpu_SpinUnlock
+	---------------------------------------------
+	> power8
+		FunctionPointer:
+	---------------------------------------------
+	> main
+		FunctionPointer:
+	---------------------------------------------
+	> HalCpu_WaitForFwUpdated
+		FunctionPointer:
+	---------------------------------------------
+	> SmbusI2c_IrqHandler
+		FunctionPointer:
+			SmbusI2c_RxFullHandler
+			SmbusI2c_StopHandler
+			SmbusI2c_TxAbrtHandler
+			SmbusI2c_RdReqHandler
+			SmbusI2c_Slv2VPDHandler
+			SmbusI2c_Slv3BMHandler
+	---------------------------------------------
+	> FirmwareImage_Download
+		FunctionPointer:
+			FirmwareImage_UpdateLoader
+			FirmwareImage_UpdateFCL
+			FirmwareImage_UpdateMain
+	---------------------------------------------
+	> Mctp_SendMsg
+		FunctionPointer:
+	---------------------------------------------
+	> HalIpcc_DebugDump
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------
+	> DumpMemU32PerLine4Dw
+		FunctionPointer:
+			Debug_Printf
+			Debug_Printf_WO_Tag
+			Debug_PrintfNolock
+	---------------------------------------------

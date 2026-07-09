@@ -1,0 +1,35 @@
+header:
+{
+    trusted: false
+    architecture: x32
+    oemuniqueid: 0x4D52564C
+    loadaddress: 0
+    softwareprotocolversion: 0x00000100
+}
+
+loadimage:
+{
+    imageindex: 0
+    mediaid: 0
+    partition: 0
+    mediasourceaddress: -1
+    loadaddress: -1
+    filepath: -1
+}
+
+hashimage:
+{
+    imageindex: 0
+    hashalgorithm: csum32
+}
+
+corecontrol:
+{
+    coreid: 0
+    startaddress: -1
+}
+
+
+
+
+

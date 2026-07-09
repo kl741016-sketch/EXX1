@@ -1,0 +1,265 @@
+;-----------------------------------------------------------------------------
+;
+; Copyright (c) 2019 Marvell International Ltd. and its affiliates.
+; All rights reserved.
+;
+;-----------------------------------------------------------------------------
+#include "MemoryMapM7.h"
+#include "MemoryMapShared.h"
+
+;----------------------------------------------------------------------------
+; ROM layout: single linear region VS multiple scattered regions
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+; ROM TCM LOAD
+;----------------------------------------------------------------------------
+ITCM_LOAD   ITCM_M7C0_ADDR  ITCM_M7C0_SIZE
+{
+    ; itcm code region
+    ITCM_CODE    ITCM_M7C0_ADDR  ITCM_M7C0_SIZE
+    {
+        * (vector_code, +First)
+        * (InRoot$$Sections)
+
+        * (itcm_code)
+        * (+RO)
+    }
+
+    ; itcm data region
+    ITCM_DATA   +0
+    {
+        * (itcm_data_ro)
+        * (itcm_data)
+    }
+
+    ; itcm data UI region
+    ITCM_DATA_UI +0 UNINIT
+    {
+        * (itcm_data_ui)
+    }
+
+    ; To get last used ITCM address
+    ITCM_USED_LAST  +0 UNINIT
+    {
+        * (itcm_used_last)
+    }
+}
+
+;----------------------------------------------------------------------------
+; DATA TCM LOAD
+;----------------------------------------------------------------------------
+DTCM_LOAD   D0TCM_M7C0_ADDR (D0TCM_M7C0_SIZE + D1TCM_M7C0_SIZE)
+{
+    DTCM_CODE   DTCM_M7C0_ADDR
+    {
+        * (dtcm_code)
+    }
+
+    ; Fast data region
+    DTCM_DATA   +0
+    {
+        * (dtcm_data_ro)
+        * (dtcm_data)
+
+        * (+RW,+ZI)
+    }
+
+    ; To get last used DTCM address
+    DTCM_USED_LAST  +0 UNINIT
+    {
+        * (dtcm_used_last)
+    }
+
+    ; To check DTCM overflow
+    DTCM_LAST       (D0TCM_M7C0_ADDR + D0TCM_M7C0_SIZE + D1TCM_M7C0_SIZE) EMPTY -0x10
+    {
+    }
+}
+
+;----------------------------------------------------------------------------
+; IDS MEMORY LOAD
+;----------------------------------------------------------------------------
+BMP_LOAD    HW_IDS_M7_BMP_ADDR  HW_IDS_BMP_SIZE
+{
+    ; Queue Bitmap, DO NOT change the order
+    IPCCQ_INIT_DONE_BITMAP HW_IDS_M7_BMP_ADDR UNINIT IPCCQ_INIT_DONE_BMP_SIZE
+    {
+        * (ipccq_init_done_bmp_data)
+    }
+    IPCCQ_BITMAP +0 UNINIT IPCCQ_BMP_SIZE
+    {
+        * (ipccq_bmp_data)
+    }
+    NVMEQ_INIT_DONE +0 UNINIT NVMEQ_INIT_DONE_SIZE
+    {
+        * (nvmeq_init_done)
+    }
+    DSMQ_BITMAP +0 UNINIT DSMQ_BMP_SIZE
+    {
+        * (dsmq_bmp_data)
+    }
+    XORQ_BITMAP     +0  UNINIT  XORQ_BMP_SIZE
+    {
+        * (xorq_mode_done_bmp_data)
+    }
+    NVME_INIT_DONE  +0  UNINIT  NVME_INIT_DONE_SIZE
+    {
+        * (nvme_init_done)
+    }
+    PLP_BITMAP  +0  UNINIT  PLP_INIT_DONE_SIZE
+    {
+        * (plp_set_charge_done_bmp_data)
+    }
+}
+
+IDS_LOAD    HW_IDS_M7C0_ADDR    HW_IDS_M7C0_SIZE
+{
+    ; IDS code region
+    IDS_CODE    +0
+    {
+        * (ids_code)
+    }
+
+    ; IDS data region
+    IDS_DATA    +0
+    {
+        * (ids_data_ro)
+        * (ids_data)
+    }
+
+    ; IDS data UI region
+    IDS_DATA_UI +0 UNINIT
+    {
+        * (ids_data_ui)
+    }
+
+    ; To store raid code
+    IDS_RAID_USED  +0
+    {
+        * (ids_raid_used)
+    }
+    IDS_NSMGR_USED  +0
+    {
+        * (ids_nsmgr_used)
+    }
+    IDS_GETLGPG_USED  +0
+    {
+        * (ids_getlgpg_used)
+    }
+
+    ; To get last used IDS address
+    IDS_USED_LAST      +0 UNINIT
+    {
+        * (ids_used_last)
+    }
+
+    ; To check STCM overflow
+    IDS_LAST           HW_IDS_M7C0_ADDR + HW_IDS_M7C0_SIZE EMPTY -0x10
+    {
+    }
+}
+ScatterAssert(LoadBase(IDS_LAST) < (HW_IDS_M7_ADDR + HW_IDS_SIZE))
+ScatterAssert(LoadBase(IDS_LAST) < (HW_IDS_M7_ADDR + HW_IDS_SHARED_SIZE))
+
+IDS_CLUSTER_SHARED_LOAD  HW_IDS_C2SH_ADDR    HW_IDS_CLU2_SHARE_SIZE
+{
+    ; IDS data region
+    IDS_CLUSTER_SHARED_DATA    +0
+    {
+        * (ids_cluster_share_data)
+    }
+}
+
+IDS_M7_SHARED   HW_IDS_M7SH_ADDR    HW_IDS_SHARE_SIZE
+{
+    ; IDS data region
+    IDS_SHARE_DATA    +0
+    {
+        * (ids_share_data)
+    }
+}
+
+SSPM_CODE_LOAD HW_IDS_M7_MINI_CODE_ADDR HW_SHARED_SPM_CODE_SIZE
+{
+    SSPM_CODE HW_IDS_M7_MINI_CODE_ADDR UNINIT
+    {
+        * (code_mini_sh)
+    }
+
+    ; To check SSPM overflow
+    SSPM_CODE_LAST       HW_IDS_M7_MINI_CODE_ADDR+HW_SHARED_SPM_CODE_SIZE EMPTY -0x10
+    {
+    }
+}
+;----------------------------------------------------------------------------
+; DRAM Load
+;----------------------------------------------------------------------------
+DRAM_LOAD   HW_DDR_M7C0_CODE_ADDR    HW_DDR_M7C0_CODE_SIZE
+{
+    DRAM_CODE +0
+    {
+        * (dram_code)
+        * (.rodata.str1.1)
+    }
+
+    DRAM_DATA   +0
+    {
+        * (dram_data_ro)
+        * (dram_data)
+    }
+
+    ; To store raid code
+    DRAM_RAID_USED  +0
+    {
+        * (dram_raid_used)
+    }
+
+    DRAM_DATA_UI +0 UNINIT
+    {
+        * (dram_data_ui)
+    }
+
+    ; To check DDR overflow
+    DRAM_CODE_LAST (HW_DDR_M7C0_CODE_ADDR + HW_DDR_M7C0_CODE_SIZE) EMPTY -0x10
+    {
+    }
+}
+ScatterAssert(LoadBase(DRAM_CODE_LAST) < (HW_DDR_M7C0_CODE_ADDR + HW_DDR_M7C0_CODE_SIZE))
+
+DRAM_OTF_DATA_LOAD HW_DDR_M7OTFDATA_ADDR HW_DDR_OTFDATA_SIZE
+{
+    DRAM_OTF_DATA HW_DDR_M7OTFDATA_ADDR UNINIT
+    {
+        * (dram_otf_share_data)
+    }
+
+    DRAM_OTF_DATA_USED_LAST +0 UNINIT
+    {
+        * (dram_otf_used_last)
+    }
+
+    ; To check DDR overflow
+    DRAM_OTF_DATA_LAST (HW_DDR_M7OTFDATA_ADDR + HW_DDR_OTFDATA_SIZE) EMPTY -0x10
+    {
+    }
+}
+
+DRAM_SHARE_DATA_LOAD HW_DDR_M7SHDARA_ADDR HW_DDR_SHARE_DATA_SIZE
+{
+    DRAM_SHARED_DATA HW_DDR_M7SHDARA_ADDR UNINIT
+    {
+        * (dram_share_data)
+    }
+
+    DRAM_SHARED_USED_LAST +0 UNINIT
+    {
+        * (dram_share_used_last)
+    }
+
+    ; To check DDR overflow
+    DRAM_SHARE_DATA_LAST (HW_DDR_M7SHDARA_ADDR + HW_DDR_SHARE_DATA_SIZE) EMPTY -0x10
+    {
+    }
+}
+ScatterAssert(LoadBase(DRAM_SHARE_DATA_LAST) < (HW_DDR_M7SHDARA_ADDR + HW_DDR_SHARE_DATA_SIZE))

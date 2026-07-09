@@ -1,0 +1,39 @@
+# -----------------------------------------------------------------------------
+#
+# Copyright (c) 2021-2021 SSSTC International Ltd. and its affiliates.
+# All rights reserved.
+#
+# -----------------------------------------------------------------------------
+
+#------------------------------------------------------------------------------
+# Include path
+#------------------------------------------------------------------------------
+DATA_INCLUDE_DIR += -IHost/Common
+#------------------------------------------------------------------------------
+# Include component makefile
+#------------------------------------------------------------------------------
+include Share/Share.mak                 # Build Share
+
+
+ifeq ($(_CPU_FUNC_), HOST_MAIN)
+  include Host/Host.mak               # Build Host
+else ifeq ($(_CPU_FUNC_), DATA1_MAIN)
+  include Data/Data.mak       # Build Engine Core
+else ifeq ($(_CPU_FUNC_), MEDIA_MAIN)
+  include Media/Media.mak             # Build Media
+endif
+
+
+#------------------------------------------------------------------------------
+# Object file list
+#------------------------------------------------------------------------------
+BUILD_OBJS += $(SHARE_OBJS)
+
+ifeq ($(_CPU_FUNC_), HOST_MAIN)
+  BUILD_OBJS += $(HOST_OBJS)
+else ifeq ($(_CPU_FUNC_), DATA1_MAIN)
+  BUILD_OBJS += $(DATA_OBJS)
+  BUILD_OBJS += $(OBJ_DIR)/Host/Common/NvmeFwia.o
+else ifeq ($(_CPU_FUNC_), MEDIA_MAIN)
+  BUILD_OBJS += $(MEDIA_OBJS)
+endif

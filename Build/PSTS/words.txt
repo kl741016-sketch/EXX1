@@ -1,0 +1,2633 @@
+__help_install__
+Program Requirements:
+
+    - Requires Python version 3.6 or higher to be installed on your system.
+    
+    - Requires a Python Module to be installed in your Python environment. 
+
+        pip install cryptography
+
+    - Requires OpenSSL to be installed on your system with a System 
+      Environment Variable pointing to the OpenSSL executable. The name of the
+      System Environment Variable must be: 
+            
+            OpenSSL_path
+
+        -- on Linux, use the export command to make the variable persistent.
+
+                export OpenSSL_path=/path_to_openssl_executable
+
+        -- on Windows, use the Control Panel, System Properties, Environment
+           Variables widget. 
+__end_help_install__
+__help_tim4__
+
+------- Build a TIMV4 binary -------
+Usage:
+
+python build_timv4.py [parameters]
+    
+    Possible First Parameters:
+
+        -timv4
+            Initiates the TIMV4 build process. Additional parameters are
+            required as specified below. 
+               
+        -about
+            Returns the version of the TIM Builder module.
+
+        -help 
+            Prints this help text
+    
+    Required Parameters for the TIMV4 build process:
+        
+        -in_timtext <path>
+            Provide a fully qualified path to a TIMV4 Text Descriptor File for 
+            processing.
+
+    Optional Parameters:
+
+        -output_file <filename>
+            If not specified, the resulting binary TIMV4 file produced will be
+            named "tim_binary.bin" and will be placed in the default working
+            folder or the folder specified by the "-working" parameter below. 
+
+        -patch_file <path to file>
+            An optional parameter to specify a patch file that will do string
+            replacement within the TIM text file before processing. The patch
+            file should be of the form:
+
+                $variable_name1 = variable_value1
+                $variable_name2 = variable_value2
+
+            where each definition is on its own line. Variable names and values
+            should not contain spaces.
+
+        -working <folder path>
+            If not specified, a subfolder will be created under the user's home
+            folder called "pst_working". You may override this default by 
+            specifying a different folder, and if the folder does not exist, it 
+            will be created for you. 
+
+        -quiet 
+            This switch turns off all informational messages during operation. 
+            All messages that are considered to be fatal to the proper operation 
+            of this script will still be shown.  
+
+        
+__end_help_tim4__
+__help_encode__
+This is help on decode and encode
+
+__end_help_encode__
+
+__help_keys__
+Usage:
+    python keys.py [parameters]
+
+    Possible First Parameters (sets the Mode of operation):
+
+        -generate
+            Initiates the generation of one or more keys. The output file
+            formats used for the keys are relative to the key type. Keys can be 
+            converted into different formats using the -convert mode available 
+            in this module. When keys are generated, there is an additional file
+            created that is a binary structure containing the public components
+            of the key along with the bit size of the key. This file may be used
+            for OTP provisioning according to the eHSM security architecture. 
+            
+            Associated parameters are required and are listed below. 
+
+            Associated parameters:
+            ----------------------
+
+                -key_type <string value>
+                    Possible types are:
+                        rsa
+                        ecdsa
+                        aes 
+                            (Note: A 16 byte IV and AAD binary will be 
+                             generated along with an AES key. If you require
+                             a different size IV or AAD binary, use the 
+                             random_bytes key type.)
+                        random_bytes
+                            (Note: The size of the byte stream is specified in 
+                             bits but will be adjusted to the number of whole
+                             bytes.)
+
+                -curve <string>
+                    Only applicable to the generation of ECDSA keys. Possible 
+                    values are:
+                        prime256v1
+                        secp384r1
+                        secp521r1
+
+                
+                -bit_size <integer>
+                    Specifies the size of the key to generate. The value is in 
+                    Bits.
+
+                -count <integer>
+                    If not specified, a single key will be generated. Otherwise,
+                    the count specifies the number of keys to generate. If this
+                    parameter is used, the file names of the keys will be 
+                    automatically generated using the key_type, key_size, along
+                    with a time stamp in the file name.
+
+                -out_file <file name>
+                    If only a single key file is generated, you may specify the
+                    file name for the output file. The file will be generated in
+                    the Default Working Folder or the folder specified using 
+                    the Optional parameter -working which will set an alternate 
+                    working folder.    
+
+                
+
+        -convert
+            Convert key formats from some input format to an output format. 
+            Additional parameters are required and are listed below.
+
+            Associated Parameters:
+            ----------------------
+            -in_file <path>
+                The path to the key to be processed. 
+
+            -out_file <file name>
+                The file will be generated in the Default Working folder or the 
+                folder specified with the optional parameter -working which sets
+                an alternative working folder.
+
+            -in_format <string>
+                Valid in_format strings are:
+                    * ecpem 
+                        Used for ECDSA keys in PEM format
+                    * rsapem
+                        Used for RSA keys in PEM format
+                    * base64
+                        Used for AES keys in base64 format
+                    * bin
+                        Used for AES Keys, IV, and AAD in binary format 
+                    * hex
+                        Used for AES Keys, IV, and AAD in raw hex format
+
+            -out_format <string>
+                Valid out_format strings are:
+                    * public
+                        Used to convert a private ECDSA or RSA key to a public
+                        key in PEM format
+                    * base64
+                        Used to convert AES keys in binary or raw hex format to 
+                        base64
+                    * text
+                        Used to dump the contents of a PEM formatted key to text
+                        for the purpose of inspection or further processing.
+                    * bin
+                        Used to convert data in Raw Hex format to binary 
+                    * hex
+                        Used for convert data in binary format to Raw Hex
+                    * pstruct
+                        Used to convert RSA or ECDSA private key PEM files into
+                        a binary structure used for provisioning the OTP 
+                        fuses in the SOC. The structure begins with the first
+                        4 bytes containing the size of the key in bits. The rest
+                        of the data is variable depending on the size of the
+                        key. The Public Components of the key are processed in 
+                        the format required by the BootROM and eHSM firmware. 
+                        For RSA keys, the data is the Public component followed
+                        by the modulus. For ECDSA keys, the data is the x 
+                        component followed by the y component. 
+
+
+        -wrap
+            Perform a key wrap (Key Encryption) operation on an AES key. This 
+            will require the specification of another AES key called the 
+            "wrapper key" which will be used to encrypt the AES key. The input
+            format of the keys may be in Raw Hex or binary, and is specified 
+            by the -in_format parameter. Note that the -in_format parameter is 
+            also used for converting key formats, but only the "hex" and "bin"
+            values are allowed for this key wrap operation. 
+
+            Associated Parameters:
+            ----------------------
+                -in_format <string>
+                    Sets the mode for the input data to be in binary or Raw Hex
+                    format. If the data is in binary format, you specify the
+                    keys as file paths. If the data is in Raw Hex format, you
+                    will specify the keys as strings of Raw Hex. Valid strings
+                    are:
+                        * bin
+                        * hex
+
+                -key_to_wrap <path or Raw Hex as specified by -in_format>
+                    The path or the Raw Hex representation of the key that will
+                    be wrapped.
+
+                -wrapping_key <path or Raw Hex as specified by -in_format>
+                    The path or the Raw Hex representation of the key that will 
+                    be used to wrap the key. 
+
+        -unwrap
+            Unwrap or un-encrypt and AES key that was formerly wrapped. This 
+            will require the specification of the original "wrapper key" that
+            was used to perfom the original wrapping. The input
+            format of the keys may be in Raw Hex or binary, and is specified 
+            by the -in_format parameter. Note that the -in_format parameter is 
+            also used for converting key formats, but only the "hex" and "bin"
+            values are allowed for this key wrap operation. 
+            
+            Associated Parameters:
+            ----------------------
+                -in_format <string>
+                    Sets the mode for the input data to be in binary or Raw Hex
+                    format. If the data is in binary format, you specify the
+                    keys as file paths. If the data is in Raw Hex format, you
+                    will specify the keys as strings of Raw Hex. 
+
+                -key_to_unwrap <path or Raw Hex as specified by -in_format>
+                    The path or the Raw Hex representation of the key that will
+                    be unwrapped.
+
+                -wrapping_key <path or Raw Hex as specified by -in_format>
+                    The path or the Raw Hex representation of the key that will 
+                    be used to unwrap the key. 
+
+
+        -analyze
+            This prints to the screen the results of an interrogation of a key
+            file. It will determine the key type, key size, and if it's an 
+            ECDSA key, the curve name of the key.
+
+            Associated Parameters:
+            ----------------------
+            -in_file <path>
+                Specifies the input key file to analyze. 
+    
+    Optional Parameters:
+
+        -working <folder path>
+            If not specified, a subfolder will be created under the user's home
+            folder called "pst_working". You may override this default by 
+            specifying a different folder, and if the folder does not exist, it 
+            will be created for you. 
+
+        -hash <string>
+            This informs this tool to generate a hash of the key. The data that 
+            is hashed is the binary data of the key that would be used by the
+            BootROM or eHSM security engine. Possible string values for this 
+            operation are:
+                sha256
+                sha3-256
+                sha384
+                sha3-384
+                sha512
+                sha3-512
+
+        -quiet 
+            This switch turns off all informational messages during operation. 
+            All messages that are considered to be fatal to the proper operation 
+            of this script will still be shown.  
+
+        -about
+            Prints to the screen the version of this module. 
+
+        -help
+            Prints this help text to the screen.
+
+__end_help_keys__
+
+__help_ext_sign__
+Attach an externally generated signature to a binary TIM.
+
+
+Usage:
+    python ext_sign.py [parameters]
+
+Parameters:
+    -in_timbin <path to file>
+        The path to the binary TIM file that will have the signature attached.
+
+    -signature_path <path to signature>
+        The path to the DER formatted signature binary. If you had used the 
+        sign.py script to sign the TIM file, the raw DER formatted signature
+        will have been created in the working folder and would be named: 
+
+            tempsignature.bin
+
+    -in_key <path to key>
+        The path to the Public key that would be used to authenticate the TIM.
+
+    -out_file <path>
+        The path to an output file to write the completed binary to.
+
+    -working <folder path>
+        Optional - Specifies a working folder to place output and any temporary 
+        files. If not specified, the default working folder is used. 
+
+    -quiet
+        Optional - This switch informs the tool to inhibit messages about the 
+        operation of the tool. However, fatal error messages are still shown. 
+
+    -help
+        Optional - Produce this help file. 
+
+    -about
+        Optional - Print the version of this module.
+
+
+__end_help_ext_sign__
+
+__help_encrypt__
+
+Encrypt files and apply the proper Encrypted Image Header to the top of the 
+encrypted file. 
+
+Usage:
+    python encrypt.py [parameters]
+
+Parameters:
+    -in_file <path to file>
+        The path to the file to be encrypted.
+
+    -out_file <file name>
+        The file name to be used for the resulting encrypted file. The default 
+        working folder will be used with the file name. If a new working folder
+        is required, then use the -working parameter to specify the new working
+        folder. 
+
+    -mode <string>
+        Defines the encryption scheme which can be one of:
+            gcm
+            ctr 
+            cbc 
+
+    -header 
+        Optional - If specified, attaches an Encrypted Image Header to the
+        encrypted data. The header style is the Encrypted Image Header with
+        Token and SchemeID. If not specified, the image is simply encrypted
+        using the encryption key and supporting AAD and IV if appropriate. 
+
+    -header_legacy
+        Optional - If specified applies the legacy Encrypted Image Header to
+        the encrypted data. This parameter is mutually exclusive to the Header
+        parameter above. It is not recommended for current eHSM compatibility.
+
+    -in_key <path to file>
+        Specifies the path to the Base64 encoded AES key that will be used to 
+        encrypt the file. 
+
+    -key_id <integer>
+        Required if the -header parameter is used. This is data that would be 
+        stored in the Encrypted Image Header. If the -is_l0kek switch is used, 
+        this value must be in the range of 0 to 3. If the -is_l0kek switch is 
+        not used, this value can be in the range of 0 to 0xffffff. 
+
+    -is_l0kek
+        Optional - if used, it defines the key to be an L0 Key Encryption Key
+        that is stored in the fuses of the SOC. Bit 31 will be set in the
+        version of the Encrypted Image Header. Refer to the information about
+        the use of the -key_id parameter for the range of valid values for the
+        key ID. 
+
+    -in_iv <path to file>
+        All supported encryption schemes require an Initial Vector. The IV must 
+        be in binary format. 
+
+    -in_aad <path to file>
+        The GCM encryption scheme requires an Additional Data value. The AAD must
+        be in binary format. 
+    
+    -token_length <integer>
+        Specifies the length of the key token in bytes. 
+
+    -token <variable inputs>
+        The token can be specified in variable formats. The following formats
+        are supported:
+            * A HEX integer in the form 0xnnnnnnnn up to 12 bytes.
+            * A path to a binary file containing the token. No size limit is 
+              imposed on this binary file. However, the -token_length parameter
+              will define the length of the token. If the binary file has fewer
+              bytes than is defined by the -token_length parameter, the token
+              will be padded with 0x0 to satisfy the length of the token. 
+            * A string of Raw HEX values of the form AABB1122DDEE. Note that the
+              0x is missing from this string which would be seen as a Hex
+              integer. There is no limit on the number of bytes specified in
+              this format, and if fewer bytes are specified than the specified
+              token length, the token will be padded with 0x0 up to the
+              specified token length. 
+
+        When specifying the token as a HEX integer, the data is stored in 
+        little-endian format. Binary and Raw Hex formats are stored in the order
+        of the bytes in the string or file respectively.
+
+    -working <folder path>
+        Optional - Specifies a working folder to place output and any temporary 
+        files. If not specified, the default working folder is used. 
+
+    -quiet
+        Optional - This switch informs the tool to inhibit messages about the 
+        operation of the tool. However, fatal error messages are still shown. 
+
+    -help
+        Optional - Produce this help file. 
+
+    -about
+        Optional - Print the version of this module.
+
+
+__end_help_encrypt__
+__help_measure__
+
+Measure files, create measured image header, and derive keys from the CDI.
+
+Usage:
+    python measure.py <parameters>
+
+First parameters: (Sets the mode to either "measure" or "derive_key")
+
+    -measure 
+        Sets the mode for the measure operation. Additional parameters are 
+        required.
+
+        Associated Parameters:
+
+            -in_file <path>
+                Specifies the path to a binary file that will be measured. 
+                
+            -in_key <path>
+                Specifies the base64 encoded AES key that will be used to
+                compute the CDI value.
+
+            -hash <string>
+                Specifies the hash algorithm that will determine the size of the 
+                CDI value. Possible values for the hash string are:
+
+                    sha256 (Use this value for Vail)
+                    sha3-256
+                    sha384
+                    sha3-384
+                    sha512
+                    sha3-512
+            
+            -header <string>
+                Specifies the Measured Image Header style. One has the hash
+                algorithm, and the other does not. The style without the hash
+                algorithm is a legacy style. Possible values are:
+
+                    withhash
+                    nohash
+
+            -out_file <file name>
+                Specifies an output file name to be used for the measured file.
+                If not used, then an generic name will be created for you.
+
+    -derive_key
+        Derive a new AES key using the CDI value computed by the measure
+        operation. 
+
+        Associated Parameters:
+
+            -in_cdi <path>
+                Specifies the binary CDI value that was generated for the 
+                measured file. 
+
+            -in_key <path>
+                Specifies the base64 AES key that will be used to compute a 
+                derived key from the CDI value. 
+
+            -out_file <file name>
+                Specifies an output file name for the generated file. If not
+                used, then a generic name will be created for you.
+
+    Optional parameters (Can be used with -measure and -derive_key)
+
+        -working <folder path>
+            Optional - Specifies a working folder to place output and any
+            temporary files. If not specified, the default working folder is
+            used. 
+
+        -quiet
+            Optional - This switch informs the tool to inhibit messages about
+            the operation of the tool. However, fatal error messages are still
+            shown. 
+
+        -help
+            Optional - Produce this help file along with installation
+            instructions for this program. 
+
+        -about
+            Optional - Print the version of this module.
+
+__end_help_measure__
+__help_psts_overview__
+
+Welcome to the Platform Security Tool Suite, commonly known as the PSTS. This 
+Python based tool provides utilities that assist the user in support of the 
+Secure BootROM and Embedded Hardware Security Module (eHSM) that are components
+of the Security Architecture used for embedded systems at Marvell. 
+
+This PSTS a collection of Python Command-line scripts that provide the
+following functions:
+
+    * Compiling a TIM Text Descriptor File into a TIM Binary file.
+    * Generation of RSA, ECDSA, and AES keys used for digital signatures and 
+      encryptions. Key hashes are often required to 
+    * Conversion of key file formats as required by the Security Infrastructure. 
+    * Digital Signing of images used for Secure Boot Operations.
+    * Encryption of images with the application of special Encrypted Image
+      Headers.
+    * Measurement of images for use with Measured Boot operations. These images
+      will have a special Measured Image Header applied to them in support of 
+      the eHSM requirements. 
+    * Key Derivation used for Measured-Encrypted Boot operations. 
+    * ECC or Error-Correcting-Code generation for OTP data stored in the SOC.
+
+The individual CLI scripts are intended to become part of larger production 
+environments where automation of complex multi-step build or validation tasks 
+need to be reliably repeated. This will be the normal usage of the PSTS. 
+However, these scripts rely on the fact that the user already understands what
+needs to be done, and may already have a fully formed TIM Text Descriptor file
+that is used in all of the eHSM Secure Architectures. 
+
+In the event that some assistance is required to develop the TIM Text Descriptor
+file, or if there is some confusion about which of the CLI scripts are used to 
+perform a function, there is a GUI script that can be used to assist the user. 
+
+The GUI has a tabbed panel dedicated to TIM Text development and contains
+templates for full TIM Text files that conform to a variety of eHSM secure
+modes, as well as a set of TIM component templates commonly known as blocks that
+can be used to build unique TIMs. 
+
+Additionally, the GUI contains an interface to the CLI script files. The GUI
+interface lists the functions that you will likely need to perform, then calls 
+the appropriate CLI script to perform those functions. The command line that is
+used to call those scripts is presented in the GUI so that the user can learn 
+which scripts are used and how to use them. 
+
+__end_help_psts_overview__
+
+__help_sign__
+
+Digitally sign images with various signature formats.
+
+NOTE: This script processes the raw DER signature into the format required to 
+      work properly with the BootROM and the eHSM security module. However, if 
+      you require the raw DER formatted signature, usually for use with the 
+      ext_sign.py script, a file named "tempsignature.bin" is always created and
+      placed in the current working folder.
+
+Usage:
+    python sign.py <parameters>
+
+Parameters:
+    
+    -in_file <file_path>
+
+        The path to the file to be signed.
+
+    -authcmd <Hex integer>
+
+        A HEX integer of the form 0x12345678. Instead of an input file to sign,
+        you may enter a HEX formatted integer indicating the eHSM authorization 
+        command to sign. Use of this parameter is mutually exclusive with the 
+        in_file parameter. When used, you should also use the challenge 
+        parameter to enter a 96-bit challenge data. 
+
+    -challenge <path to binary or raw HEX string>
+
+        When the authcmd parameter is used, you can use this parameter to enter
+        a 96-bit challenge data to be included in the eHSM authcmd structure. 
+        If not used, the sign.py script will generate a FIPS secure random 
+        challenge data for you. 
+
+    -in_key <key_path>
+
+        The path to the RSA or ECDSA key in PEM format that will be used to sign
+        the file. 
+
+    -hash <string>
+
+        Defines the hash algorithm that will be used for computation of the 
+        digital signature. The following strings are as follows:
+
+            sha256 (Use this value for Vail)
+            sha3-256
+            sha384
+            sha3-384
+            sha512
+            sha3-512
+
+        NOTE that when using ECDSA keys, it is recommended that you select a 
+        hash algorithm that matches the size of the ECDSA key in order to ensure 
+        the proper strength of the signature. In other words, if you use an 
+        ECDSA key of 384 bits, you should specify a 384 bit hash algorithm.
+
+    -tim_version <32-bit hex>
+
+        The eHSM architecture requires that compound images that are used within
+        TIM binaries contain a version field that matches the enclosing TIM. The
+        TIM version is specified within a TIM Text Descriptor in the Header
+        block of the TIM in the keyword named SoftwareProtocolVersion. 
+
+    -token_length <integer>
+
+        Specifies the expected length of the token in bytes.
+
+    -token <variable inputs>
+        The token can be specified in variable formats. The following formats are
+        supported:
+            * A HEX integer in the form 0xnnnnnnnn up to 12 bytes.
+            * A path to a binary file containing the token. No size limit is 
+              imposed on this binary file. However, the -token_length parameter
+              will define the length of the token. If the binary file has fewer 
+              bytes than is defined by the "token_length" parameter, the token 
+              will be padded with 0x0 to satisfy the length of the token. 
+            * A string of Raw HEX values of the form AABB1122DDEE. Note that the
+              0x is missing from this string which would be seen as a Hex integer.
+              There is no limit on the number of bytes specified in this format, 
+              and if fewer bytes are specified than the specified token length, 
+              the token will be padded with 0x0 up to the specified token length. 
+
+        When specifying the token as a HEX integer, the data is stored in 
+        little-endian format. Binary and Raw Hex formats are stored in the order
+        of the bytes in the string or file respectively. 
+
+    -ds_alg <string>
+
+        When using RSA keys for signatures, this specifies the variation of the 
+        PKCS mode of the signature. The following strings are allowed:
+
+            pkcs1p5
+            pkcs2p2
+
+        When an ECDSA key is used for the signature, this parameter is ignored, 
+        since signatures using ECDSA keys always conform to the pkcs2p2 method. 
+
+    -key_id <32-bit Hex integer>
+
+        The key ID is a 32-bit value that may need to coordinate with a key 
+        manifest within a TIM binary if this signed image is used as a 
+        compound image within that TIM binary. Otherwise, the value is 
+        arbitrary and just required to complete the full structure as defined by
+        the -format parameter. 
+
+    -format <string>
+
+        Defines the format of the structure of the digital signature. The 
+        following formats are available:
+
+            timv4_nt
+
+                This is the TIMV4 signature format with no token and is the 
+                format that is used for the current eHSM secure architecture. 
+                The signature structure will contain an attached TIMV4 key block
+                that contains the token along with the public components of the
+                key. 
+
+                The structure of the timv4_nt format is as follows:
+
+                |       field       | byte_size |        description         |
+                | ----------------- | --------- | -------------------------- |
+                | original data     | variable  | the data that is signed    |
+                | key block ASCII   | 4         | one of RSAT, or ECKT       |
+                | key block opcode  | 2         | 0x20                       |
+                | size of key block | 2         | size in bytes              |
+                | key ID            | 4         | The key id                 |
+                | token size        | 4         | The token size in bytes    |
+                | key algorithm id  | 2         | RSA = 1, ECDSA = 2         |
+                | key subtype       | 2         | depends on key (see below) |
+                | hash algorithm    | 4         | The specified hash         |
+                | key size (bits)   | 4         | size of key in bits        |
+                | public key data   | variable  | depends on key type        |
+                | token             | variable  | the actual token           |
+                | signature ASCII   | 4         | DSNT                       |
+                | signature opcode  | 2         | 0x1F                       |
+                | signature size    | 2         | size of sig block in bytes |
+                | key ID            | 4         | the key id                 |
+                | hash algorithm    | 4         | the specified hash         |
+                | TIM version       | 4         | See below...               |
+                | The signature     | variable  | Depends on the key type    |
+
+                (Key Subtype) For RSA keys there are variations on the 
+                PKCS implementation of the signature. This is specified by the
+                parameter "ds_alg" which takes a value of pkcs1p5 or pkcs2p2. 
+                Signatures using the pkcs2p2 variation are "salted" which 
+                creates a unique signature every time, where the pkcs1p5 variant
+                creates a consistent signature. 
+                
+                (TIM Version) If this signed image is a compound image that will
+                be referenced within a TIM, the version of the TIM must be part
+                of this signature to comply with the eHSM requirements. 
+
+            timv4_mo
+
+                This is a variation on the timv4_nt signature format. The 
+                difference is that the signature is applied only to the message
+                that is being signed. The _mo stands for "message only". 
+                The message is specified by the "in_file" parameter. In the 
+                timv4_nt variation the signature is applied to the message as
+                well as the data in the signature block structure.
+                Refer to the timv4_nt format for details. 
+
+            timv4
+
+                This is an older version of the signature format that contains 
+                a token in the signature structure instead of the key block
+                structure. Additionally, it does not reference a TIM version if
+                used to build a compound image. This format does not satify the
+                eHSM requirements, but is supported here for legacy products.
+
+                The structure of the timv4 format is as follows:
+
+
+                |       field       | byte_size |        description         |
+                | ----------------- | --------- | -------------------------- |
+                | original data     | variable  | the data that is signed    |
+                | key block ASCII   | 4         | one of RSAK, or ECKY       |
+                | key block opcode  | 2         | 0xA                        |
+                | size of key block | 2         | size in bytes              |
+                | key ID            | 4         | The key id                 |
+                | key algorithm id  | 2         | RSA = 1, ECDSA = 2         |
+                | key subtype       | 2         | depends on key (see below) |
+                | hash algorithm    | 4         | The specified hash         |
+                | key size (bits)   | 4         | size of key in bits        |
+                | public key data   | variable  | depends on key type        |
+                | signature ASCII   | 4         | DSIG                       |
+                | signature opcode  | 2         | 0x6                        |
+                | signature size    | 2         | size of sig block in bytes |
+                | key ID            | 4         | the key id                 |
+                | hash algorithm    | 4         | the specified hash         |
+                | Token size        | 4         | token size in bytes        |
+                | Token             | variable  | the token                  |
+                | The signature     | variable  | Depends on the key type    |
+
+    Optional parameters:
+
+        -align <integer>
+            Typically the signature and the original message is aligned to 4
+            bytes. Alignment to a different number of bytes may be done by 
+            specifying a byte count using this parameter. Padding of 0x0 will
+            be applied to the end of the resulting signed binary image. 
+
+        -working <folder path>
+            Optional - Specifies a working folder to place output and any
+            temporary files. If not specified, the default working folder is
+            used. 
+
+        -quiet
+            Optional - This switch informs the tool to inhibit messages about
+            the operation of the tool. However, fatal error messages are still
+            shown. 
+
+        -help
+            Optional - Produce this help file along with installation
+            instructions for this program. 
+
+        -about
+            Optional - This switch prints the current version of this script to
+            the console. 
+
+
+__end_help_sign__
+
+__help_external_digital_signatures__
+External Digital Signatures 
+
+The eHSM architecture requires that some external entity may be used to sign a
+TIM. 
+
+The reason this may be done is to enable the external entity to further protect 
+the private signing key by not releasing that private key to any other entity. 
+
+The process below describes what must be done to perform this operation:
+
+    1. The external entity must build the TIM binary with the Public Key in 
+       PEM format. The build_timv4.py script will detect that the key is a 
+       Public Key and will construct the TIM binary without a signature.
+       However, the Public components of the signing key will still be stored in
+       the TIM key block that is used for this digital signature. 
+
+    2. The external entity must use OpenSSL to sign the TIM binary. Depending on
+       whether the key is an RSA or ECDSA key, there are different OpenSSL 
+       commands required. Refer to the following example commands:
+
+       An ECDSA key or an RSA key using PKCS1.5 with a SHA256 hash
+       -----------------------------------------------------------
+
+       openssl dgst -sha256 -sign <private key> -out <path for DER signature>
+            <path to file to sign>
+
+       RSA Key using PKCS2.2 and a SHA256 hash
+       ---------------------------------------
+
+       openssl dgst -sha256 -sigopt rsa_padding_mode:pss 
+            -sigopt rsa_pss_saltlen:32 -sign <private key> -out <path to sig>
+            <path to file to sign>
+
+    3. The external entity then must use the ext_sign.py script to attach the
+       externally generated signature to the TIM binary. This script will 
+       require access to the RAW DER formatted signature file that was generated
+       using one of the commands above. The ext_sign.py script will process the
+       RAW DER signature file to make it compatible with the BootROM and eHSM
+       security engine, then attach the processed signature to the TIM binary.
+       The ext_sign.py script will also inspect the TIM binary to confirm that 
+       the TIM Header block contains the correct "signed TIM size" element.
+
+ 
+__end_help_external_digital_signatures__
+
+__help_ehsm__
+eHSM 
+==== 
+ 
+eHSM or Embedded Hardware Security Module is an architecture and a firmware.  
+The architecture successfully closes many gaps that were discovered in previous 
+security architectures and targets not only the physical deployment of secure 
+systems, but also processes for deployment such as the secure handling of files 
+during manufacturing.  
+ 
+It's a firmware in the sense that much more, if not all of the security 
+algorithms are moved to within a firmware module that has access to information 
+not available to other downstream firmware and software. This "firewalling" 
+technique along with additional dependence on trusted upstream components 
+ensures that your system complies with the most strict requirements of the 
+Federal Information Processing Standards (FIPS). 
+ 
+ 
+Marvell has implemented 3 distinct system boot modes to satisfy the different  
+levels of security that your system may require. These are: 
+ 
+    * Secure Boot 
+    * Secure-Encrypted Boot 
+    * Secure-Encrypted-Measured Boot 
+ 
+    Secure Boot 
+    -----------  
+ 
+    Secure Boot means that the files used in the deployment of the system have 
+    authentication (verification of the source) through the use of digital 
+    signatures. This is the lowest level of security offered by the eHSM 
+    architecture since it does not attempt to hide any data and has the least 
+    amount of dependence on the trust level of upstream modules.  
+ 
+    Secure-Encrypted Boot 
+    --------------------- 
+     
+    Secure-Encrypted Boot offers the next higher level of security to your 
+    system by encrypting the data as well as using digital signatures. AES 
+    encryption schemes are used to obfuscate the data in your system. 
+    Additionally, AES Key-wrapping is used to add another level of encryption to 
+    the keys themselves.  
+ 
+    Images that are encrypted will have what is called an Encrypted Image Header 
+    or EIH for short prepended to the image. This EIH contains information that 
+    enables the images to be decrypted in compliance with the eHSM architecture. 
+ 
+    Secure-Encrypted-Measured Boot 
+    ------------------------------ 
+ 
+    Secure-Encrypted-Measured boot is the highest level of security that the 
+    eHSM architecture offers. Although it's a valid security architecture to  
+    have Secure and Measured without Encryption, the Marvell eHSM model does not 
+    support it at this time.  
+ 
+    The Measured part of this security scheme involves a concept of a Compound 
+    Device Identifier or CDI for short. The CDI is essentially a hash of an 
+    image mathematically combined with a secret AES key. 
+ 
+    When an image is "measured" the CDI is then prepended to the image in what 
+    is called a Measured Image Header or MIH for short. The CDI is then used to 
+    derive an AES key that will be used to encrypt or decrypt a downstream 
+    image. This means that both an MIH and EIH will be prepended to images if 
+    the Secure-Encrypted-Measured boot is used. This also means that there is an 
+    order to the headers applied to the image, and the EIH is always at the top, 
+    followed by the MIH. This means you must perform a "measure" on the image
+    before doing an encryption. These are separate functions within the PSTS.
+ 
+    Root and Generic TIMs 
+    --------------------- 
+ 
+    The eHSM introduces a concept of Root and Generic TIMs. A Root TIM is the 
+    TIM that is most dependent on the data within the OTP, is the first in the 
+    chain of TIMs that may be used in a system, and contains the Key Manifest 
+    that will register all other keys used in downstream as well as the Root 
+    TIM. The Generic TIM is typically a standard image loader style TIM and will 
+    contain TIM blocks to load and hash the executable images for the system. 
+    The Generic TIM will likely also contain TIM functions that transfer control 
+    to some other CPU within that system to begin execution of those loaded 
+    images. 
+ 
+    Key IDs 
+    ------- 
+ 
+    The eHSM architecture makes heavy use of Key IDs and manifests to register 
+    and authenticate the keys used within the system. Additionally, the Key ID 
+    can be adjusted to revoke a key that may be compromised. The eHSM OTP 
+    structure contains 4 key slots for this use, numbered from key slot 0 to 3. 
+    The initial key slot for TIM creation will be slot 3, which leaves 3 other  
+    key slots for future system deployment and key revocation.  
+ 
+    The Key ID is a 32-bit value that have defined bit fields that are parsed  
+    by the Boot ROM and eHSM Security Engine. These are as follows: 
+ 
+      Bits 23:0 - A 24 bit integer indicating a Customer Selected Key (CSK) that 
+                  will be registered in a Key Manifest. The value of 0 is a  
+                  reserved number, so CSKs must begin at 1.  
+ 
+      Bits 29:24 - These bits are reserved for eHSM based solutions and will  
+                   indicate the slot number in the OTP that references the key. 
+ 
+      Bit 30 - Signals the PST that this key is a derived key and will not exist 
+               in the binary TIM, and any errors should be ignored.  
+      Bit 31 - This indicates the type of key. For symmetric keys (AES) this bit 
+               is set. Otherwise, asymmetric keys (RSA and ECDSA) the bit is  
+               cleared. 
+ 
+    There is a small PST GUI panel to assist you in setting the proper bits. 
+ 
+    Process Flows for Creation of TIMs with the PST 
+    ----------------------------------------------- 
+ 
+    As noted previously, there are 2 main TIM classes defined for the eHSM  
+    architecture. The Root and the Generic TIM. The PST provides templates and 
+    tools to build these TIMs for your system. The following is an outline of  
+    basic steps required to build each of these TIM types. 
+ 
+      The Root Secure TIM 
+      ~~~~~~~~~~~~~~~~~~~ 
+ 
+      A Secure TIM means that it has been digitally signed as a means to  
+      authenticate its origin. The following TIM blocks are the minimum  
+      requirements for a Root Secure TIM. 
+ 
+        * TIM Header 
+        * Signing Key (RSA or ECDSA) with a KeyID registered in the OTP 
+        * Key Manifest 
+        * Digital Signature 
+ 
+      The Signing key must be one of the keys within the OTP. This will be the  
+      key at slot 3 for the original generation of the Root Secure TIM.  
+      Identification of the key at key slot 3 is done by assignment of the 
+      key ID within the Signing Key TIM block. Note that the data within the  
+      OTP is only the Public component. This means that the Private key must be 
+      available to do the actual signature. 
+ 
+      All of the boot modes of the eHSM have at least a digital signature. Thus, 
+      encrypted and encrypted-measured boot modes also contain a digital  
+      signature, and therefore some part of the process flow for these other  
+      boot modes must include this Secure-Only flow.  
+ 
+      The eHSM allows for digital signatures to be generated externally to the  
+      PST. This is for those systems that want to apply additional protections 
+      on the access to the Private Keys that are used for those signatures. The  
+      PST can support this requirement by building TIM binaries without an  
+      actual signature attached, but still contains the required structure of  
+      additional information required by the Boot ROM and the eHSM security  
+      engine. The TIM builder module detects when a signing key only contains
+      the public components of the key and will build the TIM binary without
+      the final signature attached.  
+ 
+      External signatures must be in DER format, which is the standard format  
+      used by OpenSSL. Additional signature formats may be supported by  
+      explicit request.  
+ 
+      The ext_sign.py module will concatenate the DER formatted signature to the
+      TIM binary. Additionally, this module will verify that the expected size of
+      the signature is correctly embedded within the TIM binary header block
+      which of course needs to be built before the signature. Furthermore, the
+      DER formatted signature will be modified to conform to the requirements
+      for the eHSM security engine which does not process DER formatted
+      signatures directly. As an optional function, the PST will use the Public
+      key to authenticate the signature as an additional check on the integrity
+      of the signature. 
+ 
+        The Process Flow for the Root Secure TIM build 
+        .............................................. 
+ 
+        1. Use the eHSM Root Secure-only TIM template. 
+        2. Set the build mode by setting the build options or using a Public key 
+           for the signing key. 
+        3. Build the TIM binary 
+        4. If an external signature was used, then use the ext_sign.py module to
+        attach the signature.  
+ 
+      The Generic Secure TIM 
+      ~~~~~~~~~~~~~~~~~~~~~~ 
+ 
+      The Generic Secure TIM would be a downstream TIM within the eHSM  
+      architecture following the Root TIM. As such, it does not contain a Key  
+      Manifest but does include TIM blocks that handle the loading and  
+      management of executable images for the system, as well as the ability to 
+      relinquish control to a Core to execute those images.  
+ 
+      The minimal TIM blocks for a Generic TIM are: 
+ 
+        * TIM Header 
+        * Signing key - with a key ID registered within the Root Key Manifest 
+        * Load Image or Load Compound Image 
+        * Hash Image 
+        * Core Control 
+        * Digital Signature 
+ 
+        The Process Flow for the Secure TIM build 
+        .............................................. 
+ 
+        1. Use the eHSM Secure-only TIM template. 
+        2. Set the build mode by setting the build options or using a Public key 
+           for the signing key. 
+        3. Build the TIM binary 
+        4. If an external signature was used, then use the signature  
+           concatenation module ext_sign.py to attach the signature.  
+ 
+      The Root Secure-Encrypted TIM 
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+ 
+      The Secure-Encrypted TIM contains all of the features and requirements for 
+      the Secure-only TIM, but will be encrypted using AES encryption. For the 
+      Root TIM, the AES key is the one in the OTP at slot 3. Additionally, since 
+      downstream TIMs will also be encrypted, the Root TIM will contain an AES 
+      key block. AES keys are also encrypted (wrapped) with the AES key at slot 
+      3 in the OTP.  
+ 
+      Encrypted TIMs have a structure called an Encrypted Image Header or EIH  
+      prepended to the TIM binary. The EIH contains information that allows the  
+      TIM binary to be decrypted and also conform to the eHSM architecture by  
+      containing a Version of the TIM that must match the TIM that it's 
+      decrypting, as well as a reference to a KeyID and Token that must match 
+      that in the OTP. 
+ 
+      The minimal TIM blocks for a Root Secure-Encrypted TIM are: 
+ 
+        * TIM Header 
+        * Signing key - with a key Id registered within the OTP  
+        * AES key - Registered within the key manifest.  
+        * Unwrap Key block - The key ID of the wrapping key points to the OTP at 
+                             slot 3.  
+        * Key Manifest 
+        * Digital Signature 
+ 
+      The Process Flow for a Root Secure-Encrypted TIM 
+      ................................................. 
+ 
+        1. Use the eHSM Root Secure-Encrypted TIM template. 
+        2. Set the build mode by setting the build options or using a Public key 
+           for the signing key. 
+        3. Build the TIM binary 
+        4. If an external signature was used, then use the signature  
+           concatenation module to attach the signature.  
+        5. Encrypt the TIM using the PST tool 
+ 
+ 
+      The Generic Secure-Encrypted TIM 
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+ 
+      The primary difference from the Root Secure-Encrypted TIM is that this TIM 
+      does not contain a Key Manifest but will contain at a minimum some image 
+      loading and management blocks, and a core control block to relinquish  
+      control to a core to execute loaded images in the system.  
+ 
+      The minimal TIM blocks for a Generic Secure-Encrypted TIM are: 
+ 
+        * TIM Header 
+        * Signing key - with a key Id registered within the manifest of the Root 
+                        Secure-Encrypted TIM 
+        * AES key - Registered within the key manifest of the Root TIM.  
+        * Unwrap Key block - The key ID of the wrapping key points to an AES key 
+                             registered in the manifest of the  
+                             Root Secure-Encrypted TIM 
+        * Load Image or Load Compound Image 
+        * Hash Image 
+        * Core Control 
+        * Digital Signature 
+ 
+      The Process Flow for a Secure-Encrypted TIM 
+      ................................................. 
+ 
+        1. Use the eHSM Secure-Encrypted TIM template. 
+        2. Set the build mode by setting the build options or using a Public key 
+           for the signing key. 
+        3. Build the TIM binary 
+        4. If an external signature was used, then use the signature  
+           concatenation module to attach the signature.  
+        5. Encrypt the TIM using the encrypt.py module. 
+ 
+      The Root Secure-Encrypted-Measured TIM 
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+ 
+      Secure-Encrypted-Measured TIMs are similar to Secure-Encrypted TIMs in 
+      that the TIMs are digitally signed and encrypted. The difference is in  
+      the way an encrypted key is obtained for that encryption. The encryption 
+      key is derived from the CDI of an upstream TIM.  
+ 
+      The Root TIM is "measured" and given a CDI computed by using the hash of 
+      the Root TIM and the AES key at slot 3 in the OTP. The Root TIM is also 
+      encrypted using the OTP key at slot 3. However, the next TIM (TIM 1) will 
+      be encrypted using a key derived by combining the CDI of the Root TIM with 
+      the same OTP key at slot 3. So in effect, although the OTP key at slot 3 
+      is used to encrypt and create a CDI for the Root TIM, additional security 
+      is afforded to downstream TIMs by generating new keys that depend on the 
+      contents of binary files.  
+       
+      Although not related to the creation of the Root TIM, it should be  
+      mentioned here that the OTP key at slot 3 will be used again for  
+      downstream TIMs. Each downstream TIM, will have a CDI that is computed  
+      using the hash of that TIM and the derived key from the previous TIM. 
+      However, to generate the derived key from a TIM, the OTP key at slot 3 
+      is used for each generated key, regardless of whether the TIM is the 
+      Root TIM or some other downstream TIM.   
+       
+      The minimal TIM blocks for a Root Secure-Encrypted-Measured TIM are: 
+ 
+        * TIM Header 
+        * Signing key - with a key Id registered within the OTP  
+        * Key Manifest 
+        * Digital Signature 
+ 
+           NOTE: The Root Secure-Encrypted-Measured TIM does not contain an AES 
+           key block that would be used to encrypt downstream TIMs. Keys are  
+           generated on the fly using the CDI value and the OTP key at slot 3.  
+ 
+      The Process Flow for a Root Secure-Encrypted-Measured TIM 
+      .......................................................... 
+ 
+        1. Use the eHSM Root Secure-Encrypted-Measured TIM template. 
+        2. Set the build mode by setting the build options or using a Public key 
+           for the signing key. 
+        3. Build the TIM binary 
+        4. If an external signature was used, then use the signature  
+           concatenation module to attach the signature.  
+        5. Create the CDI and attach the MIH to the TIM by using the measure.py
+           module. 
+        6. Encrypt and attach the EIH to the TIM using the encrypt.py module. 
+ 
+      The Generic Secure-Encrypted-Measured TIM 
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+ 
+      The Generic Secure-Encrypted-Measured TIM is very much like the 
+      Secure-Encrypted TIM in that it's used to load and manage images, and does 
+      not contain a Key Manifest, but also does not contain an AES key block  
+      that would define a encryption key for downstream TIMs.  
+ 
+      The minimal TIM blocks for a Generic Secure-Encrypted-Measured TIM are: 
+ 
+        * TIM Header 
+        * Signing key - with a key Id registered within the Key manifest of the  
+                        Root TIM 
+        * Load Image or Load Compound Image 
+        * Hash image 
+        * Core Control 
+        * Digital Signature 
+ 
+      The Process Flow for a Generic Secure-Encrypted-Measured TIM 
+      ............................................................ 
+ 
+        1. Use the eHSM Secure-Encrypted-Measured TIM template. 
+        2. Set the build mode by setting the build options or using a Public key 
+           for the signing key. 
+        3. Build the TIM binary 
+        4. If an external signature was used, then use the signature  
+           concatenation module to attach the signature.  
+        5. Create the CDI and attach the MIH to the TIM by using the PST tool. 
+        6. Encrypt and attach the EIH to the TIM using the encrypt.py module.
+
+__end_help_ehsm__
+
+__help_template_root_secure__
+; The Root TIMV4 template for Secure Boot Only
+
+; Mouse-Click on the lines for additional help.
+; Every TIM needs a Header Block. The 'Trusted:' keyword
+; takes text values to indicate the expected boot mode
+; for this TIM. In this case the value would be: root_secure
+; NOTE: The value used for the 'Trusted:' keyword does not
+; modify the way that the TIM binary is built. This value
+; is used for future eHSM architecture checking features.
+
+header:
+{
+    trusted: root_secure
+    architecture: 
+    oemuniqueid: 
+    loadaddress: 
+    softwareprotocolversion: 
+}
+
+; Since this is a secure TIM, there will be
+; a key block indicating which public key is
+; to be used to verify the signature. This may be
+; an RSA or an ECDSA key with a key slot identified.
+; The key slot is embedded into the KeyID value.
+; You may use the keyID construction tool located
+; to the right of this panel.
+; This example specifies slot 2 which sets bits 29:24.
+
+; Additionally, the OTP will only contain the sha256
+; digest of the key at that slot location, so you still
+; need to supply a path to the key itself. 
+
+; NOTE: The keypath may point to a Public Key which 
+; would be the case if an external entity is signing this
+; TIM. If a Public Key is used, the PST will automatically
+; switch to the 'external signature' mode. 
+
+rsakeytoken:
+{
+    keyid: 0x02000000
+    tokensize: 
+    token: 
+    hashalgorithm: 
+    keysubtypeid: 
+    keypath: "c:\mykeys\rsa4k_private.pem"
+}
+
+
+; The root TIM will contain the key manifest for the rest of
+; deployment of other TIMs. If a key is identified in another
+; TIM file, the keyID and Token value in the manifest must 
+; coordinate with that identified keyID and Token in the TIM file.
+
+manifesttokenvar:
+{
+    manifestid: 
+    keyid: 
+    tokensize: 
+    hashalgorithm: 
+    token: 
+    keypath: 
+
+;	Add up to 9 additional keys by adding
+;	another KeyID:, TokenSize, Token and KeyPath
+
+}
+
+
+; This is a secure TIM which means that it has a digital signature.
+; Normally, the PST will digitally sign this TIM, but an allowance
+; has been made to enable an outside agency to sign this TIM.
+; An externally generated signature may be desired to keep the
+; Private signing key more secure. 
+; The PST will detect that the key is a public key and will set
+; the mode automatically.
+
+; Refer to the ext_sign.py module to recombine the
+; signature with this TIM.
+
+timdigitalsignaturenotoken:
+{
+    keyid: 0x02000000
+    hashalgorithm: 
+}
+
+        
+__end_help_template_root_secure__
+
+__help_template_root_secure_encrypted__
+; The Root TIMV4 template for Secure-Encrypted Boot 
+
+; Mouse-Click on the lines for additional help.
+; Every TIM needs a Header Block. The 'Trusted:' keyword
+; takes text values to indicate the expected boot mode
+; for this TIM. In this case the value would be: root_secure_encrypted
+; NOTE: The value used for the 'Trusted:' keyword does not
+; modify the way that the TIM binary is built. This value
+; is used for future eHSM architecture checking features.
+
+header:
+{
+    trusted: root_secure_encrypted
+    architecture: 
+    oemuniqueid: 
+    loadaddress: 
+    softwareprotocolversion: 
+}
+
+
+; This TIM is encrypted and contains an AES encryption key
+; that will encrypt subsequent TIMs. AES keys are wrapped
+; with another AES key to encrypt them. For the case of this
+; Root TIM, the wrapping key is the key that is stored in the
+; OTP. Encrypted TIMs as well as other encrypted files,
+; have an Encrypted Image Header (EIH) attached to the top of the
+; file. The EIH contains a 'Version' field which identifies the
+; OTP slot number of the AES key that is used to decrypt this TIM,
+; and is also used as the 'wrapper key' that encrypts this AES key.
+
+; Additionally, this key MUST be referenced within the Key Manifest
+; that is stored in this TIM file. This key has a key ID of 0x80000020.
+; Note that bit 31 is set in the KeyID. This indicates that it is an
+; AES key.
+
+aeskeytoken:
+{
+    keyid: 0x80000020
+    tokensize: 
+    token: 
+    keysubtypeid: 
+    hashalgorithm: 
+    keypath: "c:\mykeys\AES_Key_20.base64"
+    wrapperkey: "c:\mykeys\AES_Key_in_OTP.base64"
+}
+
+; Since this is a secure TIM, there will be
+; a key block indicating which public key is
+; to be used to verify the signature. This may be
+; an RSA or an ECDSA key with a key slot identified.
+; The key slot is embedded into the KeyID value.
+; You may use the keyID construction tool located
+; to the right of this panel.
+; This example specifies slot 2 which sets bits 29:24.
+
+; Additionally, the OTP will only contain the sha256
+; digest of the key at that slot location, so you still
+; need to supply a path to the key itself. 
+
+; NOTE: The keypath may point to a Public Key which 
+; would be the case if an external entity is signing this
+; TIM. If a Public Key is used, the PST will automatically
+; switch to the 'external signature' mode. 
+
+rsakeytoken:
+{
+    keyid: 0x02000000
+    tokensize: 
+    token: 
+    hashalgorithm: 
+    keysubtypeid: 
+    keypath: "c:\mykeys\rsa4k_private.pem"
+}
+
+
+; The BootROM needs an instruction to UnWrap the key.
+; There are 2 key IDs within the 'UnWrapKey:' block. 
+; One ID refers to the key in this file to unwrap. 
+; The key to unwrap is 0x80000020, and the wrapping key ID
+; will refer to a key slot in the OTP, which we will call
+; slot 3 for our example.
+
+unwrapkey:
+{
+    wrapperid: 0x83000000
+    keyid: 0x80000020
+}
+
+
+; The root TIM will contain the key manifest for the rest of
+; deployment of other TIMs. If a key is identified in another
+; TIM file, the keyID and Token value in the manifest must 
+; coordinate with that identified keyID and Token in the TIM file.
+manifesttokenvar:
+{
+    manifestid: 
+    keyid: 0x80000020
+    tokensize: 
+    hashalgorithm: 
+    token: 
+    keypath: "c:\mykeys\AES_Key_20.base64"
+    
+;	Add up to 9 additional keys by adding
+;	another KeyID:, TokenSize:, Token: and KeyPath:
+
+}
+
+
+; This is a secure TIM which means that it has a digital signature.
+; Normally, the PST will digitally sign this TIM, but an allowance
+; has been made to enable an outside agency to sign this TIM.
+; An externally generated signature may be desired to keep the
+; Private signing key more secure. 
+; The PST will detect that the key is a public key and will set
+; the mode automatically.
+
+timdigitalsignaturenotoken:
+{
+    keyid: 0x02000000
+    hashalgorithm: 
+}
+
+__end_help_template_root_secure_encrypted__
+
+__help_template_root_secure_encrypted_measured__
+; The Root TIMV4 template for Secure-Encrypted-Measured Boot
+
+; Mouse-Click on the lines for additional help.
+; Every TIM needs a Header Block. The 'Trusted:' keyword
+; takes text values to indicate the expected boot mode
+; for this TIM. In this case the value would be: root_secure_encrypted_measured
+; NOTE: The value used for the 'Trusted:' keyword does not
+; modify the way that the TIM binary is built. This value
+; is used for future eHSM architecture checking features.
+
+header:
+{
+    trusted: root_secure_encrypted_measured
+    architecture: 
+    oemuniqueid: 
+    loadaddress: 
+    softwareprotocolversion: 
+}
+
+; Since this is a secure TIM, there will be
+; a key block indicating which public key is
+; to be used to verify the signature. This may be
+; an RSA or an ECDSA key with a key slot identified.
+; The key slot is embedded into the KeyID value.
+; You may use the keyID construction tool located
+; to the right of this panel.
+; This example specifies slot 2 which sets bits 29:24.
+
+; Additionally, the OTP will only contain the sha256
+; digest of the key at that slot location, so you still
+; need to supply a path to the key itself. 
+
+; NOTE: The keypath may point to a Public Key which 
+; would be the case if an external entity is signing this
+; TIM. If a Public Key is used, the PST will automatically
+; switch to the 'external signature' mode. 
+
+rsakeytoken:
+{
+    keyid: 0x02000000
+    tokensize: 
+    token: 
+    hashalgorithm: 
+    keysubtypeid: 
+    keypath: "c:\mykeys\rsa4k_private.pem"
+}
+
+
+; The root TIM will contain the key manifest for the rest of
+; deployment of other TIMs. If a key is identified in another
+; TIM file, the keyID and Token value in the manifest must 
+; coordinate with that identified keyID and Token in the TIM file.
+
+manifesttokenvar:
+{
+    manifestid: 
+    keyid: 0x80000020
+    tokensize: 
+    hashalgorithm: 
+    token: 
+    keypath: "c:\mykeys\AES_Key_20.base64"
+
+;	Add up to 9 additional keys by adding
+;	another KeyID:, TokenSize:, Token: and KeyPath:
+
+}
+
+
+; This is a secure TIM which means that it has a digital signature.
+; Normally, the PST will digitally sign this TIM, but an allowance
+; has been made to enable an outside agency to sign this TIM.
+; An externally generated signature may be desired to keep the
+; Private signing key more secure.
+; The PST will detect that the key is a public key and will set
+; the mode automatically.
+
+timdigitalsignaturenotoken:
+{
+    keyid: 0x02000000
+    hashalgorithm: 
+}
+
+__end_help_template_root_secure_encrypted_measured__
+
+__help_template_secure__ 
+; The TIMV4 template for Secure Boot Only
+
+; Mouse-Click on the lines for additional help.
+; Every TIM needs a Header Block. The 'Trusted:' keyword
+; takes text values to indicate the expected boot mode
+; for this TIM. In this case the value would be: secure
+; NOTE: The value used for the 'Trusted:' keyword does not
+; modify the way that the TIM binary is built. This value
+; is used for future eHSM architecture checking features.
+
+header:
+{
+    trusted: secure
+    architecture: 
+    oemuniqueid: 
+    loadaddress: 
+    softwareprotocolversion: 
+}
+
+; Since this is a secure TIM, there will be
+; a key block indicating which public key is
+; to be used to verify the signature. This may be
+; an RSA or an ECDSA key with a key slot identified.
+; The key slot is embedded into the KeyID value.
+; You may use the keyID construction tool to the right of this panel.
+; This example specifies slot 2 which sets bits 29:24.
+
+; Additionally, the OTP will only contain the sha256
+; digest of the key at that slot location, so you still
+; need to supply a path to the key itself. 
+
+; NOTE: The keypath may point to a Public Key which 
+; would be the case if an external entity is signing this
+; TIM. If a Public Key is used, the PST will automatically
+; switch to the 'external signature' mode. 
+
+rsakeytoken:
+{
+    keyid: 0x02000000
+    tokensize: 
+    token: 
+    hashalgorithm: 
+    keysubtypeid: 
+    keypath: "c:\mykeys\rsa4k_private.pem"
+}
+
+
+; Generic TIMs generally load executable images into memory.
+
+loadimage:
+{
+    imageindex: 1
+    mediaid: 
+    partition: 
+    mediasourceaddress: 
+    loadaddress: 
+    filepath: "c:\myimages\myimage.bin"
+}
+
+
+; Typically the images are authenticated by placing a hash of the
+; image into the TIM itself. This hash is protected by the fact that the
+; TIM is digitally signed.
+
+hashimage:
+{
+    imageindex: 1
+    hashalgorithm: 
+}
+
+
+; This is a secure TIM which means that it has a digital signature.
+; Normally, the PST will digitally sign this TIM, but an allowance
+; has been made to enable an outside agency to sign this TIM.
+; An externally generated signature may be desired to keep the
+; Private signing key more secure. 
+; The PST will detect that the key is a public key and will set
+; the mode automatically.
+
+; Refer to the ext_sign.py module to recombine the
+; signature with this TIM.
+
+; A core control block to redirect execution to a specific core.
+
+corecontrol:
+{
+    coreid: 
+    startaddress: 
+}
+timdigitalsignaturenotoken:
+{
+    keyid: 0x02000000
+    hashalgorithm: 
+}
+
+__end_help_template_secure__ 
+
+__help_template_secure_encrypted__
+; The TIMV4 template for Secure-Encrypted Boot
+
+; Mouse-Click on the lines for additional help.
+; Every TIM needs a Header Block. The 'Trusted:' keyword
+; takes text values to indicate the expected boot mode
+; for this TIM. In this case the value would be: secure_encrypted
+; NOTE: The value used for the 'Trusted:' keyword does not
+; modify the way that the TIM binary is built. This value
+; is used for future eHSM architecture checking features.
+
+header:
+{
+    trusted: secure_encrypted
+    architecture: 
+    oemuniqueid: 
+    loadaddress: 
+    softwareprotocolversion: 
+}
+
+
+; This TIM is encrypted and contains an AES encryption key
+; that will encrypt subsequent TIMs. AES keys are wrapped
+; with another AES key to encrypt them. For the case of this
+; Root TIM, the wrapping key is the key that is stored in the
+; OTP. Encrypted TIMs as well as other encrypted files,
+; have an Encrypted Image Header (EIH) attached to the top of the
+; file. The EIH contains a 'Version' field which identifies the
+; OTP slot number of the AES key that is used to decrypt this TIM,
+; and is also used as the 'wrapper key' that encrypts this AES key.
+
+; Additionally, this key MUST be referenced within the Key Manifest
+; that is stored in this TIM file. This key has a key ID of 0x80000020.
+; Note that bit 31 is set in the KeyID. This indicates that it is an
+; AES key.
+
+aeskeytoken:
+{
+    keyid: 0x80000020
+    tokensize: 
+    token: 
+    keysubtypeid: 
+    hashalgorithm: 
+    keypath: "c:\mykeys\AES_Key_20.base64"
+    wrapperkey: "c:\mykeys\AES_Key_in_root_manifest.base64"
+}
+
+; Since this is a secure TIM, there will be
+; a key block indicating which public key is
+; to be used to verify the signature. This may be
+; an RSA or an ECDSA key with a key slot identified.
+; The key slot is embedded into the KeyID value.
+; You may use the keyID construction tool located
+; on the right of this panel.
+; This example specifies slot 2 which sets bits 29:24.
+
+; Additionally, the OTP will only contain the sha256
+; digest of the key at that slot location, so you still
+; need to supply a path to the key itself. 
+
+; NOTE: The keypath may point to a Public Key which 
+; would be the case if an external entity is signing this
+; TIM. If a Public Key is used, the PST will automatically
+; switch to the 'external signature' mode. 
+
+rsakeytoken:
+{
+    keyid: 0x02000000
+    tokensize: 
+    token: 
+    hashalgorithm: 
+    keysubtypeid: 
+    keypath: "c:\mykeys\rsa4k_private.pem"
+}
+
+
+; Generic TIMs generally load executable images into memory.
+
+loadimage:
+{
+    imageindex: 1
+    mediaid: 
+    partition: 
+    mediasourceaddress: 
+    loadaddress: 
+    filepath: "c:\myimages\myimage.bin"
+}
+
+
+; Typically the images are authenticated by placing a hash of the
+; image into the TIM itself. This hash is protected by the fact that the
+; TIM is digitally signed.
+
+hashimage:
+{
+    imageindex: 1
+    hashalgorithm: 
+}
+; A core control block to redirect execution to a specific core.
+
+corecontrol:
+{
+    coreid: 
+    startaddress: 
+}
+
+
+; This is a secure TIM which means that it has a digital signature.
+; Normally, the PST will digitally sign this TIM, but an allowance
+; has been made to enable an outside agency to sign this TIM.
+; An externally generated signature may be desired to keep the
+; Private signing key more secure. 
+; The PST will detect that the key is a public key and will set
+; the mode automatically.
+
+timdigitalsignaturenotoken:
+{
+    keyid: 0x02000000
+    hashalgorithm: 
+}
+
+__end_help_template_secure_encrypted__ 
+
+__help_template_secure_encrypted_measured__
+; The TIMV4 template for Secure-Encrypted-Measured Boot
+
+; Mouse-Click on the lines for additional help.
+; Every TIM needs a Header Block. The 'Trusted:' keyword
+; takes text values to indicate the expected boot mode
+; for this TIM. In this case the value would be: secure_encrypted_measured
+; NOTE: The value used for the 'Trusted:' keyword does not
+; modify the way that the TIM binary is built. This value
+; is used for future eHSM architecture checking features.
+
+header:
+{
+    trusted: secure_encrypted_measured
+    architecture: 
+    oemuniqueid: 
+    loadaddress: 
+    softwareprotocolversion: 
+}
+
+; Since this is a secure TIM, there will be
+; a key block indicating which public key is
+; to be used to verify the signature. This may be
+; an RSA or an ECDSA key with a key slot identified.
+; The key slot is embedded into the KeyID value.
+; You may use the keyID construction tool located
+; to the right of this panel.
+; This example specifies slot 2 which sets bits 29:24.
+
+; Additionally, the OTP will only contain the sha256
+; digest of the key at that slot location, so you still
+; need to supply a path to the key itself. 
+
+; NOTE: The keypath may point to a Public Key which 
+; would be the case if an external entity is signing this
+; TIM. If a Public Key is used, the PST will automatically
+; switch to the 'external signature' mode. 
+
+rsakeytoken:
+{
+    keyid: 0x02000000
+    tokensize: 
+    token: 
+    hashalgorithm: 
+    keysubtypeid: 
+    keypath: "c:\mykeys\rsa4k_private.pem"
+}
+
+
+; Generic TIMs generally load executable images into memory.
+
+loadimage:
+{
+    imageindex: 1
+    mediaid: 
+    partition: 
+    mediasourceaddress: 
+    loadaddress: 
+    filepath: "c:\myimages\myimage.bin"
+}
+
+
+; Typically the images are authenticated by placing a hash of the
+; image into the TIM itself. This hash is protected by the fact that the
+; TIM is digitally signed.
+
+hashimage:
+{
+    imageindex: 1
+    hashalgorithm: 
+}
+; A core control block to redirect execution to a specific core.
+
+corecontrol:
+{
+    coreid: 
+    startaddress: 
+}
+
+
+; This is a secure TIM which means that it has a digital signature.
+; Normally, the PST will digitally sign this TIM, but an allowance
+; has been made to enable an outside agency to sign this TIM.
+; An externally generated signature may be desired to keep the
+; Private signing key more secure. 
+; The PST will detect that the key is a public key and will set
+; the mode automatically.
+
+timdigitalsignaturenotoken:
+{
+    keyid: 0x02000000
+    hashalgorithm: 
+}
+
+__end_help_template_secure_encrypted_measured__
+
+__help_tim_instructions__ 
+
+Instruction Redesign 
+--------------------- 
+
+This version of the TIM enables 64-bit addressing, thus the instruction set must
+also support 64-bit parameters. The pre-TIM 4 instruction set used parameters
+that could only be interpreted as numerical values. The new instruction set
+allows for parameters that can be interpreted as direct or indirect, and within
+the TIM or to external memory. See the detailed explanation below. Currently,
+every instruction opcode consumes an entire 32-bit value within the TIM binary. 
+
+The layout of the instruction word is as follows:
+
+Bits 7:0 - The op-code that identifies the base instruction. The same op-code is
+used for both the 32-bit version and the 64-bit version of the instruction. 
+
+Bits 10:8 - 3 bits are used to indicate the number of parameters used for this
+instruction. This allows for 0 to 7 parameters. 
+
+Bits 15:11 - These are reserved for future expansion of the Instruction Set. 
+
+Bits 29:16 - These bits indicate how a parameter should be interpreted. 
+
+Bits 31:30 - Not used - always 0. 
+
+Instruction Word Definition
+
+| Bits 31:30 |    Bits 29:16    | Bits 15:11 |  Bits 10:8  | Bits 7:0 |
+| ---------- | ---------------- | ---------- | ----------- | -------- |
+| not used   | param type flags | reserved   | param count | Opcode   |
+
+
+In the following list, the "I" indicates whether the parameter is to be seen as
+an indirect value or a direct value. The "R" indicates whether the parameter is
+an Absolute Address or an Offset within the TIM binary.
+
+When I = 0,  param is treated as an actual value. (Direct)
+When I = 1,  param is treated as a location to get the actual value. (Indirect)
+When R = 0,  param is treated as an address in memory. (Actual)
+When R = 1,  param is treated as an offset from start of TIM binary. (Relative)
+
+Parameter Indicator Bits
+
+| 29:28 | 27:26 | 25:24 | 23:22 | 21:20 | 19:18 | 17:16 |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| 7th   | 6th   | 5th   | 4th   | 3rd   | 2nd   | 1st   |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| I   R | I   R | I   R | I   R | I   R | I   R | I   R |
+
+
+Parameter Handling
+
+|  I  |  R  |    parameter as a source     |  parameter as a destination  |
+| --- | --- | ---------------------------- | ---------------------------- |
+| 0   | 0   | A number, which represents   | Not allowed                  |
+|     |     | the source operand itself.   |                              |
+| --- | --- | ---------------------------- | ---------------------------- |
+| 0   | 1   | A number, which represents   | A number, which represents   |
+|     |     | an offset from the beginning | an offset from the beginning |
+|     |     | of TIM. We read the source   | of TIM. We write the result  |
+|     |     | operand from this place in   | to this place.               |
+|     |     | the TIM.                     |                              |
+| --- | --- | ---------------------------- | ---------------------------- |
+| 1   | 0   | A number, which represents   | A number, which represents   |
+|     |     | a physical address, from     | the destination address.     |
+|     |     | where we read the source     |                              |
+|     |     | operand.                     |                              |
+| --- | --- | ---------------------------- | ---------------------------- |
+| 1   | 1   | A number, which represents   | A number, which represents   |
+|     |     | an offset from the           | an offset from the           |
+|     |     | beginning of TIM. We read    | beginning of TIM. We read    |
+|     |     | the physical address of the  | the destination address      |
+|     |     | source operand from this     | from this place in the TIM.  |
+|     |     | place.                       |                              |
+
+
+The size of the parameters in the instructions will be defined by the
+architecture flag present in the header. If the TIM is being built for a 64 bit
+machine, all the parameters will be 64 bits wide, and all the operations will be
+performed on 64 bit operands. If the TIM is being built for a 32 bit machine,
+all the parameters will be 32 bit wide, and all operations will be performed on
+32 bit operands.However, the instructions MOVB, MOVW, MOVD and MOVQ are four
+exceptions to the above rule. These instructions are specially written to move
+1, 2, 4 and 8 bytes respectively, regardless of the architecture. However, if
+the operand width for these MOV instructions are less than the architecture
+width, it should be zero padded to be equal to architecture width. For a MOVQ
+instruction on a 32 bit machine, where the source operand is a constant, the
+source operand is expected to be 64 bits wide. To indicate that an operand is
+indirect (set "I" bit corresponding to this operand in the binary), the operand
+is preceded by a * in the text. If the * is not present, the I bit is not set
+in the binary. Also, all direct values (numbers) are treated as constants, i.e.
+the "R" bit is set to 0 for all the direct values. The "R" bit is set to 1 when
+the operand is a TIM variable defined in the Data Block.
+
+
+Examples of the new capability of instructions at the text level
+
+; TIM Instructions to move a block of memory (32 bit arch)
+DataBlock:
+{
+U64: ZeroL = 0
+U32: SrcAddress = 0xD1006000
+U32: DstAddress = 0xD1007000
+U32: NoOfBytes = 256
+U32: ZeroI = 0
+}
+InstructionBlock:
+{
+Label: MOVEDATA
+Movq:*DstAddress *SrcAddress; DST_IR=11, SRC_IR=11
+Add: DstAddress DstAddress 8; DST_IR=01, SRC1_IR=01, SRC2_IR=00
+Add: SrcAddress SrcAddress 8; DST_IR=01, SRC1_IR=01, SRC2_IR=00
+Sub:NoOfBytes NoOfBytes 8; DST_IR=01, SRC1_IR=01, SRC2_IR=00
+Bne:MOVEDATA ; DST_IR=01
+End:0x00000000
+}
+; TIM Instructions to move a block of memory (64 bit arch)
+DataBlock:
+{
+U64: SrcAddress = 0x00000000D1006000
+U64: DstAddress = 0x00000000D1007000
+U64: NoOfBytes = 256
+}
+InstructionBlock:
+{
+Label: MOVEDATA
+Movq:*DstAddress *SrcAddress ; DST_IR=11, SRC_IR=11
+Add:DstAddress DstAddress 8 ; DST_IR=01, SRC1_IR=01, SRC2_IR=00
+Add:SrcAddress SrcAddress 8 ; DST_IR=01, SRC1_IR=01, SRC2_IR=00
+Sub:NoOfBytes NoOfBytes 8 ; DST_IR=01, SRC1_IR=01, SRC2_IR=00
+Bne:MOVEDATA ; DST_IR=01
+End:0x0000000000000000
+}
+
+Examples of the new capability of instructions at the binary level
+
+//TIM Instructions to move a block of memory (32 bit arch)
+0x5644000F, 0x00000020, 0x00000000, 0x00000000//0x00: Blk header, Size, ZeroL
+0xD1006000, 0xD1007000, 0x00000100, 0x00000000//0x10: SrcAddress, DstAddress, NoOfBytes, 0
+0x4942000D, 0x0000054, //0x20: Blk header, size
+//0x28: MOVDATA:
+0x000F0105, 0x00000010, 0x00000014, //0x28: Movq*DstAddress *SrcAddress
+0x00050206, 0x00000014, 0x00000014, 0x00000008//0x34: AddDstAddress DstAddress 8
+0x00050206, 0x00000010, 0x00000010, 0x00000008//0x44: AddSrcAddress SrcAddress 8
+0x00050207, 0x00000018, 0x00000018, 0x00000008//0x54: SubNoOfBytes NoOfBytes 8
+0x00010017, 0x00000028, //0x64: BneMOVEDATA
+0x0000001F, 0x00000000 //0x6C: end0x00000000
+
+//TIM Instructions to move a block of memory (64 bit arch)
+//0x00: Blk header, Size, SrcAddress
+0x5644000F, 0x00000020, 0xD1006000, 0x00000000,
+//0x10: DstAddress, NoOfBytes
+0xD1007000, 0x00000000, 0x00000100, 0x00000000,
+//0x20: Blk header, size
+0x4942000D, 0x0000088,
+//0x28: MOVDATA:
+//0x28: Movq*DstAddress, *SrcAddress
+0x000F0105, 0x00000010, 0x00000000, 0x00000008, 0x00000000,
+//0x3C: AddDstAddress, DstAddress, 8
+0x00050206, 0x00000010, 0x00000000, 0x00000010, 0x00000000, 0x00000008, 0x00000000,
+//0x58: AddSrcAddress, SrcAddress, 8
+0x00050206, 0x00000008, 0x00000000, 0x00000008, 0x00000000, 0x00000008, 0x00000000,
+//0x74: SubNoOfBytes, NoOfBytes, 8
+0x00050207, 0x00000018, 0x00000000, 0x00000018, 0x00000000, 0x00000008, 0x00000000,
+//0x90: BneMOVEDATA
+0x00010017, 0x00000028, 0x00000000,
+//0x9C: end0x0000000000000000
+0x0000001F, 0x0000000000000000,
+
+
+TIM Instructions
+
+| OP  |   Instr    |    syntax     |              comments               |
+| --- | ---------- | ------------- | ----------------------------------- |
+| 1   | nop        | nop:          | Just consume one clock cycle        |
+| 2   | movb       | movb: V0 V1   | V0 gets the value of V1 (8 bits)    |
+| 3   | movw       | movw: V0 V1   | V0 gets the value of V1 (16 bits)   |
+| 4   | movd       | movd: V0 V1   | V0 gets the value of V1 (32 bits)   |
+| 5   | movq       | movq: V0 V1   | V0 gets the value of V1 (64 bits)   |
+| 6   | add        | add: V0 V1 V2 | V0 = V1 + V2                        |
+| 7   | sub        | sub: V0 V1 V2 | V0 = V1 - V2                        |
+| 8   | mul        | mul: V0 V1 V2 | V0 = V1 * V2                        |
+| 9   | div        | div: V0 V1 V2 | V0 = V1 / V2                        |
+| 10  | mod        | mod: V0 V1 V2 | V0 = V1 % V2                        |
+| 11  | or         | or: V0 V1 V2  | V0 = V1 or V2                       |
+| 12  | xor        | xor: V0 V1 V2 | V0 = V1 ^ V2 (bitwise)              |
+| 13  | and        | and: V0 V1 V2 | V0 = V1 & V2 (bitwise)              |
+| 14  | not        | not: V0 V1    | V0 = ~V1 (bitwise)                  |
+| 15  | asr        | asr: V0 V1 V2 | V0 = V1 >> V2 (arithmetic)          |
+| 16  | asl        | asl: V0 V1 V2 | V0 = V1 << V2 (arithmetic)          |
+| 17  | lsl        | lsl: V0 V1 V2 | V0 = V1 << V2 (logical)             |
+| 18  | lsr        | lsr: V0 V1 V2 | V0 = V1 >> V2 (logical)             |
+| 19  | rol        | rol: V0 V1 V2 | V0 = V1 rotated to the left by V2   |
+| 20  | ror        | ror: V0 V1 V2 | V0 = V1 rotated to the right by V2  |
+| 21  | cmp        | cmp: V0 V1    | CPSR = V0 - V1 Compare (op0 vs op1, |
+|     |            |               | results stored in internal 'cpsr')  |
+|     |            |               | (signed compare)                    |
+| 22  | b          | b: label      | unconditional branch to label       |
+| 23  | bne        | bne: label    | branch if Not Equal                 |
+| 24  | beq        | beq: label    | branch if Equal                     |
+| 25  | bgt        | bgt: label    | branch if Greater than              |
+| 26  | bge        | bge: label    | branch if Greater than or Equal     |
+| 27  | bgt        | bgt: label    | branch if Greater than              |
+| 28  | ble        | ble: label    | branch if Less than or Equal        |
+| 29  | delay      | delay: V0     | delay in microseconds               |
+| 30  | clock      | clock: V0     | Stores current time into V0         |
+| 31  | end        | end: V0       | Stop Execution with code V0         |
+| 32  | call       | call: V0      | Stores next execution address,      |
+|     |            |               | jump to Function Block Index V0     |
+| 33  | return     | return:       | no return code, jump to saved       |
+|     |            |               | next instruction address            |
+| 34  | mpu_region | mpu_region:   | region number, type,                |
+|     |            | V0 V1 V2 V3   | start, length                       |
+| 35  | mpu_onoff  | mpu_onoff: V0 | MPU off = 0, MPU on = 1             |
+| 36  | ucmp       | ucmp: V0 V1   | CPSR = V0 - V1 Compare (op0 vs op1, |
+|     |            |               | results stored in internal 'cpsr')  |
+|     |            |               | (unsigned compare)                  |
+| N/A | label:     | label: string | Define a jump label with a string   |
+|     |            |               | (no spaces)                         |
+
+
+Note that the TIM instructions listed above do not have a 32 and 64 bit version.
+Whether the instruction is a 32 bit instruction or a 64 bit instruction will
+depend on the Architecture field in the header block. The width of the parameter
+(whether it represents an actual value, offset or a pointer to the memory), the
+pointer size and the size of the operand itself will all be equal to the width
+of the architecture. The binary op-code is the same for each instruction.
+
+__end_help_tim_instructions__
+__help_gui__
+The GUI script (This application)
+
+Usage:
+
+python pst_gui.py
+
+This script is meant to be a primary application for constructing and processing
+TIM Text Descriptor files. It does this by calling the build_timv4.py script for
+the main compilation of the TIM binary. 
+
+Additionally, all other scripts can be accessed through the application through
+a collection of GUI widgets that assist the user by presenting the required
+script parameters and calling the script with those parameters. When doing so,
+the command line that is sent to the external script is presented to the user. 
+These command lines may be copy/pasted into a multi-line batch script that will
+perform full manufacturing or validation work. Recommended workflows are also
+available to assist in supporting the eHSM architecture that is the core of the
+full security infrastructure for Marvell's embedded product offering. 
+
+Building a TIM Text Descriptor File
+
+The tab named "TIM Text Descriptor Development" provides most of the assistance 
+for creating and building TIM text and binary files. This tabbed panel has the 
+following features:
+
+    Full TIM Text templates
+    -----------------------
+
+    The drop-down combo-box at the top of the panel lists several standard eHSM 
+    compatible TIM Text templates. These templates contain the basic TIM blocks 
+    that are required for each of the Boot Modes supported with the current 
+    security architecture. Some example "dummy" values are sometimes included 
+    as a means to add further explanation of the usage, so naturally, the user 
+    must supply "real" values for these keywords as needed by directly editing 
+    the text in the main text widget. 
+
+    Individual TIM Block templates 
+    ------------------------------
+
+    Just below the "Full TIM template" selection control, there is the combo 
+    control to select and insert other TIM block templates. 
+
+    Restricting TIM Block Selection to the Project
+    ----------------------------------------------
+
+    Some TIM blocks are not supported in some projects. The main reason for this 
+    is that some blocks were created after the release of the Boot ROM that 
+    supported that project. The default mode for Block Selection is to show all 
+    possible TIM blocks that are currently available. However, unless you're 
+    intimately familiar with the compatibility of that block to the current 
+    Boot ROM that you're working with, you may accidentally attempt to use a 
+    block that will be unknown to the Boot ROM. A Boot ROM that is asked to 
+    process a non-compatible TIM block will at best just ignore that block, but
+    in most cases, the behavior is indeterminate and will likely crash the 
+    system. 
+
+    Additionally, some collections of TIM blocks need to work together, and will
+    not be compatible with and alternate version of the block. For example, the
+    eHSM architecture requires a digital signature block that does not contain 
+    a key token. This means that the key block must contain that token, and not
+    all versions of key blocks contain a token. 
+
+    You may select from the drop-down control in the upper right of the panel, 
+    the project that you are working on, then click the "Set" button. This 
+    operation will re-populate the TIM block selection to a subset of blocks
+    that are known to be compatible with that project. 
+
+    Pressing the "Reset" button will reset the TIM block selection control to 
+    it's default mode of showing all possible TIM blocks. 
+
+    Context Sensitive help
+    ----------------------
+
+    The main text widget detects Mouse-Clicks on any lines displayed in the main
+    text window. These Mouse-Up events trigger context sensitive help about the
+    contents of the line that has been clicked. Specifically, when clicking on 
+    the line containing the Block Name, the smaller text window to the right of 
+    the main editing window will show the purpose of the block along with a 
+    subset of the TIMV4 documentation that describes the binary structure that 
+    will be compiled into the TIM binary. When clicking on lines containing 
+    keywords within a TIM block, the help will be in the form of a description,
+    as well as any possible values that may be used with this keyword. 
+
+    Key ID and Software Protocol versions
+    -------------------------------------
+
+    The eHSM architecture requires some specific values to be used when creating
+    Key IDs and the Software Protocol Version of the TIM. There are specific 
+    bit-fields that must be correctly deployed, and this can be tricky to do by 
+    hand. There are buttons just to the right of the main text window that when 
+    pressed will jump to the "Utilities and Documentation" tab. A small orange
+    marker will appear on the frame related to the operation that you need, and
+    the control that you need to operate will be set to the focus. These 
+    utilities will assist in the construction of the values you require. You may 
+    then just copy/paste the resulting value into the TIM Text Descriptor. 
+
+Running External Scripts
+------------------------
+
+The "Workflows and Scripting" panel provides the GUI interface to the external
+scripts. The user selects from the "Script Selection" control any of the common
+functions that he requires. Once selected, the text area below that control,
+shows the required additional information required to perform that function. Note
+that the requested information is only the minimum required information and that
+there may be additional optional parameters that the user may enter manually in
+that text area. 
+
+To the right of the parameter entry text area, there is another text area that
+shows the entirety of the available parameters that could be used with the
+script. This is called the "Guidance" area. Mouse-clicks within the parameter
+entry text area will trigger a search in the Guidance area to move the view to
+approximately the description of that parameter. Some manual scrolling of the
+Guidance text may be necessary to view the contents. 
+
+When all desired parameters are entered in the parameter text area, the user
+then presses the "Execute Script" button located at the bottom of the panel.
+Pressing the button will inform the script to collected the given parameters and
+call the external script using those parameters. Any messages returned by the
+external script will be reflected in the "Results" text area just above the
+"Execute Script" button. Additionally, the actual command line that was sent to
+the external script will be shown in the single-line text widget just above the
+"Results" text area. The user may want to copy/paste this command line into a
+batch file that would be used to perform the multiple operations that are likely
+to be required to conform to the eHSM architecture.
+
+Suggested Workflows
+-------------------
+
+On the "Workflows and Scripting" panel, there is also a way to obtain
+suggestions on proper workflows that comply with the eHSM architecture. These
+are often multi-step workflows that will require processing multiple scripts in
+the proper order. It's likely that the product of one script will be needed in 
+a subsequent script in order to fully comply with the security architecture.
+
+__end_help_gui__
+
+__help_workflow_Sec_enc_root_and_gen_2_fw__
+
+eHSM - Secure-Encrypted Root TIM (TIM0) and a Generic TIM (TIM1) that contains
+2 Firmware images.
+--------------------------------------------------------------------------------
+Notes:
+  - TIM0 is the first TIM to be processed and does not contain FW images.
+  - TIM0 contains a key manifest and a registered AES Key for encryption of TIM1
+  - TIM1 contains a key used for encryption of FW Image #1 and #2.
+  - TIM1 registers the AES encryption key in the manifest located in TIM0.
+  - TIM1 contains FW images to be loaded into memory.
+
+Steps:
+  - Build TIM0 
+  - Encrypt TIM0 with the L0_FW_AES key. The key container ID must be specified.
+  - Build TIM1
+  - Encrypt TIM1 (input: AES Key registered in TIM0)
+  - Encrypt FW image #1 (input: AES Key located in TIM1 and registered in TIM0)
+  - Encrypt FW image #2 (input: AES Key located in TIM1 and registered in TIM0)
+__end_help_workflow_Sec_enc_root_and_gen_2_fw__
+
+__help_workflow_sec_enc_mea_root_and_gen_2_fw__
+
+eHSM - Secure-Encrypted-Measured with a Root and Generic TIM with two Firmware 
+       Images
+--------------------------------------------------------------------------------
+Notes:
+  - TIM0 (Root TIM) is the first TIM to be processed and does not contain FW 
+    images.
+  - TIM1 (Generic TIM) contains FW images to be loaded into memory.
+  - All derived keys use the L0_FW_AES key. 
+    - For this front-end operation, the L0_FW_AES key should be at slot 3.
+  - The CDI is the result of a "measure" operation and is used to Derive Keys.
+
+Steps:
+  - Build TIM0 
+  - Measure TIM0 to generate CDI0. (input: L0_FW_AES key)
+    - Save Derived Key #1. (input: L0_FW_AES key)
+  - Encrypt TIM0 with the L0_FW_AES key. The key container ID must be specified.
+  - Build TIM1
+  - Measure TIM1 (input: Derived Key #1)
+    - Save Derived Key #2 (input: L0_FW_AES key)
+  - Encrypt TIM1 (input: Derived Key #1)
+  - Measure FW image #1. This is the first FW image that would be loaded. 
+    - (input: Derived Key #2)
+    - Save Derived Key #3 (input: L0_FW_AES key)
+  - Encrypt FW image #1 (input: Derived Key #2)
+  - Measure FW image #2 (input: Derived Key #3)
+    - Save Derived Key #4
+  - Encrypt FW image #2 (input: Derived Key #3)
+
+__end_help_workflow_sec_enc_mea_root_and_gen_2_fw__
+
+__help_working_with_tim_files__
+Working with TIM files
+
+TIM binary files are generated by processing TIM Text Descriptor Files with the
+build_timv4.py script. You may used the pst_gui.py script to assist in the
+creation of these TIM Text files. TIM binary files may be somewhat described as
+a security header that informs the BootROM and the eHSM security engine how to
+apply authentication, encryption, or measurement for specific boot
+architectures. 
+
+TIM Text Descriptor files are basically a collection of TIM Keywords bundled
+into what are commonly called TIM blocks. The syntax of the blocks are as 
+follows:
+
+    ; A semicolon at the beginning of the line creates a comment.
+    TimBlockName:
+    {
+        keyword: value
+        keyword: value      ; this is a comment
+    }
+
+The block name, along with the enclosing curly-braces must all be on separate
+lines. All keywords including the block name contain a terminating colon as part
+of the name. 
+
+The Text description of the block gets processed into specific binary structures
+in the same order as they are given. This enables the TIM binary to control 
+the flow of the operations of the BootROM to some degree, although there may be
+some fixed operation flows in some BootROMs. 
+
+Since the TIMV4 design is modular by virtue of using a collection of TIM blocks,
+the TIMV4 is able to support multiple projects without changing the basic syntax
+of the TIM Text File. The difference is that some projects may not support some 
+of the blocks, and if used to build a TIM binary, any blocks that are not 
+supported by the BootROM for that project will cause indeterminate behavior of 
+that BootROM, likely manifested as a crash or hang of the system. 
+
+The pst_gui.py script assists you in adding Block Templates to the TIM text
+file. Additionally, to prevent unsupported blocks within your TIM Text file, 
+the GUI has a means to restrict the available blocks to a specific project. 
+When using this facility, the TIM block selection control will be populated with
+only compatible blocks. 
+
+You may also choose to start with a full TIM template that is populated with 
+a collection of TIM blocks that support some eHSM requirements. 
+
+The GUI also responds to Mouse-Clicks within the Main Text Working area. If 
+you're unsure of the format or possible value to assign to a keyword, clicking
+on the row that contains the keyword will trigger information to be displayed
+within a "Guidance" window located to the right of the main text area. 
+Additionally, clicking on the row containing the block name, will show 
+information about the binary structure that will be placed within the TIM 
+binary. 
+
+
+
+__end_help_working_with_tim_files__
+__help_error_correction_code__
+Usage:
+
+    python ecc.py <parameters>
+
+Compute an 18-bit Error-Correcting Code Word for up to 256-bits of binary data.
+The code word is appended to the end of the original data which adds 3 bytes to
+the length of the original data.
+
+Two output files will be generated as described below:
+
+    * Original input bits with the 18-bit Codeword append to the end.
+    * The bit-inverted version of the original bits with the appended Codeword.
+      This may be useful if the fuse burner requires this as a format.
+
+Parameters are:
+
+    -in_file <path to file>
+
+        The binary data of up to 256-bits to process the ECC.
+
+Optional parameters:
+
+    -out_file <file name>
+        If not specified, the output files will be generated using file names 
+        with a time stamp. When specified, the output file will be generated 
+        with the given filename and placed in the current working folder. The 
+        bit-reversed file will take the name of the output file and prepend the
+        word "reversed_" in the file name. 
+
+    -working <folder path>
+        If not specified, a subfolder will be created under the user's home
+        folder called "pst_working". You may override this default by 
+        specifying a different folder, and if the folder does not exist, it 
+        will be created for you. 
+
+    -quiet 
+        This switch turns off all informational messages during operation. 
+        All messages that are considered to be fatal to the proper operation 
+        of this script will still be shown.  
+
+    -about
+        Prints to the screen the version of this module. 
+
+    -help
+        Prints this help text to the screen.
+
+__end_help_error_correction_code__
+__help_tim_instruction_example__
+
+;
+;	This example shows:
+;
+;		o How instruction block calls function block.
+;		o How to create a macro-like function block.
+;		o Declare local variable or pointer within a data block.
+;		o Access register by a given address.
+;		o Basic operations: movq, movd, add, and, or, lsr, lsl
+;		o A simple loop by using label and conditional  branch
+;
+;	NOTE: Different platforms may have a different way to do register access.
+;
+header:
+{
+    trusted: false
+    architecture: x32
+    oemuniqueid: 0x4321
+    loadaddress: 0
+    softwareprotocolversion: 0x12345678
+}
+;
+; ================================================================
+; Put the local variables or pointer here
+DataBlock:
+{
+    ; fixed parameters
+    U32: XCP_CSR_ADDR = 0xb1000400
+    U64: BOOT_STATUS_ADDR = 0x87E006001800;
+    U64: sample_data = 0x33445050A8A8;
+
+    ; local variables for instruction/function block using
+    U32: FuncReval_32
+    U64: FuncReval_64
+    U64: FuncParam1_64
+    U64: FuncParam2_64
+    U32: tempLo
+    U32: tempHi
+    U32: tempLo_1
+    U32: tempHi_1
+    U64: temp64
+    U64: testVal  = 0x3
+    U32: condition = 0x5
+    U32: CurrentLo
+    U32: CurrentHi
+}
+
+; ================================================================
+; Instruction block example 01: Register access
+;
+;		1. Write 64-bit data to specific register (BOOT_STATUS)
+;		2. Read 64-bit data from to specific register
+;
+InstructionBlock:
+{
+    ; Write 64-bit data to register BOOT_STATUS
+
+    ; Step1. assign address and data before calling write 64 function block
+    movq: FuncParam1_64 BOOT_STATUS_ADDR;
+    movq: FuncParam2_64 sample_data;
+
+    ; Step2. Call Write 64 function block
+    call: 2
+
+    ; Read 64-bit data from register BOOT_STATUS
+
+    ; Step1. assign register address before calling read 64 function block
+    movq: FuncParam1_64 BOOT_STATUS_ADDR;
+
+    ; Step2. Call Read 64 function block
+    call: 1
+}
+; ================================================================
+; Instruction block example 02: A simple loop
+;
+; Pseudo Code:
+;
+;		RegWrite(BOOT_STATUS) = testVal;
+;
+;		while(1){
+;			testVal = RegRead(BOOT_STATUS);
+;			if(testVal != 5){
+;				testVal++;
+;				RegWrite(BOOT_STATUS) = testVal;
+;			}else{
+;			
+;				break;
+;			}
+;		}
+;		testVal = RegRead(BOOT_STATUS);
+
+InstructionBlock:
+{
+    ; Write testVal to BOOT_STATUS register
+    movq: FuncParam1_64 BOOT_STATUS_ADDR;
+    movq: FuncParam2_64 testVal;
+    call: 2
+
+    Label: LOOPSTART
+    ; Read data from RST_BOOT_STATUS
+    movq: FuncParam1_64 BOOT_STATUS_ADDR;
+    call: 1
+
+    ; Compare the read back is equre to 5 or not.
+    movq: CurrentLo FuncReval_64
+    cmp: condition CurrentLo
+    beq: END
+    bne: ADDONE
+
+    Label: ADDONE ; add 1 to boot status
+    delay: 3
+    add: testVal  testVal 1
+    movq: FuncParam1_64 BOOT_STATUS_ADDR;
+    movq: FuncParam2_64 testVal;
+    call: 2
+    b: LOOPSTART
+    Label: END
+
+    ; Read RST_BOOT_STATUS
+    movq: FuncParam1_64 BOOT_STATUS_ADDR;
+    call: 1
+
+    end:
+}
+;
+; ================================================================
+; List of Function Blocks
+;
+; Function 1 : Read		64-bit 
+; Function 2 : Write 	64-bit
+; Function 10: Translate 64-bit address and program it to XCP_WIN_ADDR (a pre-step for accessing register for Octeon project)
+; Function 11: Translate 64-bit address and Read  64 bits
+; Function 12: Translate 64-bit address and Write 64 bits
+
+; ================================================================
+; Function Block 1 : Read 64-bit
+; Input: FuncParam1_64 (register address)
+; Output: FuncReval_64
+; Description:
+; 		Step1. Translate 64-bit address to specific 32 bit address program to XCP_WIN_ADDR
+;		Stpe2. Read 64-bit data from windowing register by calling function block 10
+;
+functionblock:
+{
+    functionindex: 1
+    ;
+    ; assign register address to local variable 
+    movq: temp64 FuncParam1_64;
+
+    ; Translate 64-bit address and program it to XCP_WIN_ADDR
+    call: 10
+
+    ; assign reading address before using reading macro
+    movq: FuncParam1_64 temp64;
+
+    ; Translate 64-bit address and Read 64-bit
+    call: 11
+    return:
+}
+; ================================================================
+; Function Block 2 : Write 64-bit
+; Input: FuncParam1_64 (register address)
+; 		 FuncParam2_64 (data)
+; Output: NA
+; Description:
+; 		Step1. Translate 64-bit address to specific 32 bit address then program it to XCP_WIN_ADDR
+;		Stpe2. Write 64-bit data to windowing register by calling function block 12
+;
+functionblock:
+{
+    functionindex: 2
+    ;
+    ; assign register address to local variable 
+    movq: temp64 FuncParam1_64;
+
+    ; Translate 64-bit address and program to XCP_WIN_ADDR
+    call: 10
+
+    ; assign reading address
+    movq: FuncParam1_64 temp64;
+
+    ; Translate 64-bit address and read 64 bit
+    call: 12
+    return:
+}
+
+; ================================================================
+; Function Block 10 : Translate 64-bit address and program it to XCP_WIN_ADDR
+; Input: FuncParam1_64 (register address)
+; Output: NA
+; Description:
+; 		Step1. Right shift 64-bit address 
+;		Stpe2. Program 32-bit address to register XCP_WIN_ADDR
+;
+functionblock:
+{
+    functionindex: 10
+
+    ; assign address to local variable 
+    movq: tempLo FuncParam1_64
+
+    ; right shift 24-bit
+    lsr: tempLo tempLo 24
+    lsl: tempHi tempHi 8
+    add: FuncReval_32 tempLo tempHi
+
+    ; program 32-bit address to register XCP_WIN_ADDR
+    movd: *XCP_CSR_ADDR FuncReval_32
+    return:
+}
+; ================================================================
+; Function Block 11 : Translate 64-bit address and Read 64 bits
+; Input: FuncParam1_64 (register address)
+; Output: FuncReval_64
+; Description:
+; 		Step1. Calculate actual 32-bit address
+;		Stpe2. Read low 32-bit and high 32-bit data then merge them to 64-bit result
+;
+functionblock:
+{
+    functionindex: 11
+
+    ; assign address to local variable 
+    movq: tempLo FuncParam1_64
+
+    ; calculate actual address
+    and: FuncReval_32 tempLo 0x00fffff8
+    or:  FuncReval_32 FuncReval_32 0xb8000000
+
+    ; read low 32-bit
+    movd: tempLo *FuncReval_32
+    ; move address to high 32-bit
+    add: FuncReval_32 FuncReval_32 4
+    ; read low 32-bit
+    movd: tempHi *FuncReval_32
+    ; merge result to 64-bit
+    movq: FuncReval_64 tempLo
+
+    return:
+}
+; ================================================================
+; Function Block 12 : Translate 64-bit address and Write 64 bits
+; Input: FuncParam1_64 (register address)
+; Output: NA
+; Description:
+; 		Step1. Calculate actual 32-bit address
+;		Stpe2. Read low 32-bit and high 32-bit data to specific register speptaly
+;
+functionblock:
+{
+    functionindex: 12
+
+    ; assign address to local variable 
+    movq: tempLo FuncParam1_64
+    ; assign data to local variable
+    movq: tempLo_1 FuncParam2_64
+
+    ; calculate actual address
+    and: FuncReval_32 tempLo 0x00fffff8
+    or:  FuncReval_32 FuncReval_32 0xb8000000
+
+    ; write low 32-bit
+    movd: *FuncReval_32 tempLo_1
+    ; move address to high 32-bit
+    add: FuncReval_32 FuncReval_32 4
+    ; write high 32-bit
+    movd: *FuncReval_32 tempHi_1
+    return:
+}
+__end_help_tim_instruction_example__
+
+__copyright_and_more__
+Copyright (c) 2021 Marvell.  All rights reserved.
+The following file is subject to the limited use 
+license agreement by and between Marvell and you, 
+your employer or other entity on behalf of whom 
+you act. In the absence of such license agreement 
+the following file is subject to Marvell's 
+standard Limited Use License Agreement.
+
+This copyright includes all supporting scripts, 
+JSON data files, and documentation. Use of, or 
+modification of this software for any non-Marvell
+products is strictly prohibited. 
+
+Please report any defects or feature requests to
+the Marvell Central Engineering Security Team,
+who maintains full ownership and support of this
+software.
+__end_copyright_and_more__
+
+__help_create_compound_image__
+A compound image is one that is signed and encrypted. 
+
+    - Use the sign.py script to sign the image.
+    - Take that signed image file and encrypt it using the encrypt.py script.
+        - Be sure to have the script apply the Encrypted Image Header.
+__end_help_create_compound_image__

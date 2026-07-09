@@ -1,0 +1,435 @@
+0x52040000	0x52040001	1105ec	2024-05-22 17:38:40	T2X99002352A	SBL_B0_PS2_4TB_4PL                      init Loader Version base on br_FDE 60d7a327
+0x52080000	0x52080001	1105ec	2024-05-22 17:39:24	T2X99002352A	SBL_B0_PS2_8TB_2PL                      init Loader Version base on br_FDE 60d7a327
+0x52100000	0x52100001	1105ec	2024-05-22 17:40:19	T2X99002352A	SBL_B0_PD2_16TB_2PL                     init Loader Version base on br_FDE 60d7a327
+0x41040000	0x41040001	1105ec	2024-05-22 17:41:01	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                init Loader Version base on br_FDE 60d7a327
+0x41080000	0x41080001	1105ec	2024-05-22 17:41:37	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                init Loader Version base on br_FDE 60d7a327
+0x41100000	0x41100001	1105ec	2024-05-22 17:42:30	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               init Loader Version base on br_FDE 60d7a327
+0x4d040000	0x4d040001	1105ec	2024-05-22 17:43:03	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          init Loader Version base on br_FDE 60d7a327
+0x4d080000	0x4d080001	1105ec	2024-05-22 17:44:36	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          init Loader Version base on br_FDE 60d7a327
+0x4d100000	0x4d100001	1105ec	2024-05-22 17:44:57	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         init Loader Version base on br_FDE 60d7a327
+0x52040001	0x52040002	9bcb23	2024-05-24 11:08:05	T2X99002424A	SBL_B0_PS2_4TB_4PL                      Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x52080001	0x52080002	9bcb23	2024-05-24 11:08:55	T2X99002424A	SBL_B0_PS2_8TB_2PL                      Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x52100001	0x52100002	9bcb23	2024-05-24 11:09:42	T2X99002424A	SBL_B0_PD2_16TB_2PL                     Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x41040001	0x41040002	9bcb23	2024-05-24 11:10:58	T2X99002424A	SBL_B0_PS2_4TB_4PL_Aging                Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x41080001	0x41080002	9bcb23	2024-05-24 11:11:48	T2X99002424A	SBL_B0_PS2_8TB_2PL_Aging                Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x41100001	0x41100002	9bcb23	2024-05-24 11:13:00	T2X99002424A	SBL_B0_PD2_16TB_2PL_Aging               Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x4d040001	0x4d040002	9bcb23	2024-05-24 11:13:19	T2X99002424A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x4d080001	0x4d080002	9bcb23	2024-05-24 11:13:38	T2X99002424A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x4d100001	0x4d100002	9bcb23	2024-05-24 11:13:57	T2X99002424A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify FclMgr->HandleReadTrackFailure, called by Fcl_HandleIoCmdCompletion in SBL.
+0x52040002	0x52040003	e6161e	2024-05-24 19:50:30	t2x99002191a	SBL_B0_PS2_4TB_4PL                      update version
+0x52080002	0x52080003	e6161e	2024-05-24 19:50:54	t2x99002191a	SBL_B0_PS2_8TB_2PL                      update version
+0x52100002	0x52100003	e6161e	2024-05-24 19:51:18	t2x99002191a	SBL_B0_PD2_16TB_2PL                     update version
+0x41040002	0x41040003	e6161e	2024-05-24 19:51:40	t2x99002191a	SBL_B0_PS2_4TB_4PL_Aging                update version
+0x41080002	0x41080003	e6161e	2024-05-24 19:52:08	t2x99002191a	SBL_B0_PS2_8TB_2PL_Aging                update version
+0x41100002	0x41100003	e6161e	2024-05-24 19:52:30	t2x99002191a	SBL_B0_PD2_16TB_2PL_Aging               update version
+0x4d040002	0x4d040003	e6161e	2024-05-24 19:52:38	t2x99002191a	SBL_B0_PS2_4TB_4PL_Manufacture          update version
+0x4d080002	0x4d080003	e6161e	2024-05-24 19:52:47	t2x99002191a	SBL_B0_PS2_8TB_2PL_Manufacture          update version
+0x4d100002	0x4d100003	e6161e	2024-05-24 19:52:55	t2x99002191a	SBL_B0_PD2_16TB_2PL_Manufacture         update version
+0x52040003	0x52040004	ccc777	2024-05-27 21:20:23	T2X99002564A	SBL_B0_PS2_4TB_4PL                      Modify SBL monitor & MST FCL cmd structure.
+0x52080003	0x52080004	ccc777	2024-05-27 21:21:20	T2X99002564A	SBL_B0_PS2_8TB_2PL                      Modify SBL monitor & MST FCL cmd structure.
+0x52100003	0x52100004	ccc777	2024-05-27 21:22:17	T2X99002564A	SBL_B0_PD2_16TB_2PL                     Modify SBL monitor & MST FCL cmd structure.
+0x41040003	0x41040004	ccc777	2024-05-27 21:23:14	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                Modify SBL monitor & MST FCL cmd structure.
+0x41080003	0x41080004	ccc777	2024-05-27 21:24:04	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                Modify SBL monitor & MST FCL cmd structure.
+0x41100003	0x41100004	ccc777	2024-05-27 21:25:10	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               Modify SBL monitor & MST FCL cmd structure.
+0x4d040003	0x4d040004	ccc777	2024-05-27 21:25:52	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify SBL monitor & MST FCL cmd structure.
+0x4d080003	0x4d080004	ccc777	2024-05-27 21:26:47	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify SBL monitor & MST FCL cmd structure.
+0x4d100003	0x4d100004	ccc777	2024-05-27 21:27:14	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify SBL monitor & MST FCL cmd structure.
+0x52040004	0x52040005	2f0e54	2024-05-28 17:05:47	T2X99001548A	SBL_B0_PS2_4TB_4PL                      Modify Sysinfo tracelog version 1
+0x52080004	0x52080005	2f0e54	2024-05-28 17:07:11	T2X99001548A	SBL_B0_PS2_8TB_2PL                      Modify Sysinfo tracelog version 1
+0x52100004	0x52100005	2f0e54	2024-05-28 17:08:15	T2X99001548A	SBL_B0_PD2_16TB_2PL                     Modify Sysinfo tracelog version 1
+0x41040004	0x41040005	2f0e54	2024-05-28 17:10:11	T2X99001548A	SBL_B0_PS2_4TB_4PL_Aging                Modify Sysinfo tracelog version 1
+0x41080004	0x41080005	2f0e54	2024-05-28 17:11:11	T2X99001548A	SBL_B0_PS2_8TB_2PL_Aging                Modify Sysinfo tracelog version 1
+0x41100004	0x41100005	2f0e54	2024-05-28 17:12:00	T2X99001548A	SBL_B0_PD2_16TB_2PL_Aging               Modify Sysinfo tracelog version 1
+0x4d040004	0x4d040005	2f0e54	2024-05-28 17:12:13	T2X99001548A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify Sysinfo tracelog version 1
+0x4d080004	0x4d080005	2f0e54	2024-05-28 17:12:29	T2X99001548A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify Sysinfo tracelog version 1
+0x4d100004	0x4d100005	2f0e54	2024-05-28 17:12:44	T2X99001548A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify Sysinfo tracelog version 1
+0x52040005	0x52040006	e6123f	2024-05-29 17:46:44	t2x99002191a	SBL_B0_PS2_4TB_4PL                      update
+0x52080005	0x52080006	e6123f	2024-05-29 17:47:19	t2x99002191a	SBL_B0_PS2_8TB_2PL                      update
+0x52100005	0x52100006	e6123f	2024-05-29 17:47:46	t2x99002191a	SBL_B0_PD2_16TB_2PL                     update
+0x41040005	0x41040006	e6123f	2024-05-29 17:48:09	t2x99002191a	SBL_B0_PS2_4TB_4PL_Aging                update
+0x41080005	0x41080006	e6123f	2024-05-29 17:48:32	t2x99002191a	SBL_B0_PS2_8TB_2PL_Aging                update
+0x41100005	0x41100006	e6123f	2024-05-29 17:48:55	t2x99002191a	SBL_B0_PD2_16TB_2PL_Aging               update
+0x4d040005	0x4d040006	e6123f	2024-05-29 17:49:04	t2x99002191a	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d080005	0x4d080006	e6123f	2024-05-29 17:49:12	t2x99002191a	SBL_B0_PS2_8TB_2PL_Manufacture          update
+0x4d100005	0x4d100006	e6123f	2024-05-29 17:49:22	t2x99002191a	SBL_B0_PD2_16TB_2PL_Manufacture         update
+0x52040006	0x52040007	530799	2024-05-30 14:47:27	T2X99002352A	SBL_B0_PS2_4TB_4PL                      close uart log
+0x52080006	0x52080007	530799	2024-05-30 14:48:12	T2X99002352A	SBL_B0_PS2_8TB_2PL                      close uart log
+0x52100006	0x52100007	530799	2024-05-30 14:48:53	T2X99002352A	SBL_B0_PD2_16TB_2PL                     close uart log
+0x41040006	0x41040007	530799	2024-05-30 14:49:32	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                close uart log
+0x41080006	0x41080007	530799	2024-05-30 14:50:11	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                close uart log
+0x41100006	0x41100007	530799	2024-05-30 14:50:49	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               close uart log
+0x4d040006	0x4d040007	530799	2024-05-30 14:51:02	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          close uart log
+0x4d080006	0x4d080007	530799	2024-05-30 14:51:17	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          close uart log
+0x4d100006	0x4d100007	530799	2024-05-30 14:51:31	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         close uart log
+0x4d040007	0x4d040008	65a02e	2024-05-31 17:58:33	T2X99001548A	SBL_B0_PS2_4TB_4PL_Manufacture          Open Dram training Log for RD FW
+0x4d080007	0x4d080008	65a02e	2024-05-31 17:59:03	T2X99001548A	SBL_B0_PS2_8TB_2PL_Manufacture          Open Dram training Log for RD FW
+0x4d100007	0x4d100008	65a02e	2024-05-31 17:59:18	T2X99001548A	SBL_B0_PD2_16TB_2PL_Manufacture         Open Dram training Log for RD FW
+0x52040007	0x52040008	592155	2024-05-31 20:11:31	T1X99002518A	SBL_B0_PS2_4TB_4PL                      Update MEDIA tracelog structrue.
+0x52080007	0x52080008	592155	2024-05-31 20:12:13	T1X99002518A	SBL_B0_PS2_8TB_2PL                      Update MEDIA tracelog structrue.
+0x52100007	0x52100008	592155	2024-05-31 20:12:40	T1X99002518A	SBL_B0_PD2_16TB_2PL                     Update MEDIA tracelog structrue.
+0x4d040008	0x4d040009	592155	2024-05-31 20:13:49	T1X99002518A	SBL_B0_PS2_4TB_4PL_Manufacture          Update MEDIA tracelog structrue.
+0x4d080008	0x4d080009	592155	2024-05-31 20:13:58	T1X99002518A	SBL_B0_PS2_8TB_2PL_Manufacture          Update MEDIA tracelog structrue.
+0x4d100008	0x4d100009	592155	2024-05-31 20:14:07	T1X99002518A	SBL_B0_PD2_16TB_2PL_Manufacture         Update MEDIA tracelog structrue.
+0x41040007	0x41040008	68fee9	2024-06-01 14:02:07	T2X99002292A	SBL_B0_PS2_4TB_4PL_Aging                disable IBB SCAN and Chip ID command in FT0
+0x41080007	0x41080008	68fee9	2024-06-01 14:08:02	T2X99002292A	SBL_B0_PS2_8TB_2PL_Aging                disable IBB SCAN and Chip ID command in FT0
+0x41100007	0x41100008	68fee9	2024-06-01 14:09:02	T2X99002292A	SBL_B0_PD2_16TB_2PL_Aging               disable IBB SCAN and Chip ID command in FT0
+0x4d040009	0x4d04000a	68fee9	2024-06-01 14:13:55	T2X99002292A	SBL_B0_PS2_4TB_4PL_Manufacture          disable IBB SCAN and Chip ID command in FT0
+0x4d080009	0x4d08000a	68fee9	2024-06-01 14:14:15	T2X99002292A	SBL_B0_PS2_8TB_2PL_Manufacture          disable IBB SCAN and Chip ID command in FT0
+0x4d100009	0x4d10000a	68fee9	2024-06-01 14:14:35	T2X99002292A	SBL_B0_PD2_16TB_2PL_Manufacture         disable IBB SCAN and Chip ID command in FT0
+0x52040009	0x5204000a	349862	2024-06-03 16:45:07	T2X99002352A	SBL_B0_PS2_4TB_4PL                      Fix decode minidump error
+0x52080009	0x5208000a	349862	2024-06-03 16:46:08	T2X99002352A	SBL_B0_PS2_8TB_2PL                      Fix decode minidump error bug
+0x52100009	0x5210000a	349862	2024-06-03 16:47:26	T2X99002352A	SBL_B0_PD2_16TB_2PL                     Fix decode minidump error bug
+0x41040008	0x41040009	349862	2024-06-03 16:54:52	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                Fix decode minidump error bug
+0x41080008	0x41080009	349862	2024-06-03 16:55:41	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                Fix decode minidump error bug
+0x41100008	0x41100009	349862	2024-06-03 16:56:20	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               Fix decode minidump error bug
+0x4d04000a	0x4d04000b	349862	2024-06-03 17:00:45	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          Fix decode minidump error bug
+0x4d08000a	0x4d08000b	349862	2024-06-03 17:00:58	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          Fix decode minidump error bug
+0x4d10000a	0x4d10000b	349862	2024-06-03 17:01:24	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         Fix decode minidump error bug
+0x5204000a	0x5204000b	d97990	2024-06-05 16:47:14	T2X99002352A	SBL_B0_PS2_4TB_4PL                      Fix tracelog time issue
+0x5208000a	0x5208000b	d97990	2024-06-05 16:48:03	T2X99002352A	SBL_B0_PS2_8TB_2PL                      Fix tracelog time issue
+0x5210000a	0x5210000b	d97990	2024-06-05 16:48:39	T2X99002352A	SBL_B0_PD2_16TB_2PL                     Fix tracelog time issue
+0x41040009	0x4104000a	d97990	2024-06-05 16:49:13	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                Fix tracelog time issue
+0x41080009	0x4108000a	d97990	2024-06-05 16:49:52	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                Fix tracelog time issue
+0x41100009	0x4110000a	d97990	2024-06-05 16:50:34	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               Fix tracelog time issue
+0x4d04000b	0x4d04000c	d97990	2024-06-05 16:50:58	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          Fix tracelog time issue
+0x4d08000b	0x4d08000c	d97990	2024-06-05 16:51:09	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          Fix tracelog time issue
+0x4d10000b	0x4d10000c	d97990	2024-06-05 16:51:21	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         Fix tracelog time issue
+0x5204000b	0x5204000c	d334d9	2024-06-06 13:11:06	T1X99002518A	SBL_B0_PS2_4TB_4PL                      Update tracelog.xlsx
+0x5208000b	0x5208000c	d334d9	2024-06-06 13:12:22	T1X99002518A	SBL_B0_PS2_8TB_2PL                      Update tracelog.xlsx
+0x5210000b	0x5210000c	d334d9	2024-06-06 13:13:00	T1X99002518A	SBL_B0_PD2_16TB_2PL                     Update tracelog.xlsx
+0x4104000a	0x4104000b	d334d9	2024-06-06 13:17:14	T1X99002518A	SBL_B0_PS2_4TB_4PL_Aging                Update tracelog.xlsx
+0x4108000a	0x4108000b	d334d9	2024-06-06 13:18:21	T1X99002518A	SBL_B0_PS2_8TB_2PL_Aging                Update tracelog.xlsx
+0x4110000a	0x4110000b	d334d9	2024-06-06 13:18:59	T1X99002518A	SBL_B0_PD2_16TB_2PL_Aging               Update tracelog.xlsx
+0x4d04000c	0x4d04000d	d334d9	2024-06-06 13:24:44	T1X99002518A	SBL_B0_PS2_4TB_4PL_Manufacture          Update tracelog.xlsx
+0x4d08000c	0x4d08000d	d334d9	2024-06-06 13:25:08	T1X99002518A	SBL_B0_PS2_8TB_2PL_Manufacture          Update tracelog.xlsx
+0x4d10000c	0x4d10000d	d334d9	2024-06-06 13:25:26	T1X99002518A	SBL_B0_PD2_16TB_2PL_Manufacture         Update tracelog.xlsx
+0x5204000c	0x5204000d	01a228	2024-06-06 17:45:53	T2X99001548A	SBL_B0_PS2_4TB_4PL                      Fix MEM_AllocDram() Debug log Error
+0x5208000c	0x5208000d	01a228	2024-06-06 17:47:32	T2X99001548A	SBL_B0_PS2_8TB_2PL                      Fix MEM_AllocDram() Debug log Error
+0x5210000c	0x5210000d	01a228	2024-06-06 17:48:46	T2X99001548A	SBL_B0_PD2_16TB_2PL                     Fix MEM_AllocDram() Debug log Error
+0x4104000b	0x4104000c	01a228	2024-06-06 17:50:07	T2X99001548A	SBL_B0_PS2_4TB_4PL_Aging                Fix MEM_AllocDram() Debug log Error
+0x4108000b	0x4108000c	01a228	2024-06-06 17:51:13	T2X99001548A	SBL_B0_PS2_8TB_2PL_Aging                Fix MEM_AllocDram() Debug log Error
+0x4110000b	0x4110000c	01a228	2024-06-06 17:52:02	T2X99001548A	SBL_B0_PD2_16TB_2PL_Aging               Fix MEM_AllocDram() Debug log Error
+0x4d04000d	0x4d04000e	01a228	2024-06-06 17:52:15	T2X99001548A	SBL_B0_PS2_4TB_4PL_Manufacture          Fix MEM_AllocDram() Debug log Error
+0x4d08000d	0x4d08000e	01a228	2024-06-06 17:52:34	T2X99001548A	SBL_B0_PS2_8TB_2PL_Manufacture          Fix MEM_AllocDram() Debug log Error
+0x4d10000d	0x4d10000e	01a228	2024-06-06 17:52:49	T2X99001548A	SBL_B0_PD2_16TB_2PL_Manufacture         Fix MEM_AllocDram() Debug log Error
+0x5204000d	0x5204000e	69231a	2024-06-06 18:41:49	T2X99002352A	SBL_B0_PS2_4TB_4PL                      Modify FirmwareImage.c, LoaderFirmwareImage.c and Sysinfo.c about tFW_CONFIG for internal FW revision use
+0x5208000d	0x5208000e	69231a	2024-06-06 18:45:37	T2X99002352A	SBL_B0_PS2_8TB_2PL                      Modify FirmwareImage.c, LoaderFirmwareImage.c and Sysinfo.c about tFW_CONFIG for internal FW revision use
+0x5210000d	0x5210000e	69231a	2024-06-06 18:46:16	T2X99002352A	SBL_B0_PD2_16TB_2PL                     Modify FirmwareImage.c, LoaderFirmwareImage.c and Sysinfo.c about tFW_CONFIG for internal FW revision use
+0x4104000c	0x4104000d	69231a	2024-06-06 18:47:05	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                Modify FirmwareImage.c, LoaderFirmwareImage.c and Sysinfo.c about tFW_CONFIG for internal FW revision use
+0x4108000c	0x4108000d	69231a	2024-06-06 18:48:04	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                Modify FirmwareImage.c, LoaderFirmwareImage.c and Sysinfo.c about tFW_CONFIG for internal FW revision use
+0x4110000c	0x4110000d	69231a	2024-06-06 18:49:02	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               Modify FirmwareImage.c, LoaderFirmwareImage.c and Sysinfo.c about tFW_CONFIG for internal FW revision use
+0x5204000e	0x5204000f	38e717	2024-06-06 21:30:29	T2X99002352A	SBL_B0_PS2_4TB_4PL                      Modify minidump
+0x5208000e	0x5208000f	38e717	2024-06-06 21:31:10	T2X99002352A	SBL_B0_PS2_8TB_2PL                      Modify minidump
+0x5210000e	0x5210000f	38e717	2024-06-06 21:31:49	T2X99002352A	SBL_B0_PD2_16TB_2PL                     Modify minidump
+0x4d04000e	0x4d04000f	38e717	2024-06-06 21:39:28	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          modify mini dump
+0x4d08000e	0x4d08000f	37b7d1	2024-06-07 11:21:02	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          Sample Tag
+0x4d10000e	0x4d10000f	37b7d1	2024-06-07 11:21:20	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         Sample Tag
+0x52040010	0x52040011	4c50b8	2024-06-11 09:59:35	t2x99002506a	SBL_B0_PS2_4TB_4PL                      modify sanitize and PI issue
+0x52080010	0x52080011	4c50b8	2024-06-11 10:01:00	t2x99002506a	SBL_B0_PS2_8TB_2PL                      modify sanitize and PI issue
+0x52100010	0x52100011	4c50b8	2024-06-11 10:01:56	t2x99002506a	SBL_B0_PD2_16TB_2PL                     modify sanitize and PI issue
+0x4d08000f	0x4d080010	4c50b8	2024-06-11 10:17:05	t2x99002506a	SBL_B0_PS2_8TB_2PL_Manufacture          modify sanitize and PI issue
+0x4d10000f	0x4d100010	4c50b8	2024-06-11 10:17:59	t2x99002506a	SBL_B0_PD2_16TB_2PL_Manufacture         modify sanitize and PI issue
+0x4d040010	0x4d040011	4c50b8	2024-06-11 10:21:58	t2x99002506a	SBL_B0_PS2_4TB_4PL_Manufacture          modify sanitize and PI issue
+0x52040011	0x52040012	40a8d0	2024-06-25 11:34:38	T2X99002292A	SBL_B0_PS2_4TB_4PL                      Moidfy AG PLP
+0x52080011	0x52080012	40a8d0	2024-06-25 11:36:56	T2X99002292A	SBL_B0_PS2_8TB_2PL                      Moidfy AG PLP
+0x52100011	0x52100012	40a8d0	2024-06-25 11:37:50	T2X99002292A	SBL_B0_PD2_16TB_2PL                     Moidfy AG PLP
+0x4d040011	0x4d040012	40a8d0	2024-06-25 13:45:03	T2X99002292A	SBL_B0_PS2_4TB_4PL_Manufacture          Moidfy AG PLP
+0x4d080010	0x4d080011	40a8d0	2024-06-25 13:46:05	T2X99002292A	SBL_B0_PS2_8TB_2PL_Manufacture          Moidfy AG PLP
+0x4d100010	0x4d100011	40a8d0	2024-06-25 13:46:19	T2X99002292A	SBL_B0_PD2_16TB_2PL_Manufacture         Moidfy AG PLP
+0x52040012	0x52040013	71da05	2024-07-02 16:14:06	T2X99002352A	SBL_B0_PS2_4TB_4PL                      Modify Debug Tool
+0x52080012	0x52080013	71da05	2024-07-02 16:15:28	T2X99002352A	SBL_B0_PS2_8TB_2PL                      Modify Debug Tool
+0x52100012	0x52100013	71da05	2024-07-02 16:16:43	T2X99002352A	SBL_B0_PD2_16TB_2PL                     Modify Debug Tool
+0x4104000e	0x4104000f	71da05	2024-07-02 16:17:48	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                Modify Debug Tool
+0x4108000d	0x4108000e	71da05	2024-07-02 16:19:04	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                Modify Debug Tool
+0x4110000d	0x4110000e	71da05	2024-07-02 16:20:12	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               Modify Debug Tool
+0x4d040012	0x4d040013	71da05	2024-07-02 16:20:36	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify Debug Tool
+0x4d080011	0x4d080012	71da05	2024-07-02 16:20:51	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify Debug Tool
+0x4d100011	0x4d100012	71da05	2024-07-02 16:21:07	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify Debug Tool
+0x52040013	0x52040014	3c6245	2024-07-04 11:19:57	T1X99001710A	SBL_B0_PS2_4TB_4PL                      FW support 3 plane feature. 
+0x52080013	0x52080014	3c6245	2024-07-04 11:27:59	T1X99001710A	SBL_B0_PS2_8TB_2PL                      FW support 3 plane feature. 
+0x52100013	0x52100014	3c6245	2024-07-04 11:29:10	T1X99001710A	SBL_B0_PD2_16TB_2PL                     FW support 3 plane feature. 
+0x4104000f	0x41040010	3c6245	2024-07-04 11:41:24	T1X99001710A	SBL_B0_PS2_4TB_4PL_Aging                FW support 3 plane feature. 
+0x4108000e	0x4108000f	3c6245	2024-07-04 11:42:34	T1X99001710A	SBL_B0_PS2_8TB_2PL_Aging                FW support 3 plane feature. 
+0x4110000e	0x4110000f	3c6245	2024-07-04 13:03:35	T1X99001710A	SBL_B0_PD2_16TB_2PL_Aging               FW support 3 plane feature. 
+0x4d040013	0x4d040014	3c6245	2024-07-04 13:14:31	T1X99001710A	SBL_B0_PS2_4TB_4PL_Manufacture          FW support 3 plane feature. 
+0x4d080012	0x4d080013	3c6245	2024-07-04 13:14:45	T1X99001710A	SBL_B0_PS2_8TB_2PL_Manufacture          FW support 3 plane feature. 
+0x4d100012	0x4d100013	3c6245	2024-07-04 13:15:03	T1X99001710A	SBL_B0_PD2_16TB_2PL_Manufacture         FW support 3 plane feature. 
+0x52040014	0x52040015	695580	2024-07-04 17:23:04	T2X99002564A	SBL_B0_PS2_4TB_4PL                      modify NvmeMi_RecvMsgHandler flow
+0x52080014	0x52080015	695580	2024-07-04 17:23:53	T2X99002564A	SBL_B0_PS2_8TB_2PL                      modify NvmeMi_RecvMsgHandler flow
+0x52100014	0x52100015	695580	2024-07-04 17:24:56	T2X99002564A	SBL_B0_PD2_16TB_2PL                     modify NvmeMi_RecvMsgHandler flow
+0x41040010	0x41040011	695580	2024-07-04 17:26:05	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                modify NvmeMi_RecvMsgHandler flow
+0x4108000f	0x41080010	695580	2024-07-04 17:43:54	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                modify NvmeMi_RecvMsgHandler flow
+0x4110000f	0x41100010	695580	2024-07-04 17:44:47	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               modify NvmeMi_RecvMsgHandler flow
+0x4d040014	0x4d040015	695580	2024-07-04 17:54:21	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          modify NvmeMi_RecvMsgHandler flow
+0x4d080013	0x4d080014	695580	2024-07-04 18:06:15	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          modify NvmeMi_RecvMsgHandler flow
+0x4d100013	0x4d100014	695580	2024-07-04 18:06:41	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         modify NvmeMi_RecvMsgHandler flow
+0x52040015	0x52040016	04200c	2024-07-05 15:55:15	t1x99001642a	SBL_B0_PS2_4TB_4PL                      16
+0x52080015	0x52080016	04200c	2024-07-05 15:59:12	t1x99001642a	SBL_B0_PS2_8TB_2PL                      16
+0x52100015	0x52100016	04200c	2024-07-05 16:01:45	t1x99001642a	SBL_B0_PD2_16TB_2PL                     16
+0x41040011	0x41040012	04200c	2024-07-05 16:04:40	t1x99001642a	SBL_B0_PS2_4TB_4PL_Aging                12
+0x41080010	0x41080011	04200c	2024-07-05 16:11:29	t1x99001642a	SBL_B0_PS2_8TB_2PL_Aging                11
+0x41100010	0x41100011	04200c	2024-07-05 16:12:00	t1x99001642a	SBL_B0_PD2_16TB_2PL_Aging               11
+0x4d040015	0x4d040016	04200c	2024-07-05 16:22:00	t1x99001642a	SBL_B0_PS2_4TB_4PL_Manufacture          16
+0x4d080014	0x4d080015	04200c	2024-07-05 16:26:02	t1x99001642a	SBL_B0_PS2_8TB_2PL_Manufacture          15
+0x4d100014	0x4d100015	04200c	2024-07-05 16:29:22	t1x99001642a	SBL_B0_PD2_16TB_2PL_Manufacture         15
+0x52040016	0x52040017	02d0e6	2024-07-08 10:44:16	T2X99002352A	SBL_B0_PS2_4TB_4PL                      modify Sysinfo PLP related flow for bad PLP block case
+0x52080016	0x52080017	02d0e6	2024-07-08 10:45:37	T2X99002352A	SBL_B0_PS2_8TB_2PL                      modify Sysinfo PLP related flow for bad PLP block case
+0x52100016	0x52100017	02d0e6	2024-07-08 10:46:17	T2X99002352A	SBL_B0_PD2_16TB_2PL                     modify Sysinfo PLP related flow for bad PLP block case
+0x41040012	0x41040013	02d0e6	2024-07-08 10:46:56	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                modify Sysinfo PLP related flow for bad PLP block case
+0x41080011	0x41080012	02d0e6	2024-07-08 10:47:42	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                modify Sysinfo PLP related flow for bad PLP block case
+0x41100011	0x41100012	02d0e6	2024-07-08 10:48:25	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               modify Sysinfo PLP related flow for bad PLP block case
+0x4d040016	0x4d040017	02d0e6	2024-07-08 10:49:06	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          modify Sysinfo PLP related flow for bad PLP block case
+0x4d080015	0x4d080016	02d0e6	2024-07-08 10:49:18	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          modify Sysinfo PLP related flow for bad PLP block case
+0x4d100015	0x4d100016	02d0e6	2024-07-08 10:49:29	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         modify Sysinfo PLP related flow for bad PLP block case
+0x52040017	0x52040018	dcf78e	2024-07-08 17:18:58	T2X99002564A	SBL_B0_PS2_4TB_4PL                      Modify SMBus I2C init.
+0x52080017	0x52080018	dcf78e	2024-07-08 17:19:52	T2X99002564A	SBL_B0_PS2_8TB_2PL                      Modify SMBus I2C init.
+0x52100017	0x52100018	dcf78e	2024-07-08 17:20:40	T2X99002564A	SBL_B0_PD2_16TB_2PL                     Modify SMBus I2C init.
+0x41040013	0x41040014	dcf78e	2024-07-08 17:21:36	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                Modify SMBus I2C init.
+0x41080012	0x41080013	dcf78e	2024-07-08 17:22:28	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                Modify SMBus I2C init.
+0x41100012	0x41100013	dcf78e	2024-07-08 17:23:16	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               Modify SMBus I2C init.
+0x4d040017	0x4d040018	dcf78e	2024-07-08 17:23:54	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify SMBus I2C init.
+0x4d080016	0x4d080017	dcf78e	2024-07-08 17:24:14	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify SMBus I2C init.
+0x4d100016	0x4d100017	dcf78e	2024-07-08 17:25:20	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify SMBus I2C init.
+0x52040018	0x52040019	1ae8c8	2024-07-10 10:24:02	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                       update
+0x52080018	0x52080019	1ae8c8	2024-07-10 10:26:50	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      update
+0x52100018	0x52100019	1ae8c8	2024-07-10 10:27:50	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     update
+0x52040019	0x5204001a	a048f8	2024-07-12 13:40:13	T2X99002352A	SBL_B0_PS2_4TB_4PL                      smart add
+0x52080019	0x5208001a	a048f8	2024-07-12 13:41:07	T2X99002352A	SBL_B0_PS2_8TB_2PL                      smart add
+0x52100019	0x5210001a	a048f8	2024-07-12 13:41:56	T2X99002352A	SBL_B0_PD2_16TB_2PL                     smart add
+0x41040014	0x41040016	a048f8	2024-07-12 13:42:39	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                smart add
+0x41080013	0x41080015	a048f8	2024-07-12 13:43:21	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                smart add
+0x41100013	0x41100015	a048f8	2024-07-12 13:44:04	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               smart add
+0x4d040018	0x4d04001a	a048f8	2024-07-12 13:44:51	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          smart add
+0x4d080017	0x4d080019	a048f8	2024-07-12 13:45:09	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          smart add
+0x4d100017	0x4d100019	a048f8	2024-07-12 13:46:39	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         smart add
+0x41040016	0x41040017	3ba3fb	2024-07-17 13:21:29	T1X99001703B	SBL_B0_PS2_4TB_4PL_Aging                CA issue fix
+0x41080015	0x41080016	3ba3fb	2024-07-17 13:25:30	T1X99001703B	SBL_B0_PS2_8TB_2PL_Aging                CA issue fix
+0x41100015	0x41100016	3ba3fb	2024-07-17 13:26:00	T1X99001703B	SBL_B0_PD2_16TB_2PL_Aging               CA issue fix
+0x5204001a	0x5204001b	97db73	2024-07-17 17:18:02	T2X99002424A	SBL_B0_PS2_4TB_4PL                      change Sysinfo Structure to save FwCtrlVer  
+0x5208001a	0x5208001b	97db73	2024-07-17 17:19:03	T2X99002424A	SBL_B0_PS2_8TB_2PL                      change Sysinfo Structure to save FwCtrlVer  
+0x5210001a	0x5210001b	97db73	2024-07-17 17:21:32	T2X99002424A	SBL_B0_PD2_16TB_2PL                     change Sysinfo Structure to save FwCtrlVer  
+0x41040017	0x41040018	97db73	2024-07-17 17:22:38	T2X99002424A	SBL_B0_PS2_4TB_4PL_Aging                change Sysinfo Structure to save FwCtrlVer  
+0x41080016	0x41080017	97db73	2024-07-17 17:24:21	T2X99002424A	SBL_B0_PS2_8TB_2PL_Aging                change Sysinfo Structure to save FwCtrlVer  
+0x41100016	0x41100017	97db73	2024-07-17 17:26:02	T2X99002424A	SBL_B0_PD2_16TB_2PL_Aging               change Sysinfo Structure to save FwCtrlVer  
+0x4d04001a	0x4d04001b	97db73	2024-07-17 17:26:34	T2X99002424A	SBL_B0_PS2_4TB_4PL_Manufacture          change Sysinfo Structure to save FwCtrlVer  
+0x4d080019	0x4d08001a	97db73	2024-07-17 17:27:19	T2X99002424A	SBL_B0_PS2_8TB_2PL_Manufacture          change Sysinfo Structure to save FwCtrlVer  
+0x4d100019	0x4d10001a	97db73	2024-07-17 17:27:50	T2X99002424A	SBL_B0_PD2_16TB_2PL_Manufacture         change Sysinfo Structure to save FwCtrlVer  
+0x5204001b	0x5204001c	4b8bda	2024-07-17 17:44:11	T1X99001710A	SBL_B0_PS2_4TB_4PL                      Modify sysinfo structure for SMART ADD.
+0x5208001b	0x5208001c	4b8bda	2024-07-17 17:45:01	T1X99001710A	SBL_B0_PS2_8TB_2PL                      Modify sysinfo structure for SMART ADD.
+0x5210001b	0x5210001c	4b8bda	2024-07-17 17:45:50	T1X99001710A	SBL_B0_PD2_16TB_2PL                     Modify sysinfo structure for SMART ADD.
+0x41040018	0x41040019	4b8bda	2024-07-17 17:46:37	T1X99001710A	SBL_B0_PS2_4TB_4PL_Aging                Modify sysinfo structure for SMART ADD.
+0x41080017	0x41080018	4b8bda	2024-07-17 17:47:26	T1X99001710A	SBL_B0_PS2_8TB_2PL_Aging                Modify sysinfo structure for SMART ADD.
+0x41100017	0x41100018	4b8bda	2024-07-17 17:48:11	T1X99001710A	SBL_B0_PD2_16TB_2PL_Aging               Modify sysinfo structure for SMART ADD.
+0x4d04001b	0x4d04001c	4b8bda	2024-07-17 17:48:26	T1X99001710A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify sysinfo structure for SMART ADD.
+0x4d08001a	0x4d08001b	4b8bda	2024-07-17 17:48:40	T1X99001710A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify sysinfo structure for SMART ADD.
+0x4d10001a	0x4d10001b	4b8bda	2024-07-17 17:48:53	T1X99001710A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify sysinfo structure for SMART ADD.
+0x5204001c	0x5204001d	d1d4fb	2024-07-23 11:52:03	T2X99002352A	SBL_B0_PS2_4TB_4PL                      update version for t_7602 update
+0x5208001c	0x5208001d	d1d4fb	2024-07-23 11:52:45	T2X99002352A	SBL_B0_PS2_8TB_2PL                      update version for t_7602 update
+0x5210001c	0x5210001d	d1d4fb	2024-07-23 11:53:42	T2X99002352A	SBL_B0_PD2_16TB_2PL                     update version for t_7602 update
+0x41040019	0x4104001a	d1d4fb	2024-07-23 11:54:28	T2X99002352A	SBL_B0_PS2_4TB_4PL_Aging                update version for t_7602 update
+0x41080018	0x41080019	d1d4fb	2024-07-23 11:55:45	T2X99002352A	SBL_B0_PS2_8TB_2PL_Aging                update version for t_7602 update
+0x41100018	0x41100019	d1d4fb	2024-07-23 11:56:41	T2X99002352A	SBL_B0_PD2_16TB_2PL_Aging               update version for t_7602 update
+0x4d04001c	0x4d04001d	d1d4fb	2024-07-23 11:58:16	T2X99002352A	SBL_B0_PS2_4TB_4PL_Manufacture          update version for t_7602 update
+0x4d08001b	0x4d08001c	d1d4fb	2024-07-23 11:58:42	T2X99002352A	SBL_B0_PS2_8TB_2PL_Manufacture          update version for t_7602 update
+0x4d10001b	0x4d10001c	d1d4fb	2024-07-23 11:59:06	T2X99002352A	SBL_B0_PD2_16TB_2PL_Manufacture         update version for t_7602 update
+0x5204001d	0x5204001e	9eeebc	2024-07-26 15:23:39	T2X99002280A	SBL_B0_PS2_4TB_4PL                      modify DP flow
+0x5208001d	0x5208001e	9eeebc	2024-07-26 15:25:33	T2X99002280A	SBL_B0_PS2_8TB_2PL                      modify DP flow
+0x5210001d	0x5210001e	9eeebc	2024-07-26 15:26:54	T2X99002280A	SBL_B0_PD2_16TB_2PL                     modify DP flow
+0x5204001e	0x5204001f	b5d00c	2024-07-26 18:07:10	T2X99002280A	SBL_B0_PS2_4TB_4PL                      update firmware version
+0x5208001e	0x5208001f	b5d00c	2024-07-26 18:08:07	T2X99002280A	SBL_B0_PS2_8TB_2PL                      update firmware version
+0x5210001e	0x5210001f	b5d00c	2024-07-26 18:08:53	T2X99002280A	SBL_B0_PD2_16TB_2PL                     update firmware version
+0x4104001a	0x4104001b	b5d00c	2024-07-26 18:14:13	T2X99002280A	SBL_B0_PS2_4TB_4PL_Aging                [update firmware version
+0x41080019	0x4108001a	b5d00c	2024-07-26 18:14:50	T2X99002280A	SBL_B0_PS2_8TB_2PL_Aging                update firmware version
+0x41100019	0x4110001a	b5d00c	2024-07-26 18:15:24	T2X99002280A	SBL_B0_PD2_16TB_2PL_Aging               update firmware version
+0x4d04001d	0x4d04001e	b5d00c	2024-07-26 18:19:10	T2X99002280A	SBL_B0_PS2_4TB_4PL_Manufacture          update firmware version
+0x4d08001c	0x4d08001d	b5d00c	2024-07-26 18:19:21	T2X99002280A	SBL_B0_PS2_8TB_2PL_Manufacture          update firmware version
+0x4d10001c	0x4d10001d	b5d00c	2024-07-26 18:19:31	T2X99002280A	SBL_B0_PD2_16TB_2PL_Manufacture         update firmware version
+0x5204001f	0x52040020	ed4ac2	2024-07-27 16:21:46	T2X99002292A	SBL_B0_PS2_4TB_4PL                      z Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x5208001f	0x52080020	ed4ac2	2024-07-27 16:22:46	T2X99002292A	SBL_B0_PS2_8TB_2PL                       Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x5210001f	0x52100020	ed4ac2	2024-07-27 16:25:42	T2X99002292A	SBL_B0_PD2_16TB_2PL                      Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x4104001b	0x4104001c	ed4ac2	2024-07-27 16:26:21	T2X99002292A	SBL_B0_PS2_4TB_4PL_Aging                 Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x4108001a	0x4108001b	ed4ac2	2024-07-27 16:27:00	T2X99002292A	SBL_B0_PS2_8TB_2PL_Aging                 Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x4110001a	0x4110001b	ed4ac2	2024-07-27 16:27:39	T2X99002292A	SBL_B0_PD2_16TB_2PL_Aging                Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x4d04001e	0x4d04001f	ed4ac2	2024-07-27 16:27:51	T2X99002292A	SBL_B0_PS2_4TB_4PL_Manufacture           Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x4d08001d	0x4d08001e	ed4ac2	2024-07-27 16:28:11	T2X99002292A	SBL_B0_PS2_8TB_2PL_Manufacture           Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x4d10001d	0x4d10001e	ed4ac2	2024-07-27 16:28:23	T2X99002292A	SBL_B0_PD2_16TB_2PL_Manufacture          Fix " Update EUI lead to SSD dead in DP OneTimeInit "
+0x52040020	0x52040021	28e3fa	2024-07-31 14:23:25	T1X99002518A	SBL_B0_PS2_4TB_4PL                      Modify BE tracelog.
+0x52080020	0x52080021	28e3fa	2024-07-31 14:24:23	T1X99002518A	SBL_B0_PS2_8TB_2PL                      Modify BE tracelog.
+0x52100020	0x52100021	28e3fa	2024-07-31 14:24:50	T1X99002518A	SBL_B0_PD2_16TB_2PL                     Modify BE tracelog.
+0x4d04001f	0x4d040020	28e3fa	2024-07-31 14:28:50	T1X99002518A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify BE tracelog.
+0x4d08001e	0x4d08001f	28e3fa	2024-07-31 14:28:59	T1X99002518A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify BE tracelog.
+0x4d10001e	0x4d10001f	28e3fa	2024-07-31 14:29:06	T1X99002518A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify BE tracelog.
+0x52040021	0x52040022	278e87	2024-07-31 16:55:42	T2X99002291A	SBL_B0_PS2_4TB_4PL                      update
+0x52080021	0x52080022	278e87	2024-07-31 16:56:28	T2X99002291A	SBL_B0_PS2_8TB_2PL                      update
+0x52100021	0x52100022	278e87	2024-07-31 16:57:11	T2X99002291A	SBL_B0_PD2_16TB_2PL                     update
+0x4104001c	0x4104001d	278e87	2024-07-31 16:57:53	T2X99002291A	SBL_B0_PS2_4TB_4PL_Aging                update
+0x4108001b	0x4108001c	278e87	2024-07-31 16:58:35	T2X99002291A	SBL_B0_PS2_8TB_2PL_Aging                update
+0x4110001b	0x4110001c	278e87	2024-07-31 16:59:31	T2X99002291A	SBL_B0_PD2_16TB_2PL_Aging               update
+0x4d040020	0x4d040021	278e87	2024-07-31 16:59:45	T2X99002291A	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d08001f	0x4d080020	278e87	2024-07-31 16:59:59	T2X99002291A	SBL_B0_PS2_8TB_2PL_Manufacture          update
+0x4d10001f	0x4d100020	278e87	2024-07-31 17:00:12	T2X99002291A	SBL_B0_PD2_16TB_2PL_Manufacture         update
+0x4d040021	0x4d040022	263317	2024-07-31 17:11:26	T1X99001710A	SBL_B0_PS2_4TB_4PL_Manufacture          FW_MAF disable MEDIA_TRACELOG, MEDIA_BYPASS_ASSERT.
+0x4d080020	0x4d080021	263317	2024-07-31 17:11:43	T1X99001710A	SBL_B0_PS2_8TB_2PL_Manufacture          FW_MAF disable MEDIA_TRACELOG, MEDIA_BYPASS_ASSERT.
+0x4d100020	0x4d100021	263317	2024-07-31 17:11:56	T1X99001710A	SBL_B0_PD2_16TB_2PL_Manufacture         FW_MAF disable MEDIA_TRACELOG, MEDIA_BYPASS_ASSERT.
+0x52040022	0x52040023	263317	2024-07-31 17:14:41	T1X99001710A	SBL_B0_PS2_4TB_4PL                      Media modify tracelog.
+0x52080022	0x52080023	263317	2024-07-31 17:15:38	T1X99001710A	SBL_B0_PS2_8TB_2PL                      Media modify tracelog.
+0x52100022	0x52100023	263317	2024-07-31 17:16:34	T1X99001710A	SBL_B0_PD2_16TB_2PL                     Media modify tracelog.
+0x52040023	0x52040024	9cc356	2024-08-05 17:00:52	t2x99002565a	SBL_B0_PS2_4TB_4PL                      update loader version
+0x52080023	0x52080024	9cc356	2024-08-05 17:01:48	t2x99002565a	SBL_B0_PS2_8TB_2PL                      update loader version
+0x52100023	0x52100024	9cc356	2024-08-05 17:02:37	t2x99002565a	SBL_B0_PD2_16TB_2PL                     update loader version
+0x4104001d	0x4104001e	9cc356	2024-08-05 17:07:15	t2x99002565a	SBL_B0_PS2_4TB_4PL_Aging                update loader version
+0x4108001c	0x4108001d	9cc356	2024-08-05 17:08:12	t2x99002565a	SBL_B0_PS2_8TB_2PL_Aging                update loader version
+0x4110001c	0x4110001d	9cc356	2024-08-05 17:09:03	t2x99002565a	SBL_B0_PD2_16TB_2PL_Aging               update loader version
+0x4d040022	0x4d040023	9cc356	2024-08-05 17:14:18	t2x99002565a	SBL_B0_PS2_4TB_4PL_Manufacture          update loader version
+0x4d080021	0x4d080022	9cc356	2024-08-05 17:14:39	t2x99002565a	SBL_B0_PS2_8TB_2PL_Manufacture          update loader version
+0x4d100021	0x4d100022	9cc356	2024-08-05 17:14:56	t2x99002565a	SBL_B0_PD2_16TB_2PL_Manufacture         update loader version
+0x52040024	0x52040025	d37992	2024-08-14 18:39:03	t2x99002191a	SBL_B0_PS2_4TB_4PL                      update version
+0x52080024	0x52080025	d37992	2024-08-14 18:41:34	t2x99002191a	SBL_B0_PS2_8TB_2PL                      update version
+0x52100024	0x52100025	d37992	2024-08-14 18:43:21	t2x99002191a	SBL_B0_PD2_16TB_2PL                     update version
+0x4104001e	0x4104001f	d37992	2024-08-14 18:47:01	t2x99002191a	SBL_B0_PS2_4TB_4PL_Aging                update version
+0x4108001d	0x4108001e	d37992	2024-08-14 18:47:35	t2x99002191a	SBL_B0_PS2_8TB_2PL_Aging                update version
+0x4110001d	0x4110001e	d37992	2024-08-14 18:48:08	t2x99002191a	SBL_B0_PD2_16TB_2PL_Aging               update version
+0x4d040023	0x4d040024	d37992	2024-08-14 18:50:54	t2x99002191a	SBL_B0_PS2_4TB_4PL_Manufacture          update version
+0x4d080022	0x4d080023	d37992	2024-08-14 18:51:51	t2x99002191a	SBL_B0_PS2_8TB_2PL_Manufacture          update version
+0x4d100022	0x4d100023	d37992	2024-08-14 18:52:26	t2x99002191a	SBL_B0_PD2_16TB_2PL_Manufacture         update version
+0x52040025	0x52040027	e0d889	2024-08-20 17:14:25	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                      update
+0x52080025	0x52080027	e0d889	2024-08-20 17:15:16	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      update
+0x52100025	0x52100027	e0d889	2024-08-20 17:16:08	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     update
+0x52040027	0x52040028	df6f8d	2024-08-21 13:28:02	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                      update
+0x52080027	0x52080028	df6f8d	2024-08-21 13:28:57	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      update
+0x52100027	0x52100028	df6f8d	2024-08-21 13:30:22	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     update
+0x4d080023	0x4d080024	eb86ee	2024-08-21 16:24:30	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL_Manufacture          update manuf SBL version
+0x4d100023	0x4d100024	eb86ee	2024-08-21 16:25:00	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL_Manufacture         update manuf SBL version number
+0x4d040024	0x4d040025	eb86ee	2024-08-21 16:25:51	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL_Manufacture          update manuf SBL version number
+0x52040028	0x52040029	d8a7c2	2024-08-23 18:52:49	T2X99002291A	SBL_B0_PS2_4TB_4PL                      update
+0x52080028	0x52080029	d8a7c2	2024-08-23 18:53:55	T2X99002291A	SBL_B0_PS2_8TB_2PL                      update
+0x52100028	0x52100029	d8a7c2	2024-08-23 18:54:46	T2X99002291A	SBL_B0_PD2_16TB_2PL                     update
+0x52040028	0x52040029	d8a7c2	2024-08-23 18:55:34	T2X99002291A	SBL_B0_PS2_4TB_4PL                      update
+0x52080028	0x52080029	d8a7c2	2024-08-23 18:56:21	T2X99002291A	SBL_B0_PS2_8TB_2PL                      update
+0x52100028	0x52100029	d8a7c2	2024-08-23 18:57:23	T2X99002291A	SBL_B0_PD2_16TB_2PL                     update
+0x4d040025	0x4d040026	d8a7c2	2024-08-23 19:01:09	T2X99002291A	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d080024	0x4d080025	d8a7c2	2024-08-23 19:01:23	T2X99002291A	SBL_B0_PS2_8TB_2PL_Manufacture          update
+0x4d100024	0x4d100025	d8a7c2	2024-08-23 19:01:36	T2X99002291A	SBL_B0_PD2_16TB_2PL_Manufacture         update
+0x4d040025	0x4d040026	d8a7c2	2024-08-23 19:01:50	T2X99002291A	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d080024	0x4d080025	d8a7c2	2024-08-23 19:02:03	T2X99002291A	SBL_B0_PS2_8TB_2PL_Manufacture          update
+0x4d100024	0x4d100025	d8a7c2	2024-08-23 19:02:18	T2X99002291A	SBL_B0_PD2_16TB_2PL_Manufacture         update
+0x52040029	0x5204002a	fee7ac	2024-08-27 15:21:24	T2X99002292A	SBL_B0_PS2_4TB_4PL                      update
+0x52080029	0x5208002a	fee7ac	2024-08-27 15:22:35	T2X99002292A	SBL_B0_PS2_8TB_2PL                      update
+0x52100029	0x5210002a	fee7ac	2024-08-27 15:23:25	T2X99002292A	SBL_B0_PD2_16TB_2PL                     update
+0x52040029	0x5204002a	fee7ac	2024-08-27 15:24:05	T2X99002292A	SBL_B0_PS2_4TB_4PL                      update
+0x52080029	0x5208002a	fee7ac	2024-08-27 15:24:45	T2X99002292A	SBL_B0_PS2_8TB_2PL                      update
+0x52100029	0x5210002a	fee7ac	2024-08-27 15:25:58	T2X99002292A	SBL_B0_PD2_16TB_2PL                     update
+0x4104001f	0x41040020	fee7ac	2024-08-27 15:31:57	T2X99002292A	SBL_B0_PS2_4TB_4PL_Aging                update
+0x4108001e	0x4108001f	fee7ac	2024-08-27 15:32:49	T2X99002292A	SBL_B0_PS2_8TB_2PL_Aging                update 
+0x4110001e	0x4110001f	fee7ac	2024-08-27 15:34:40	T2X99002292A	SBL_B0_PD2_16TB_2PL_Aging               update 
+0x4104001f	0x41040020	fee7ac	2024-08-27 15:36:13	T2X99002292A	SBL_B0_PS2_4TB_4PL_Aging                update 
+0x4108001e	0x4108001f	fee7ac	2024-08-27 15:36:50	T2X99002292A	SBL_B0_PS2_8TB_2PL_Aging                update 
+0x4110001e	0x4110001f	fee7ac	2024-08-27 15:40:32	T2X99002292A	SBL_B0_PD2_16TB_2PL_Aging               update 
+0x4d040026	0x4d040027	fee7ac	2024-08-27 15:58:06	T2X99002292A	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d080025	0x4d080026	fee7ac	2024-08-27 15:59:32	T2X99002292A	SBL_B0_PS2_8TB_2PL_Manufacture          update 
+0x4d100025	0x4d100026	fee7ac	2024-08-27 16:01:14	T2X99002292A	SBL_B0_PD2_16TB_2PL_Manufacture         update 
+0x4d040026	0x4d040027	fee7ac	2024-08-27 16:02:11	T2X99002292A	SBL_B0_PS2_4TB_4PL_Manufacture          update 
+0x4d080025	0x4d080026	fee7ac	2024-08-27 16:02:27	T2X99002292A	SBL_B0_PS2_8TB_2PL_Manufacture          update 
+0x4d100025	0x4d100026	fee7ac	2024-08-27 16:02:40	T2X99002292A	SBL_B0_PD2_16TB_2PL_Manufacture         update 
+0x5204002b	0x5204002c	3593ec	2024-09-03 18:56:34	T2X99002564A	SBL_B0_PS2_4TB_4PL                      Add Svc Tracelog.
+0x5208002b	0x5208002c	3593ec	2024-09-03 18:57:32	T2X99002564A	SBL_B0_PS2_8TB_2PL                      Add Svc Tracelog.
+0x5210002b	0x5210002c	3593ec	2024-09-03 18:58:20	T2X99002564A	SBL_B0_PD2_16TB_2PL                     Add Svc Tracelog.
+0x5204002b	0x5204002c	3593ec	2024-09-03 18:59:37	T2X99002564A	SBL_B0_PS2_4TB_4PL                      Add Svc Tracelog.
+0x5208002b	0x5208002c	3593ec	2024-09-03 19:00:59	T2X99002564A	SBL_B0_PS2_8TB_2PL                      Add Svc Tracelog.
+0x5210002b	0x5210002c	3593ec	2024-09-03 19:01:45	T2X99002564A	SBL_B0_PD2_16TB_2PL                     Add Svc Tracelog.
+0x41040021	0x41040022	3593ec	2024-09-03 19:02:28	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                Add Svc Tracelog.
+0x41080020	0x41080021	3593ec	2024-09-03 19:03:10	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                Add Svc Tracelog.
+0x41100020	0x41100021	3593ec	2024-09-03 19:03:53	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               Add Svc Tracelog.
+0x41040021	0x41040022	3593ec	2024-09-03 19:04:38	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                Add Svc Tracelog.
+0x41080020	0x41080021	3593ec	2024-09-03 19:05:18	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                Add Svc Tracelog.
+0x41100020	0x41100021	3593ec	2024-09-03 19:05:59	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               Add Svc Tracelog.
+0x4d040028	0x4d040029	3593ec	2024-09-03 19:06:18	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          Add Svc Tracelog.
+0x4d080027	0x4d080028	3593ec	2024-09-03 19:06:33	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          Add Svc Tracelog.
+0x4d100027	0x4d100028	3593ec	2024-09-03 19:06:45	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         Add Svc Tracelog.
+0x4d040028	0x4d040029	3593ec	2024-09-03 19:07:09	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          Add Svc Tracelog.
+0x4d080027	0x4d080028	3593ec	2024-09-03 19:07:33	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          Add Svc Tracelog.
+0x4d100027	0x4d100028	3593ec	2024-09-03 19:08:24	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         Add Svc Tracelog.
+0x5204002c	0x5204002d	44b2a5	2024-09-06 08:59:30	T2X99001088A	SBL_B0_PS2_4TB_4PL                      update
+0x5208002c	0x5208002d	44b2a5	2024-09-06 09:02:45	T2X99001088A	SBL_B0_PS2_8TB_2PL                      update
+0x5210002c	0x5210002d	44b2a5	2024-09-06 09:04:07	T2X99001088A	SBL_B0_PD2_16TB_2PL                     update
+0x5204002c	0x5204002d	44b2a5	2024-09-06 09:05:20	T2X99001088A	SBL_B0_PS2_4TB_4PL                      update
+0x5208002c	0x5208002d	44b2a5	2024-09-06 09:06:29	T2X99001088A	SBL_B0_PS2_8TB_2PL                      update
+0x5210002c	0x5210002d	44b2a5	2024-09-06 09:07:46	T2X99001088A	SBL_B0_PD2_16TB_2PL                     update
+0x5204002d	0x5204002e	818098	2024-09-06 16:47:11	T1X99002518A	SBL_B0_PS2_4TB_4PL                      close uart
+0x5208002d	0x5208002e	818098	2024-09-06 16:49:14	T1X99002518A	SBL_B0_PS2_8TB_2PL                      close uart
+0x5210002d	0x5210002e	818098	2024-09-06 16:51:13	T1X99002518A	SBL_B0_PD2_16TB_2PL                     close uart
+0x5204002d	0x5204002e	818098	2024-09-06 16:51:55	T1X99002518A	SBL_B0_PS2_4TB_4PL                      close uart
+0x5208002d	0x5208002e	818098	2024-09-06 16:52:48	T1X99002518A	SBL_B0_PS2_8TB_2PL                      close uart
+0x5210002d	0x5210002e	818098	2024-09-06 16:53:16	T1X99002518A	SBL_B0_PD2_16TB_2PL                     close uart
+0x5204002e	0x5204002f	212a89	2024-09-10 13:56:22	T2X99002564A	SBL_B0_PS2_4TB_4PL                      Modify Svc Tracelog
+0x5208002e	0x5208002f	212a89	2024-09-10 13:57:35	T2X99002564A	SBL_B0_PS2_8TB_2PL                      Modify Svc Tracelog
+0x5210002e	0x5210002f	212a89	2024-09-10 13:58:58	T2X99002564A	SBL_B0_PD2_16TB_2PL                     Modify Svc Tracelog
+0x5204002e	0x5204002f	212a89	2024-09-10 13:59:53	T2X99002564A	SBL_B0_PS2_4TB_4PL                      Modify Svc Tracelog
+0x5208002e	0x5208002f	212a89	2024-09-10 14:01:11	T2X99002564A	SBL_B0_PS2_8TB_2PL                      Modify Svc Tracelog
+0x5210002e	0x5210002f	212a89	2024-09-10 14:02:05	T2X99002564A	SBL_B0_PD2_16TB_2PL                     Modify Svc Tracelog
+0x41040022	0x41040023	212a89	2024-09-10 14:03:52	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                Modify Svc Tracelog
+0x41080021	0x41080022	212a89	2024-09-10 14:05:01	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                Modify Svc Tracelog
+0x41100021	0x41100022	212a89	2024-09-10 14:06:31	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               Modify Svc Tracelog
+0x41040022	0x41040023	212a89	2024-09-10 14:08:04	T2X99002564A	SBL_B0_PS2_4TB_4PL_Aging                Modify Svc Tracelog
+0x41080021	0x41080022	212a89	2024-09-10 14:09:20	T2X99002564A	SBL_B0_PS2_8TB_2PL_Aging                Modify Svc Tracelog
+0x41100021	0x41100022	212a89	2024-09-10 14:11:03	T2X99002564A	SBL_B0_PD2_16TB_2PL_Aging               Modify Svc Tracelog
+0x4d040029	0x4d04002a	212a89	2024-09-10 14:11:36	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify Svc Tracelog
+0x4d080028	0x4d080029	212a89	2024-09-10 14:12:06	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify Svc Tracelog
+0x4d100028	0x4d100029	212a89	2024-09-10 14:13:00	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify Svc Tracelog
+0x4d040029	0x4d04002a	212a89	2024-09-10 14:13:45	T2X99002564A	SBL_B0_PS2_4TB_4PL_Manufacture          Modify Svc Tracelog
+0x4d080028	0x4d080029	212a89	2024-09-10 14:14:22	T2X99002564A	SBL_B0_PS2_8TB_2PL_Manufacture          Modify Svc Tracelog
+0x4d100028	0x4d100029	212a89	2024-09-10 14:14:45	T2X99002564A	SBL_B0_PD2_16TB_2PL_Manufacture         Modify Svc Tracelog
+0x5204002f	0x52040030	e7ff1f	2024-09-13 16:20:46	T1X99002294B	SBL_B0_PS2_4TB_4PL                      close uart
+0x5208002f	0x52080030	e7ff1f	2024-09-13 16:22:20	T1X99002294B	SBL_B0_PS2_8TB_2PL                      close uart
+0x5210002f	0x52100030	e7ff1f	2024-09-13 16:22:46	T1X99002294B	SBL_B0_PD2_16TB_2PL                     close uart
+0x5204002f	0x52040030	e7ff1f	2024-09-13 16:23:21	T1X99002294B	SBL_B0_PS2_4TB_4PL                      close uart
+0x5208002f	0x52080030	e7ff1f	2024-09-13 16:23:48	T1X99002294B	SBL_B0_PS2_8TB_2PL                      close uart
+0x5210002f	0x52100030	e7ff1f	2024-09-13 16:24:15	T1X99002294B	SBL_B0_PD2_16TB_2PL                     close uart
+0x41040023	0x41040024	e7ff1f	2024-09-13 16:34:08	T1X99002294B	SBL_B0_PS2_4TB_4PL_Aging                close uart
+0x41080022	0x41080023	e7ff1f	2024-09-13 16:38:27	T1X99002294B	SBL_B0_PS2_8TB_2PL_Aging                close uart
+0x41100022	0x41100023	e7ff1f	2024-09-13 16:39:06	T1X99002294B	SBL_B0_PD2_16TB_2PL_Aging               close uart
+0x41040023	0x41040024	e7ff1f	2024-09-13 16:39:42	T1X99002294B	SBL_B0_PS2_4TB_4PL_Aging                close uart
+0x41080022	0x41080023	e7ff1f	2024-09-13 16:41:25	T1X99002294B	SBL_B0_PS2_8TB_2PL_Aging                close uart
+0x41100022	0x41100023	e7ff1f	2024-09-13 16:41:56	T1X99002294B	SBL_B0_PD2_16TB_2PL_Aging               close uart
+0x4d04002a	0x4d04002b	e7ff1f	2024-09-13 16:47:24	T1X99002294B	SBL_B0_PS2_4TB_4PL_Manufacture          close uart
+0x4d080029	0x4d08002a	e7ff1f	2024-09-13 16:48:08	T1X99002294B	SBL_B0_PS2_8TB_2PL_Manufacture          close uart
+0x4d100029	0x4d10002a	e7ff1f	2024-09-13 16:48:51	T1X99002294B	SBL_B0_PD2_16TB_2PL_Manufacture         close uart
+0x4d04002a	0x4d04002b	e7ff1f	2024-09-13 16:49:20	T1X99002294B	SBL_B0_PS2_4TB_4PL_Manufacture          close uart
+0x4d080029	0x4d08002a	e7ff1f	2024-09-13 16:50:10	T1X99002294B	SBL_B0_PS2_8TB_2PL_Manufacture          close uart
+0x4d100029	0x4d10002a	e7ff1f	2024-09-13 16:51:00	T1X99002294B	SBL_B0_PD2_16TB_2PL_Manufacture         close uart
+0x52040030	0x52040031	0030da	2024-09-27 16:08:39	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                      update
+0x52080030	0x52080031	0030da	2024-09-27 16:09:26	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      update
+0x52100030	0x52100031	0030da	2024-09-27 16:10:18	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     update
+0x52040030	0x52040031	0030da	2024-09-27 16:11:04	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                      update
+0x52080030	0x52080031	0030da	2024-09-27 16:11:48	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      update
+0x52100030	0x52100031	0030da	2024-09-27 16:12:53	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     update
+0x41040024	0x41040025	0030da	2024-09-27 16:18:04	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL_Aging                update
+0x41080023	0x41080024	0030da	2024-09-27 16:19:24	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL_Aging                update
+0x41100023	0x41100024	0030da	2024-09-27 16:20:11	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL_Aging               update
+0x41040024	0x41040025	0030da	2024-09-27 16:20:58	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL_Aging                update
+0x41080023	0x41080024	0030da	2024-09-27 16:22:01	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL_Aging                update
+0x41100023	0x41100024	0030da	2024-09-27 16:22:54	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL_Aging               update
+0x4d04002b	0x4d04002c	0030da	2024-09-27 16:42:46	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d08002a	0x4d08002b	0030da	2024-09-27 16:44:17	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL_Manufacture          update
+0x4d10002a	0x4d10002b	0030da	2024-09-27 16:44:31	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL_Manufacture         updaet
+0x4d04002b	0x4d04002c	0030da	2024-09-27 16:44:44	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL_Manufacture          update
+0x4d08002a	0x4d08002b	0030da	2024-09-27 16:45:00	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL_Manufacture          update
+0x4d10002a	0x4d10002b	0030da	2024-09-27 16:45:17	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL_Manufacture         update
+0x52040031	0x52040037	50ea69	2025-05-07 15:58:38	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                      Update for RD0D, and based on 76V7
+0x52080031	0x52080037	50ea69	2025-05-07 15:59:44	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      Update for RD0D, and based on 76V7
+0x52100031	0x52100037	50ea69	2025-05-07 16:01:13	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     Update for RD0D, and based on 76V7
+0x52040037	0x52040038	f7bac4	2025-05-15 11:27:16	amoslin-System-Product-Name	SBL_B0_PS2_4TB_4PL                      Update for RD0E
+0x52080037	0x52080038	f7bac4	2025-05-15 11:28:19	amoslin-System-Product-Name	SBL_B0_PS2_8TB_2PL                      Update for RD0E
+0x52100037	0x52100038	f7bac4	2025-05-15 11:29:19	amoslin-System-Product-Name	SBL_B0_PD2_16TB_2PL                     Update for RD0E
+0x52040038	0x52040039	6e2539	2025-06-26 15:47:23	t2x99002191a	SBL_B0_PS2_4TB_4PL                      yes
+0x52080038	0x52080039	6e2539	2025-06-26 15:48:04	t2x99002191a	SBL_B0_PS2_8TB_2PL                      yes
+0x52100038	0x52100039	6e2539	2025-06-26 15:48:33	t2x99002191a	SBL_B0_PD2_16TB_2PL                     yes
+0x52040039	0x5204003a	287591	2025-06-30 16:43:46	t2x99002191a	SBL_B0_PS2_4TB_4PL                      yes
+0x52080039	0x5208003a	287591	2025-06-30 16:44:13	t2x99002191a	SBL_B0_PS2_8TB_2PL                      yes
+0x52100039	0x5210003a	287591	2025-06-30 16:44:40	t2x99002191a	SBL_B0_PD2_16TB_2PL                     yes
+0x5204003a	0x5204003b	3c7521	2025-11-04 09:31:36	alan-System-Product-Name	SBL_B0_PS2_4TB_4PL                      yes
+0x5208003a	0x5208003b	3c7521	2025-11-04 09:32:27	alan-System-Product-Name	SBL_B0_PS2_8TB_2PL                      yes
+0x5210003a	0x5210003b	3c7521	2025-11-04 09:33:16	alan-System-Product-Name	SBL_B0_PD2_16TB_2PL                     yes
+0x52040031	0x5204003b	cbaafd	2025-12-09 16:10:26	alan-System-Product-Name	SBL_B0_PS2_4TB_4PL                      yes
+0x52080031	0x5208003b	cbaafd	2025-12-09 16:11:17	alan-System-Product-Name	SBL_B0_PS2_8TB_2PL                      yes
+0x52100031	0x5210003b	cbaafd	2025-12-09 16:12:05	alan-System-Product-Name	SBL_B0_PD2_16TB_2PL                     yes

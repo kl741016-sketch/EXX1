@@ -1,0 +1,2193 @@
+// =================================================================================
+//
+//  Copyright (C) 2022 Marvell International Ltd.
+//  All rights reserved.
+//
+//  This  file contains information that is confidential and proprietary to Marvell
+//  International Ltd.  Commercial  use of this code is subject to licensing terms
+//  and  is permitted only on semiconductor devices manufactured by or on behalf of
+//  Marvell International Ltd or its affiliates.  Distribution  subject to written
+//  consent from Marvell International Ltd.
+//
+// =================================================================================
+//       = C O M P A N Y      P R O P R I E T A R Y      M A T E R I A L =
+// =================================================================================
+
+//=============================================================================
+//!
+//! @file KAI_BiCS5_uSeq.usl
+//! @brief uSequence Operation code template for Kioxia BiCS5
+//!
+//! Compile command: fctc -ac -hex -p KAI_BiCS5_uSeq.usl
+//=============================================================================
+//-----------------------------------------------------------------------------
+// Dependencies
+//-----------------------------------------------------------------------------
+
+/// Import uSeq bus control file
+import KAI_BiCS5_ETLC_uSeq
+
+//-----------------------------------------------------------------------------
+//  Private Constant Definitions
+//-----------------------------------------------------------------------------
+/// Micro Sequence Version
+#define MS_VERSION 0x01182200
+
+//-----------------------------------------------------------------------------
+// Generic definitions
+//-----------------------------------------------------------------------------
+// Address task specifies what not to send --renamed for readability
+#define MASK_C0     C0
+#define MASK_C1     C1
+#define MASK_R0     R0
+#define MASK_R1     R1
+#define MASK_R2     R2
+#define MASK_R3     R3
+
+// Phase parameters
+
+// PHE - Polling History Enable
+#define POLLING_HISTORY_ENABLE                  PHE=0x01
+#define POLLING_HISTORY_DISABLE                 PHE=0x00
+
+// PWA - Phase Wait Time Adjustment
+#define PHASE_WAIT_TIME_ADJ_ENABLE              PWA=0x01
+#define PHASE_WAIT_TIME_ADJ_DISABLE             PWA=0x00
+
+// PWC - Phase Wait Time Control
+#define PHASE_WAIT_TIME_CTRL_ENABLE             PWC=0x01
+#define PHASE_WAIT_TIME_CTRL_DISABLE            PWC=0x00
+
+//RAC - Row Address Control
+#define RAC_KEEP_CURRENT                        RAC=0x00
+#define RAC_ADVANCE_BY_1                        RAC=0x01
+#define RAC_LOAD_HOLD                           RAC=0x02
+#define RAC_LOAD_ADVANCE                        RAC=0x03
+
+#define INTERLEAVE_PLANE_READ                   IAPEE=0x1
+
+#define SINGLE_JOB_SUSPEND                      EEC=0x2
+#define ENFORCE_RESUME                          EEC=0x1
+
+// Status check related
+#define READY_STATUS_BIT_ENABLE                 RBE=0x1
+#define STATUS_CHECK_NON_OVERWRITE              OCC=0x0
+#define STATUS_CHECK_ALWAYS_OVERWRITE           OCC=0x1
+#define STATUS_CHECK_MATCH_MODE                 OCM=0x0
+#define STATUS_CHECK_MISMATCH_MODE              OCM=0x1
+#define CONTINUE_OPERATION_ON_SATUS_FAILED      SFT=0x0
+#define TERMINATE_OPERATION_ON_STATUS_FAILED    SFT=0x1
+#define STATUS_CHECK_ENABLE_BIT0                SCE=0x1
+#define STATUS_CHECK_ENABLE_BIT2                SCE=0x4
+#define STATUS_CHECK_ENABLE_BIT5                SCE=0x20
+#define STATUS_CHECK_ENABLE_BIT6                SCE=0x40
+
+//Exceptional Events
+#define SUSPEND_EXEPTIONAL_EVENT_ENABLE         SEE=0x1
+
+// Priority Set
+#define PRIORITY_HIGH                           PRI=0x1
+//-----------------------------------------------------------------------------
+// Command definitions
+//-----------------------------------------------------------------------------
+#define CMD_READ_ID                             90h
+#define CMD_GET_FEATURE                         EEh
+#define CMD_SET_FEATURE                         EFh
+#define CMD_DEVICE_RESET                        FFh
+#define CMD_LUN_RESET_FAh                       FAh
+#define CMD_SET_FEATURE_C9h                     C9h
+
+#define CMD_ERASE_BLOCK_60h                     60h
+#define CMD_ERASE_BLOCK_D0h                     D0h
+
+#define CMD_PROGRAM_PAGE_80h                    80h
+#define CMD_PROGRAM_PAGE_10h                    10h
+#define CMD_PROGRAM_PAGE_11h                    11h
+#define CMD_PROGRAM_PAGE_1Ah                    1Ah
+
+#define CMD_READ_STATUS_70h                     70h
+#define CMD_READ_STATUS_72h                     72h
+#define CMD_READ_ENHANCED_STATUS_78h            78h
+#define CMD_READ_ENHANCED_STATUS_F1h            F1h
+#define CMD_READ_ENHANCED_STATUS_F2h            F2h
+#define CMD_READ_ENHANCED_STATUS_F3h            F3h
+#define CMD_READ_ENHANCED_STATUS_F4h            F4h
+#define CMD_FIXED_ADDR_READ_STATUS_71h          71h
+
+#define CMD_FAST_READ_36h                       36h
+#define CMD_READ_PAGE_00h                       00h
+#define CMD_READ_PAGE_30h                       30h
+#define CMD_READ_PAGE_32h                       32h
+
+#define CMD_CHANGE_READ_COLUMN_05h              05h
+#define CMD_CHANGE_READ_COLUMN_E0h              E0h
+
+#define CMD_READ_PAGE_MULTI_PLANE_32h           32h
+
+#define CMD_CHANGE_ROW_ADDRESS_85               85h
+#define CMD_CHANGE_ROW_ADDRESS2                 11h
+
+#define CMD_ZQ_CALIBRATION_LONG                 F9h
+#define CMD_ZQ_CALIBRATION_SHORT                D9h
+
+#define READ_DQ_TRAINING                        62h
+#define WRITE_DQ_TRAINING_TX_SIDE_WRITE         63h
+#define WRITE_DQ_TRAINING_TX_SIDE_READ          64h
+
+#define CMD_GET_FEATURE_BY_LUN_D4h              D4h
+#define CMD_SET_FEATURE_BY_LUN_D5h              D5h
+
+#define CMD_PROGRAM_SUSPEND_A7h                 A7h
+#define CMD_PROGRAM_RESUME_48h                  48h
+
+#define CMD_ERASE_SUSPEND_FAh                   FAh
+#define CMD_ERASE_RESUME_27h                    27h
+
+#define CMD_SLC_PREFIX_A2h                      A2h
+#define CMD_PREFIX_01h                          01h
+
+#define CMD_DLA_READ_26h                        26h
+#define CMD_FAST_BBC_00h                        00h
+#define CMD_FAST_BBC_61h                        61h
+#define CMD_FAST_BBC_40h                        40h
+#define CMD_FAST_BBC_8Fh                        8Fh
+#define CMD_FAST_BBC_55h                        55h
+#define CMD_FAST_BBC_2Ah                        2Ah
+#define CMD_FAST_BBC_BBh                        BBh
+#define CMD_FAST_BBC_71h                        71h
+
+#define CMD_DISTRIBUTION_READ_5Ch               5Ch
+#define CMD_DISTRIBUTION_READ_C5h               C5h
+#define CMD_DISTRIBUTION_READ_55h               55h
+#define CMD_DISTRIBUTION_READ_BCh               BCh
+#define CMD_DISTRIBUTION_READ_AEh               AEh
+#define CMD_DISTRIBUTION_READ_3Dh               3Dh
+
+#define CMD_COLUMNDIAGNOSIS_READ_4Ch            4Ch
+
+//-----------------------------------------------------------------------------
+// Status check related definitions
+//-----------------------------------------------------------------------------
+// Only Ready busy check. No Pass/Fail status bit checking done
+#define ReadyBusyCheck READY_STATUS_BIT_ENABLE, \
+                       RBLOC = 0x6,             \
+                       SCP = 0x40
+
+// Ready Busy(Bit 6) check -- this is used for conditional jump
+#define ReadyBusyCheckConditionJump STATUS_CHECK_ALWAYS_OVERWRITE,      \
+                                    STATUS_CHECK_MATCH_MODE,            \
+                                    CONTINUE_OPERATION_ON_SATUS_FAILED, \
+                                    STATUS_CHECK_ENABLE_BIT6,           \
+                                    SCP = 0x40
+
+// Ready Busy(Bit 6) and Pass/Fail bit(Bit 0) check -- Here controller is checking
+// for status mismatch i.e it is looking for status=0x40 (ready(1), pass(0))
+// If bit 0 is 1, then it flags failure)
+#define ReadyBusyAndStatusBitCheck READY_STATUS_BIT_ENABLE,       \
+                                   RBLOC = 0x6,                   \
+                                   STATUS_CHECK_ALWAYS_OVERWRITE, \
+                                   STATUS_CHECK_MISMATCH_MODE,    \
+                                   SCP = 0x40,                    \
+                                   STATUS_CHECK_ENABLE_BIT0
+
+// Pass/Fail bit(Bit 0) check -- Here controller is checking
+// for status mismatch i.e it is looking for status=0x00 (pass(0))
+// If bit 0 is 1, then it flags failure)
+#define DccTrainStatusBitCheck     STATUS_CHECK_ALWAYS_OVERWRITE, \
+                                   STATUS_CHECK_MISMATCH_MODE,    \
+                                   STATUS_CHECK_ENABLE_BIT0
+
+// Ready Busy(Bit 6) and Pass/Fail bit(Bit 0) check -- Here controller is checking
+// for status mismatch i.e it is looking for status=0x40 (ready(1), pass(0))
+// If bit 0 is 1, then it flags failure)
+// Do not overwrite internal operation fail flag, result can store in status check history field
+#define ReadyBusyAndStatusBitCheckNonOverWrite READY_STATUS_BIT_ENABLE,    \
+                                               RBLOC = 0x6,                \
+                                               STATUS_CHECK_NON_OVERWRITE, \
+                                               STATUS_CHECK_MISMATCH_MODE, \
+                                               SCP = 0x40,                 \
+                                               STATUS_CHECK_ENABLE_BIT0
+
+// Ready Busy(Bit 6) and Pass/Fail bit (Bit 2) check (for command 78h) -- This is for SLC erase and program
+// Do not overwrite internal operation fail flag, result can store in status check history field
+#define ReadyBusyAndStatusBitCheckSLCStatus READY_STATUS_BIT_ENABLE,    \
+                                            RBLOC = 0x6,                \
+                                            STATUS_CHECK_NON_OVERWRITE, \
+                                            STATUS_CHECK_MISMATCH_MODE, \
+                                            SCP = 0x40,                 \
+                                            STATUS_CHECK_ENABLE_BIT2
+
+// Ready Busy(Bit 6) and Suspend status bit(Bit 5) check -- Here controller is checking
+// for status mismatch i.e it is looking for status=0x40 (ready(1), suspend(0))
+// If bit 5 is 1, then it flags program operation is done)
+#define ReadyBusyAndProgramSuspendCheck READY_STATUS_BIT_ENABLE,       \
+                                        RBLOC = 0x6,                   \
+                                        STATUS_CHECK_ALWAYS_OVERWRITE, \
+                                        STATUS_CHECK_MISMATCH_MODE,    \
+                                        SCP = 0x40,                    \
+                                        STATUS_CHECK_ENABLE_BIT5
+
+// Pre Erase Suspend Status Check (Do nothing ?)
+#define EraseSuspendPrepCheck RBLOC = 0x6,                   \
+                              STATUS_CHECK_ALWAYS_OVERWRITE, \
+                              STATUS_CHECK_MISMATCH_MODE,    \
+                              SCP = 0x01
+
+//-----------------------------------------------------------------------------
+// Specific Phase wait time pointers (Wait times will be setup by firmware)
+//-----------------------------------------------------------------------------
+#define PhaseWaitTimePointer_Reset          PWPTR=0x00
+#define PhaseWaitTimePointer_Prog           PWPTR=0x01
+#define PhaseWaitTimePointer_Read           PWPTR=0x02
+#define PhaseWaitTimePointer_Erase          PWPTR=0x03
+#define PhaseWaitTimePointer_SnapRead       PWPTR=0x04
+#define PhaseWaitTimePointer_CacheRead      PWPTR=0x05
+#define PhaseWaitTimePointer_GetSetFeature  PWPTR=0x06
+#define PhaseWaitTimePointer_1us            PWPTR=0x07
+#define PhaseWaitTimePointer_5us            PWPTR=0x08
+#define PhaseWaitTimePointer_10us           PWPTR=0x09
+#define PhaseWaitTimePointer_AIPR           PWPTR=0x0A
+#define PhaseWaitTimePointer_20us           PWPTR=0x10
+#define PhaseWaitTimePointer_30us           PWPTR=0x11
+#define PhaseWaitTimePointer_40us           PWPTR=0x12
+#define PhaseWaitTimePointer_50us           PWPTR=0x13
+#define PhaseWaitTimePointer_100us          PWPTR=0x18
+#define PhaseWaitTimePointer_1ms            PWPTR=0x27
+#define PhaseWaitTimePointer_5ms            PWPTR=0x31
+
+//-----------------------------------------------------------------------------
+// Miscellaneous definitions
+//-----------------------------------------------------------------------------
+#define TIME_1uS  1000
+#define TIME_1ns  1
+
+//-----------------------------------------------------------------------------
+// Operation/phase/task Definitions
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
+// Enhanced Status Read for R/B check, this is for read as read we only check R/B bit
+//-----------------------------------------------------------------------------------
+Operation cMsBusyCheck
+{
+    Phase Busy_StatusWait Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Reset
+//-----------------------------------------------------------------------------
+Operation cMsReset
+{
+    Phase Reset_Command Unconditional Wait
+    {
+        Task Send Data CMD_DEVICE_RESET             : tIDLE_tCS_tCMD_tWB_tIDLE_;
+    }
+    Phase Reset_StatusWait Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_Reset;
+        Task Send Data CMD_READ_STATUS_70h          : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheck : tSDR_LegacyDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// ASE Device Reset
+//-----------------------------------------------------------------------------
+Operation cMsAseDevRst
+{
+    Phase AseDevReset_Command Unconditional Wait
+    {
+        Task Send Data CMD_DEVICE_RESET             : tIDLE_tCS_tCMD_tWB_tIDLE_;
+    }
+    Phase AseDevReset_StatusWait Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_Reset;
+        Task Send Data CMD_READ_STATUS_70h          : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheck : tSDR_LegacyDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Reset during Power-On without read status
+//-----------------------------------------------------------------------------
+Operation cMsPowerOnReset
+{
+    Phase PowerOn_Reset_Command Unconditional Wait
+    {
+        RAC_LOAD_ADVANCE, PhaseWaitTimePointer_5ms;
+        Task Send Data CMD_DEVICE_RESET     : tIDLE_tCS_tCMD_tWB_tIDLE_;
+    }
+    Phase PowerOn_ResetWaitTime Normal
+    {
+        Task Time TIME_1uS                  : tIDLE_NON_DET_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// ASE Lun Reset
+//-----------------------------------------------------------------------------
+Operation cMsAseLunRst
+{
+    Loop (NUMPL - 0)
+    {
+        Phase AseLunRst_Command Unconditional Wait
+        {
+            RAC_LOAD_ADVANCE, PhaseWaitTimePointer_Reset;
+            Task Send Data CMD_LUN_RESET_FAh        : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_tADL_;
+        }
+    }
+    Phase AseLunRst_StatusWait Static Wait
+    {
+        POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_Reset;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// ASE Volume Lun Select
+//-----------------------------------------------------------------------------
+Operation cMsAseVolLunSel
+{
+    Phase PhaseDoNothing Normal
+    {
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief ZQ Calibration(Long)
+//-----------------------------------------------------------------------------
+Operation cMsZqCalibration
+{
+    Phase PhaseZqCalibrationCommand Unconditional Wait
+    {
+        RAC_LOAD_HOLD, PhaseWaitTimePointer_1us;
+        Task Send Data CMD_ZQ_CALIBRATION_LONG                 : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3 : tADDR_tWB_;
+    }
+    Phase PhaseZqCalibrationReadStatus Normal
+    {
+        Task Send Data   CMD_READ_STATUS_70h        : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status DccTrainStatusBitCheck     : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Read ID
+//-----------------------------------------------------------------------------
+Operation cMsReadId
+{
+    Phase ReadId_Command Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data CMD_READ_ID                              : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tADDR_tWHR_;
+        Task Recv Admin                                         : tSDR_LegacyDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Set Feature DDR mode
+//-----------------------------------------------------------------------------
+Operation cMsSetFeatureDdr
+{
+    Phase SetFeatureDdr_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_GetSetFeature;
+        Task Send Data CMD_SET_FEATURE                          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tADDR_tADL_;
+        Task Send Admin                                         : tSDR_ToggleDataOut_CE0;
+    }
+    Phase SetFeatureDdr_Wait Normal
+    {
+        Task Time TIME_1uS : tIDLE_NON_DET_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Set Feature DDR by LUN mode
+//-----------------------------------------------------------------------------
+Operation cMsSetFeatureDdrByLUN
+{
+    Phase SetFeatureDdrByLUN_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_GetSetFeature;
+        Task Send Data CMD_SET_FEATURE_BY_LUN_D5h               : tIDLE_tCS_tCMD_;
+        Task Send Identifier                                    : tADDR_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tADDR_tADL_;
+        Task Send Admin                                         : tSDR_ToggleDataOut_CE0;
+    }
+    Phase SetFeatureDdrByLUN_Wait Normal
+    {
+        Task Time TIME_1uS : tIDLE_NON_DET_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Get Feature DDR mode
+//-----------------------------------------------------------------------------
+Operation cMsGetFeatureDdr
+{
+    Phase GetFeatureDdr_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD, PhaseWaitTimePointer_GetSetFeature;
+        Task Send Data CMD_GET_FEATURE                          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tADDR_tWB_;
+    }
+    Phase GetFeatureDdr_ReadBytes Normal
+    {
+        Task Recv Admin                  : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Get Feature DDR mode by LUN mode
+//-----------------------------------------------------------------------------
+Operation cMsGetFeatureDdrByLUN
+{
+    Phase GetFeatureDdrByLUN_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_GetSetFeature;
+        Task Send Data CMD_GET_FEATURE_BY_LUN_D4h               : tIDLE_tCS_tCMD_;
+        Task Send Identifier                                    : tADDR_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tADDR_tWB_;
+    }
+    Phase GetFeatureDdrByLUN_ReadBytes Normal
+    {
+        Task Recv Admin                             : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief DCC Training Page Register Read
+//-----------------------------------------------------------------------------
+Operation cMsDccTrainingPageRegRead
+{
+    Phase SpRegRead Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                    : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h : tCMD_tWHR2_;
+        Task Recv User                            : tDDR_DataIn;
+    }
+    Phase RegReadReadStatus Normal
+    {
+        Task Send Data   CMD_READ_STATUS_70h        : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status DccTrainStatusBitCheck     : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Lun Read DQ Training
+//-----------------------------------------------------------------------------
+Operation cMsLunReadDqTraining
+{
+    Phase LunReadDqTraining Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data READ_DQ_TRAINING : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1  : tADDR_tWHRT_;
+        Task Recv User                  : tDDR_DataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Lun Write DQ Training Data Write
+//-----------------------------------------------------------------------------
+Operation cMsLunWriteDqTrainingDataWrite
+{
+    Phase LunWriteDqTrainingDataWrite Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data WRITE_DQ_TRAINING_TX_SIDE_WRITE         : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R1 MASK_R2 MASK_R3 : tADDR_tADL_;
+        Task Send User                                         : tDDR_DataOut_WRITE_TRAIN;
+    }
+    Phase LunWriteDqTrainingReadStatus Normal
+    {
+        Task Send Data   CMD_READ_STATUS_70h        : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status DccTrainStatusBitCheck     : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Lun Write DQ Training Data Read
+//-----------------------------------------------------------------------------
+Operation cMsLunWriteDqTrainingDataRead
+{
+    Phase LunWriteDqTrainingDataRead Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data WRITE_DQ_TRAINING_TX_SIDE_READ          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R1 MASK_R2 MASK_R3 : tADDR_tWHRT_;
+        Task Recv User                                         : tDDR_DataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief I/F Chip DCC Training Data Write
+//-----------------------------------------------------------------------------
+Operation cMsIFDccTrainingDataWrite
+{
+    Phase IFChipTrainingDataWrite normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data CMD_PROGRAM_PAGE_80h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3              : tADDR_tADL_;
+        Task Send User                      : tDDR_DataOut_CE1_CLE0;
+    }
+    Phase IFChipReadStatus Normal
+    {
+        Task Send Data CMD_READ_STATUS_70h      : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status DccTrainStatusBitCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief I/F Chip DCC Training Data Read
+//-----------------------------------------------------------------------------
+Operation cMsIFDccTrainingDataRead
+{
+    Phase IFChipTrainingDataRead Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                    : tADDR_tWHRT_;
+        Task Recv User                            : tDDR_DataIn;
+    }
+    Phase IFChipReadStatus Normal
+    {
+        Task Send Data CMD_READ_STATUS_70h        : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status DccTrainStatusBitCheck   : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Page Register Write
+//-----------------------------------------------------------------------------
+Operation cMsRegWrite
+{
+    Phase RegWrite_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_Prog;
+        Task Send Data CMD_PREFIX_01h CMD_CHANGE_ROW_ADDRESS_85 : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                                  : tADDR_tADL_;
+        Task Send User                                          : tDDR_DataOut;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane TLC Cell Read
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcCellRead
+{
+    Phase SpTlcRead_ReadPage Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Generic 0..1                      : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_READ_PAGE_00h            : tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_READ_PAGE_30h            : tCMD_tWB_tIDLE_;
+        routine jump : Busy_StatusWait;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane SLC Cell Read
+//-----------------------------------------------------------------------------
+Operation cMsSpSlcCellRead
+{
+    Phase SpSlcCellRead_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD, INTERLEAVE_PLANE_READ, PhaseWaitTimePointer_20us;
+        Task Send Data CMD_SLC_PREFIX_A2h CMD_READ_PAGE_00h     : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                                  : tADDR_;
+        Task Send Data CMD_READ_PAGE_30h                        : tCMD_tWB_tIDLE_;
+    }
+    Phase SpSlcCellRead_Statuswait_tRead Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us,PHASE_WAIT_TIME_CTRL_ENABLE;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane SLC Read
+//-----------------------------------------------------------------------------
+Operation cMsSpSlcRead
+{
+    Phase SpSlcRead_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_20us;
+        Task Send Data CMD_SLC_PREFIX_A2h CMD_READ_PAGE_00h     : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                                  : tADDR_;
+        Task Send Data CMD_READ_PAGE_30h                        : tCMD_tWB_tIDLE_;
+    }
+    Phase SpSlcRead_Statuswait_tRead Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase SpSlcRead_ReadBytes Normal
+    {
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+        Task Recv User                              : tDDR_DataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane TLC Read
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcRead
+{
+    Phase SpTlcRead_ReadPage Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Generic 0..1                      : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_READ_PAGE_00h            : tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_READ_PAGE_30h            : tCMD_tWB_tIDLE_;
+        routine jump : Busy_StatusWait;
+    }
+    //-----------------------------------------------------------------------------
+    // Page Register Read
+    //-----------------------------------------------------------------------------
+    SubOperation cMsRegRead;
+    Phase SpTlcRead_RegRead Normal
+    {
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+        Task Recv User                              : tDDR_DataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Interleaved Plane Read
+//-----------------------------------------------------------------------------
+Operation cMsIprRead
+{
+    Phase IprRead_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD, INTERLEAVE_PLANE_READ, PhaseWaitTimePointer_Read;
+        Task Send Generic 0..1              : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_READ_PAGE_00h    : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_;
+        Task Send Data CMD_READ_PAGE_30h    : tCMD_tWB_;
+    }
+    Phase Busy_IprStatusWait Static Wait
+    {
+        RAC_LOAD_HOLD,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_AIPR,PHASE_WAIT_TIME_CTRL_ENABLE;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase IprRead_ReadBytes Normal
+    {
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+        Task Recv User                              : tDDR_DataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Interleaved Plane Read + Fast Read
+//-----------------------------------------------------------------------------
+Operation cMsIprFastRead
+{
+    Phase IprFastRead_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD, INTERLEAVE_PLANE_READ, PhaseWaitTimePointer_Read;
+        Task Send Data CMD_FAST_READ_36h    : tIDLE_tCS_tCMD_;
+        Task Send Generic 0..1              : tCMD_;
+        Task Send Data CMD_READ_PAGE_00h    : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_;
+        Task Send Data CMD_READ_PAGE_30h    : tCMD_tWB_tIDLE_;
+    }
+    Phase Busy_IprFastStatusWait Static Wait
+    {
+        RAC_LOAD_HOLD,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_AIPR,PHASE_WAIT_TIME_CTRL_ENABLE;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase IprFastRead_ReadBytes Normal
+    {
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+        Task Recv User                              : tDDR_DataIn;
+    }
+}
+
+
+//-----------------------------------------------------------------------------
+// Multi Plane SLC Read
+//-----------------------------------------------------------------------------
+Operation cMsMpSlcRead
+{
+    DChain
+    {
+    Loop (NUMPL - 1)
+    {
+        Phase MpSlcRead_Command1stSet Normal
+        {
+            RAC_LOAD_ADVANCE;
+            Task Send Generic 0..1              : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_READ_PAGE_00h    : tCMD_;
+            Task Send Addr MASK_R3              : tADDR_;
+            Task Send Data CMD_READ_PAGE_32h    : tCMD_tWB_tIDLE_;
+        }
+        Phase MpSlcRead_DataBusyWait Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+    }
+        Phase MpSlcRead_Command2ndSet Unconditional Wait
+        {
+            RAC_ADVANCE_BY_1,PhaseWaitTimePointer_20us;
+            Task Send Data CMD_READ_PAGE_00h    : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3              : tADDR_;
+            Task Send Data CMD_READ_PAGE_30h    : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop (NUMPL - 0)
+    {
+        Phase MpSlcRead_StatusWait_tRead Static Wait
+        {
+            RAC_LOAD_ADVANCE,POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+    }
+    Loop (NUMPL - 0)
+    {
+        Phase MpSlcRead_ReadBytes Normal
+        {
+            RAC_LOAD_ADVANCE;
+            Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+            Task Recv User                              : tDDR_DataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane TLC Read
+//-----------------------------------------------------------------------------
+Operation cMsMpTlcRead
+{
+    DChain
+    {
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcRead_Command1stSet Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 0..1              : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_READ_PAGE_00h    : tCMD_;
+                Task Send Addr MASK_R3              : tADDR_;
+                Task Send Data CMD_READ_PAGE_32h    : tCMD_tWB_tIDLE_;
+            }
+            Phase MpTlcRead_DataCacheBusyWait Static Wait
+            {
+                POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcRead_Command2ndSet Unconditional Wait
+        {
+            RAC_ADVANCE_BY_1,PhaseWaitTimePointer_20us;
+            Task Send Generic 0..1              : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_READ_PAGE_00h    : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3              : tADDR_;
+            Task Send Data CMD_READ_PAGE_30h    : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop (NUMPL - 0)
+    {
+        Phase MpTlcRead_StatusWait Static Wait
+        {
+            RAC_LOAD_ADVANCE,POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+    }
+    Loop (NUMPL - 0)
+    {
+        Phase MpTlcRead_ReadBytes Normal
+        {
+            RAC_LOAD_ADVANCE;
+            Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+            Task Recv User                              : tDDR_DataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Read Retry TLC One Descriptor
+//-----------------------------------------------------------------------------
+Operation cMsReadRetryTlcOneDesc
+{
+    CChain
+    {
+        Phase ReadRetryTlcOneDesc_ParameterSet Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                        : tADDR_;
+            Task Send Generic Additional 1..2           : tADDR_tADL_;
+            Task Send Generic Additional 2..6           : tSDR_ToggleDataOut_SFEAT;
+        }
+        Phase ReadRetryTlcOneDesc_ReadRetry Unconditional Wait
+        {
+            RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+            Task Send Generic 0..1                      : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_READ_PAGE_00h            : tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_READ_PAGE_30h            : tCMD_tWB_tIDLE_;
+        }
+    }
+    Phase ReadRetryTlcOneDesc_StatusCheck_tRead Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    CChain
+    {
+        Phase ReadRetryTlcOneDesc_DataIn Normal
+        {
+            Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+            Task Recv User                              : tDDR_DataIn;
+        }
+        Phase ReadRetryTlcOneDesc_TerminateReadRetry Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                        : tADDR_;
+            Task Send Generic Additional 1..2           : tADDR_tADL_;
+            Task Send Data 0h 0h 0h 0h                  : tSDR_ToggleDataOut_SFEAT;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Read Retry SLC One Descriptor
+//-----------------------------------------------------------------------------
+Operation cMsReadRetrySlcOneDesc
+{
+    CChain
+    {
+        Phase ReadRetrySlcOneDesc_ParmeterSet Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h                   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                                        : tADDR_tADL_;
+            Task Send Generic Additional 1..2                           : tADDR_tADL_;
+            Task Send Generic Additional 2..6                           : tSDR_ToggleDataOut_SFEAT;
+        }
+        Phase ReadRetrySlcOneDesc_ReadRetry Unconditional Wait
+        {
+            RAC_LOAD_HOLD,PhaseWaitTimePointer_20us;
+            Task Send Data CMD_SLC_PREFIX_A2h CMD_READ_PAGE_00h         : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                                      : tADDR_;
+            Task Send Data CMD_READ_PAGE_30h                            : tCMD_tWB_tIDLE_;
+        }
+    }
+    Phase ReadRetrySlcOneDesc_StatusCheck_tRead Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    CChain
+    {
+        Phase ReadRetrySlcOneDesc_DataIn Normal
+        {
+            Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+            Task Recv User                              : tDDR_DataIn;
+        }
+        Phase ReadRetrySlcOneDesc_TerminateReadRetry Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h               : tIDLE_tCS_tCMD_;
+            Task Send Identifier                                    : tADDR_tADL_;
+            Task Send Generic Additional 1..2                       : tADDR_tADL_;
+            Task Send Data 0h 0h 0h 0h                              : tSDR_ToggleDataOut_SFEAT;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plance SLC Write
+//-----------------------------------------------------------------------------
+Operation cMsSpSlcWrite
+{
+    Phase SpSlcWrite_ProgramPage Unconditional Wait
+    {
+        RAC_LOAD_HOLD,PhaseWaitTimePointer_100us;
+        Task Send Data CMD_SLC_PREFIX_A2h CMD_PROGRAM_PAGE_80h      : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                                      : tADDR_tADL_;
+        Task Send User                                              : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_10h                         : tCMD_tWB_tIDLE_;
+    }
+    Phase SpSlcWrite_StatusWait_tProg Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_5us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3               : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheckSLCStatus : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane TLC Write
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcWrite
+{
+    Phase SpTlcWrite_Command1stSetLSB Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Generic 1..2              : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_PAGE_80h : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_tADL_;
+        Task Send User                      : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_1Ah : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcWrite_DataCacheBusyWait1stSetLSB Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase SpTlcWrite_Command1stSetCSB Normal
+    {
+        Task Send Generic 2..3              : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_PAGE_80h : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_tADL_;
+        Task Send User                      : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_1Ah : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcWrite_DataCacheBusyWait1stSetCSB Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase SpTlcWrite_Command2ndSetMSB Unconditional Wait
+    {
+        PhaseWaitTimePointer_Prog;
+        Task Send Generic 3..4              : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_PAGE_80h : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_tADL_;
+        Task Send User                      : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_10h : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcWrite_StatusWait_tProg Static Wait
+    {
+        POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_20us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane SLC Write
+//-----------------------------------------------------------------------------
+Operation cMsMpSlcWrite
+{
+    DChain
+    {
+        Loop (NUMPL - 1)
+        {
+            Phase MpSlcWrite_Command Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_SLC_PREFIX_A2h CMD_PROGRAM_PAGE_80h  : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_R3                                  : tADDR_tADL_;
+                Task Send User                                          : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h                     : tCMD_tWB_tIDLE_;
+            }
+            Phase MpSlcWrite_DataCacheBusyWait Static Wait
+            {
+                POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpSlcWrite_Confirm Normal
+        {
+            RAC_ADVANCE_BY_1,PhaseWaitTimePointer_100us;
+            Task Send Data CMD_SLC_PREFIX_A2h CMD_PROGRAM_PAGE_80h  : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                                  : tADDR_tADL_;
+            Task Send User                                          : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_10h                     : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpSlcWrite_StatusWait_tProg Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_5us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h          : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3               : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckSLCStatus : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane TLC Write
+//-----------------------------------------------------------------------------
+Operation cMsMpTlcWrite
+{
+    DChain
+    {
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcWrite_Command1stSetLSB Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 1..2                      : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_PROGRAM_PAGE_80h         : tCMD_;
+                Task Send Addr MASK_R3                      : tADDR_tADL_;
+                Task Send User                              : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h         : tCMD_tWB_tIDLE_;
+            }
+            Phase MpTlcWrite_DataCacheBusy1stSetLSB Static Wait
+            {
+                POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcWrite_Command2ndSetLSB Normal
+        {
+            RAC_ADVANCE_BY_1;
+            Task Send Generic 1..2                          : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_PROGRAM_PAGE_80h             : tCMD_;
+            Task Send Addr MASK_R3                          : tADDR_tADL_;
+            Task Send User                                  : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_1Ah             : tCMD_tWB_tIDLE_;
+        }
+        Phase MpTlcWrite_DataCacheBusy2ndSetLSB Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h     : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3          : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck                 : tSDR_ToggleDataIn;
+        }
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcWrite_Command1stSetCSB Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 2..3                      : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_PROGRAM_PAGE_80h         : tCMD_;
+                Task Send Addr MASK_R3                      : tADDR_tADL_;
+                Task Send User                              : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h         : tCMD_tWB_tIDLE_;
+            }
+            Phase MpTlcWrite_DataCacheBusy1stSetCSB Static Wait
+            {
+                POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcWrite_Command2ndSetCSB Normal
+        {
+            RAC_ADVANCE_BY_1;
+            Task Send Generic 2..3                          : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_PROGRAM_PAGE_80h             : tCMD_;
+            Task Send Addr MASK_R3                          : tADDR_tADL_;
+            Task Send User                                  : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_1Ah             : tCMD_tWB_tIDLE_;
+        }
+        Phase MpTlcWrite_DataCacheBusy2ndSetCSB Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h     : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3          : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck                 : tSDR_ToggleDataIn;
+        }
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcWrite_Command1stSetMSB Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 3..4                      : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_PROGRAM_PAGE_80h         : tCMD_;
+                Task Send Addr MASK_R3                      : tADDR_tADL_;
+                Task Send User                              : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h         : tCMD_tWB_tIDLE_;
+            }
+            Phase MpTlcWrite_DataCacheBusy2ndSetMSB Static Wait
+            {
+                POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcWrite_CommandConfirmMSB Unconditional Wait
+        {
+            RAC_ADVANCE_BY_1,PhaseWaitTimePointer_Prog;
+            Task Send Generic 3..4                          : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_PROGRAM_PAGE_80h             : tCMD_;
+            Task Send Addr MASK_R3                          : tADDR_tADL_;
+            Task Send User                                  : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_10h             : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpTlcWrite_StatusWait_tProg Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_20us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h             : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3                  : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckNonOverWrite : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane TLC Write With Program Suspend Enable
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcWriteWithPsEnable
+{
+    Phase SpTlcWriteWithPsEnable_Command1stSetLSB Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Generic 1..2              : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_PAGE_80h : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_tADL_;
+        Task Send User                      : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_1Ah : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcWriteWithPsEnable_DataCacheBusyLSB Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase SpTlcWriteWithPsEnable_Command1stSetCSB Normal
+    {
+        Task Send Generic 2..3              : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_PAGE_80h : tCMD_;
+        Task Send Addr MASK_R3              : tADDR_tADL_;
+        Task Send User                      : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_1Ah : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcWriteWithPsEnable_DataCacheBusyCSB Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    Phase SpTlcWriteWithPsEnable_Command2ndSetMSB Unconditional Wait
+    {
+        SUSPEND_EXEPTIONAL_EVENT_ENABLE, ENFORCE_RESUME, PhaseWaitTimePointer_Prog;
+        Task Send Generic 3..4                  : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_PAGE_80h     : tCMD_;
+        Task Send Addr MASK_R3                  : tADDR_tADL_;
+        Task Send User                          : tDDR_DataOut;
+        Task Send Data CMD_PROGRAM_PAGE_10h     : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcWriteWithPsEnable_StatusWait_tProg Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_20us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane TLC Write With Program Suspend Enable
+//-----------------------------------------------------------------------------
+Operation cMsMpTlcWriteWithPsEnable
+{
+    DChain
+    {
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcWriteWithPsEnable_Command1stSetLSB Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 1..2                      : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_PROGRAM_PAGE_80h         : tCMD_;
+                Task Send Addr MASK_R3                      : tADDR_tADL_;
+                Task Send User                              : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h         : tCMD_tWB_;
+            }
+            Phase MpTlcWriteWithPsEnable_DataCacheBusy1stSetLSB Static Wait
+            {
+                PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcWriteWithPsEnable_Command2ndSetLSB Normal
+        {
+            RAC_ADVANCE_BY_1;
+            Task Send Generic 1..2                          : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_PROGRAM_PAGE_80h             : tCMD_;
+            Task Send Addr MASK_R3                          : tADDR_tADL_;
+            Task Send User                                  : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_1Ah             : tCMD_tWB_;
+        }
+        Phase MpTlcWriteWithPsEnable_DataCacheBusy2ndSetLSB Static Wait
+        {
+            PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h     : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3          : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck                 : tSDR_ToggleDataIn;
+        }
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcWriteWithPsEnable_Command1stSetCSB Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 2..3                      : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_PROGRAM_PAGE_80h         : tCMD_;
+                Task Send Addr MASK_R3                      : tADDR_tADL_;
+                Task Send User                              : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h         : tCMD_tWB_;
+            }
+            Phase MpTlcWriteWithPsEnable_DataCacheBusy1stSetCSB Static Wait
+            {
+                PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcWriteWithPsEnable_Command2ndSetCSB Normal
+        {
+            RAC_ADVANCE_BY_1;
+            Task Send Generic 2..3                          : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_PROGRAM_PAGE_80h             : tCMD_;
+            Task Send Addr MASK_R3                          : tADDR_tADL_;
+            Task Send User                                  : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_1Ah             : tCMD_tWB_;
+        }
+        Phase MpTlcWriteWithPsEnable_DataCacheBusy2ndSetCSB Static Wait
+        {
+            PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h     : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3          : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck                 : tSDR_ToggleDataIn;
+        }
+        Loop (NUMPL - 1)
+        {
+            Phase MpTlcWriteWithPsEnable_Command1stSetMSB Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Generic 3..4                      : tIDLE_tCS_tCMD_;
+                Task Send Data CMD_PROGRAM_PAGE_80h         : tCMD_;
+                Task Send Addr MASK_R3                      : tADDR_tADL_;
+                Task Send User                              : tDDR_DataOut;
+                Task Send Data CMD_PROGRAM_PAGE_11h         : tCMD_tWB_;
+            }
+            Phase MpTlcWriteWithPsEnable_DataCacheBusy1stSetMSB Static Wait
+            {
+                PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+                Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+                Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+            }
+        }
+        Phase MpTlcWriteWithPsEnable_Command2ndSetMSB Unconditional Wait
+        {
+            RAC_ADVANCE_BY_1, SUSPEND_EXEPTIONAL_EVENT_ENABLE, ENFORCE_RESUME, PhaseWaitTimePointer_Prog, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE;
+            Task Send Generic 3..4                          : tIDLE_tCS_tCMD_;
+            Task Send Data CMD_PROGRAM_PAGE_80h             : tCMD_;
+            Task Send Addr MASK_R3                          : tADDR_tADL_;
+            Task Send User                                  : tDDR_DataOut;
+            Task Send Data CMD_PROGRAM_PAGE_10h             : tCMD_tWB_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpTlcWrite_StatusWait_tProg Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_1us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h             : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3                  : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckNonOverWrite : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane SLC Erase
+//-----------------------------------------------------------------------------
+Operation cMsSpSlcErase
+{
+    Phase SpSlcErase_CommandAndConfirm Unconditional Wait
+    {
+        RAC_LOAD_HOLD, PhaseWaitTimePointer_Erase;
+        Task Send Data CMD_SLC_PREFIX_A2h CMD_ERASE_BLOCK_60h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3                : tADDR_;
+        Task Send Data CMD_ERASE_BLOCK_D0h                    : tCMD_tWB_tIDLE_;
+    }
+    Phase SpSlcErase_StatusWait_tErase Static Wait
+    {
+        POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_100us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3               : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheckSLCStatus : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane TLC Erase
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcErase
+{
+    Phase SpTlcErase_CommandAndConfirm Unconditional Wait
+    {
+        RAC_LOAD_HOLD, PhaseWaitTimePointer_Erase;
+        Task Send Data CMD_ERASE_BLOCK_60h     : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3 : tADDR_;
+        Task Send Data CMD_ERASE_BLOCK_D0h     : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcErase_StatusWait_tErase Static Wait
+    {
+        POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_100us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h             : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3                  : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheckNonOverWrite : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane SLC Erase
+//-----------------------------------------------------------------------------
+Operation cMsMpSlcErase
+{
+    CChain
+    {
+        Phase MpSlcErase_Prefix_Command Normal
+        {
+            Task Send Data CMD_SLC_PREFIX_A2h : tIDLE_tCS_tCMD_tWB_tIDLE_;
+        }
+        Loop(NUMPL - 0)
+        {
+            Phase MpSlcErase_Command Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_ERASE_BLOCK_60h     : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3 : tADDR_;
+            }
+        }
+        Phase MpSlcErase_Confirm Unconditional Wait
+        {
+            POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_Erase;
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpSlcErase_StatusWait_tErase Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_100us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h          : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3               : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckSLCStatus : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane TLC Erase
+//-----------------------------------------------------------------------------
+Operation cMsMpTlcErase
+{
+    CChain
+    {
+        Loop(NUMPL - 0)
+        {
+            Phase MpTlcErase_Command Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_ERASE_BLOCK_60h     : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3 : tADDR_;
+            }
+        }
+        Phase MpTlcErase_Confirm Unconditional Wait
+        {
+            POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_Erase;
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpTlcErase_StatusWait_tErase Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_50us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h             : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3                  : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckNonOverWrite : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Single Plane TLC Erase With Erase Suspend Enable
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcEraseWithEsEnable
+{
+    Phase SpTlcEraseWithEsEnable_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD, SUSPEND_EXEPTIONAL_EVENT_ENABLE, ENFORCE_RESUME, PhaseWaitTimePointer_Erase;
+        Task Send Data CMD_ERASE_BLOCK_60h          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_;
+        Task Send Data CMD_ERASE_BLOCK_D0h          : tCMD_tWB_tIDLE_;
+    }
+    Phase SpTlcEraseWithEsEnable_StatusWait_tErase Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PHASE_WAIT_TIME_CTRL_ENABLE,PhaseWaitTimePointer_100us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h             : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3                  : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheckNonOverWrite : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Multi Plane TLC Erase With Erase Suspend Enable
+//-----------------------------------------------------------------------------
+Operation cMsMpTlcEraseWithEsEnable
+{
+    CChain
+    {
+        Loop (NUMPL - 0)
+        {
+            Phase MpTlcEraseWithEsEnable_Command1stSet Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_ERASE_BLOCK_60h      : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_;
+            }
+        }
+        Phase MpTlcEraseWithEsEnable_Command2ndSet Unconditional Wait
+        {
+            SUSPEND_EXEPTIONAL_EVENT_ENABLE, ENFORCE_RESUME, PhaseWaitTimePointer_Erase, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE;
+            Task Send Data CMD_ERASE_BLOCK_D0h      : tCMD_tWB_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpTlcEraseWithEsEnable_StatusWait_tErase Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_100us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h             : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3                  : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckNonOverWrite : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Single Plane SLC Erase With Erase Suspend Enable
+//-----------------------------------------------------------------------------
+Operation cMsSpSlcEraseWithEsEnable
+{
+    Phase SpSlcEraseWithEsEnable_Command Unconditional Wait
+    {
+        RAC_LOAD_HOLD,SUSPEND_EXEPTIONAL_EVENT_ENABLE,PhaseWaitTimePointer_Erase;
+        Task Send Data CMD_SLC_PREFIX_A2h CMD_ERASE_BLOCK_60h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3                : tADDR_;
+        Task Send Data CMD_ERASE_BLOCK_D0h                    : tCMD_tWB_tIDLE_;
+    }
+    Phase SpSlcEraseWithEsEnable_StatusWait_tErase Static Wait
+    {
+        POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_100us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h          : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3               : tADDR_tWHR_;
+        Task Recv Status ReadyBusyAndStatusBitCheckSLCStatus : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Multi Plane SLC Erase With Erase Suspend Enable
+//-----------------------------------------------------------------------------
+Operation cMsMpSlcEraseWithEsEnable
+{
+    CChain
+    {
+        Phase MpSlcErase_Prefix_CommandWithEsEnable Normal
+        {
+            Task Send Data CMD_SLC_PREFIX_A2h : tIDLE_tCS_tCMD_tWB_tIDLE_;
+        }
+        Loop(NUMPL - 0)
+        {
+            Phase MpSlcErase_CommandWithEsEnable Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_ERASE_BLOCK_60h     : tIDLE_tCS_tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3 : tADDR_;
+            }
+        }
+        Phase MpSlcErase_ConfirmWithEsEnable Unconditional Wait
+        {
+            SUSPEND_EXEPTIONAL_EVENT_ENABLE,POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_Erase;
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_tIDLE_;
+        }
+    }
+    Loop(NUMPL - 0)
+    {
+        Phase MpSlcErase_StatusWait_tEraseWithEsEnable Static Wait
+        {
+            RAC_LOAD_ADVANCE, POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_100us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h          : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3               : tADDR_tWHR_;
+            Task Recv Status ReadyBusyAndStatusBitCheckSLCStatus : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Suspend Lun 0
+//-----------------------------------------------------------------------------
+Operation cMsProgramSuspendLun0
+{
+    Phase ProgramSuspendLun0_SuspendCommand Unconditional Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_50us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F1h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_SUSPEND_A7h      : tCMD_tWB_;
+    }
+    Phase ProgramSuspendLun0_StatusWait Static Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F1h      : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status ReadyBusyAndProgramSuspendCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Suspend Lun 1
+//-----------------------------------------------------------------------------
+Operation cMsProgramSuspendLun1
+{
+    Phase ProgramSuspendLun1_SuspendCommand Unconditional Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_50us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F2h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_SUSPEND_A7h      : tCMD_tWB_;
+    }
+    Phase ProgramSuspendLun1_StatusWait Static Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F2h      : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status ReadyBusyAndProgramSuspendCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Suspend Lun 2
+//-----------------------------------------------------------------------------
+Operation cMsProgramSuspendLun2
+{
+    Phase ProgramSuspendLun2_SuspendCommand Unconditional Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_50us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F3h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_SUSPEND_A7h      : tCMD_tWB_;
+    }
+    Phase ProgramSuspendLun2_StatusWait Static Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F3h      : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status ReadyBusyAndProgramSuspendCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Suspend Lun 3
+//-----------------------------------------------------------------------------
+Operation cMsProgramSuspendLun3
+{
+    Phase ProgramSuspendLun3_SuspendCommand Unconditional Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PhaseWaitTimePointer_50us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F4h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_SUSPEND_A7h      : tCMD_tWB_;
+    }
+    Phase ProgramSuspendLun3_StatusWait Static Wait
+    {
+        PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_F4h      : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Status ReadyBusyAndProgramSuspendCheck : tSDR_ToggleDataIn;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Resume Lun 0
+//-----------------------------------------------------------------------------
+Operation cMsProgramResumeLun0
+{
+    Phase ProgramResumeLun0_ResumeCommand Normal
+    {
+        Task Send Data CMD_READ_ENHANCED_STATUS_F1h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_RESUME_48h       : tCMD_tWB_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Resume Lun 1
+//-----------------------------------------------------------------------------
+Operation cMsProgramResumeLun1
+{
+    Phase ProgramResumeLun1_ResumeCommand Normal
+    {
+        Task Send Data CMD_READ_ENHANCED_STATUS_F2h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_RESUME_48h       : tCMD_tWB_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Resume Lun 2
+//-----------------------------------------------------------------------------
+Operation cMsProgramResumeLun2
+{
+    Phase ProgramResumeLun2_ResumeCommand Normal
+    {
+        Task Send Data CMD_READ_ENHANCED_STATUS_F3h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_RESUME_48h       : tCMD_tWB_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Program Resume Lun 3
+//-----------------------------------------------------------------------------
+Operation cMsProgramResumeLun3
+{
+    Phase ProgramResumeLun3_ResumeCommand Normal
+    {
+        Task Send Data CMD_READ_ENHANCED_STATUS_F4h : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_PROGRAM_RESUME_48h       : tCMD_tWB_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Erase Suspend
+//-----------------------------------------------------------------------------
+Operation cMsEraseSuspend
+{
+    CChain
+    {
+        Phase EraseSuspend_SuspendCommand Unconditional Wait
+        {
+            PhaseWaitTimePointer_50us;
+            Task Send Data CMD_ERASE_SUSPEND_FAh    : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_tWHR_;
+        }
+        Phase EraseSuspend_SuspendStatusCheck Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_5us;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Single Plane SLC Erase Resume
+//-----------------------------------------------------------------------------
+Operation cMsSpSlcEraseResume
+{
+    CChain
+    {
+        Phase SpSlcEraseResume_ResumeCommand Normal
+        {
+            Task Send Data CMD_ERASE_RESUME_27h CMD_SLC_PREFIX_A2h : tIDLE_tCS_tCMD_;
+        }
+        Phase SpSlcEraseResume_Erase1stSet Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_ERASE_BLOCK_60h      : tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_;
+        }
+        Phase SpSlcEraseResume_Erase2ndSet Normal
+        {
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_tIDLE_;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Multi Plane SLC Erase Resume
+//-----------------------------------------------------------------------------
+Operation cMsMpSlcEraseResume
+{
+    CChain
+    {
+        Phase MpSlcEraseResume_ResumeCommand Normal
+        {
+            Task Send Data CMD_ERASE_RESUME_27h CMD_SLC_PREFIX_A2h : tIDLE_tCS_tCMD_;
+        }
+        Loop (NUMPL - 0)
+        {
+            Phase MpSlcEraseResume_Erase1stSet Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_ERASE_BLOCK_60h      : tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_;
+            }
+        }
+        Phase MpSlcEraseResume_Erase2ndSet Normal
+        {
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_tIDLE_;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Single Plane Tlc Erase Resume
+//-----------------------------------------------------------------------------
+Operation cMsSpTlcEraseResume
+{
+    CChain
+    {
+        Phase SpTlcEraseResume_ResumeCommand Normal
+        {
+            Task Send Data CMD_ERASE_RESUME_27h  : tIDLE_tCS_tCMD_;
+        }
+        Phase SpTlcEraseResume_Erase1stSet Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_ERASE_BLOCK_60h      : tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_;
+        }
+        Phase SpTlcEraseResume_Erase2ndSet Normal
+        {
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_tIDLE_;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// @brief Multi Plane Tlc Erase Resume
+//-----------------------------------------------------------------------------
+Operation cMsMpTlcEraseResume
+{
+    CChain
+    {
+        Phase MpTlcEraseResume_ResumeCommand Normal
+        {
+            Task Send Data CMD_ERASE_RESUME_27h : tIDLE_tCS_tCMD_;
+        }
+        Loop (NUMPL - 0)
+        {
+            Phase MpTlcEraseResume_Erase1stSet Normal
+            {
+                RAC_LOAD_ADVANCE;
+                Task Send Data CMD_ERASE_BLOCK_60h      : tCMD_;
+                Task Send Addr MASK_C0 MASK_C1 MASK_R3  : tADDR_;
+            }
+        }
+        Phase MpTlcEraseResume_Erase2ndSet Normal
+        {
+            Task Send Data CMD_ERASE_BLOCK_D0h : tCMD_tWB_;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Enable no busy time with set feature operation
+//-----------------------------------------------------------------------------
+Operation cMsNoBusySetFeatureByLUN
+{
+    Phase NoBusySetFeature_Command0 Normal
+    {
+        RAC_LOAD_HOLD;
+        Task Send Data 5Ch C5h                                  : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tCMD_;
+        Task Send Data 56h                                      : tCMD_;
+        Task Send Data 00h                                      : tADDR_tWHR_;
+        Task Send Data 01h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command1 Normal
+    {
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tIDLE_tCS_tCMD_;
+        Task Send Data 56h                                      : tCMD_;
+        Task Send Data 03h                                      : tADDR_tWHR_;
+        Task Send Data 10h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command2 Normal
+    {
+        Task Send Data 56h                                      : tIDLE_tCS_tCMD_;
+        Task Send Data 01h 06h                                  : tADDR_;
+        Task Send Data 56h                                      : tCMD_;
+        Task Send Data FFh                                      : tADDR_tWHR_;
+        Task Send Data 01h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command3 Normal
+    {
+        Task Send Data 00h                                      : tIDLE_tCS_tCMD_;
+        Task Send Data 78h                                      : tADDR_;
+        Task Send Data EAh                                      : tCMD_tWHR2_;
+    }
+    Phase NoBusySetFeature_Command4 Normal
+    {
+        Task Send Data 57h                                      : tIDLE_tCS_tCMD_;
+        Task Send Data 78h                                      : tADDR_tWHR_;
+        Task Send Data 10h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command5 Normal
+    {
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tIDLE_tCS_tCMD_;
+        Task Send Data 56h                                      : tCMD_;
+        Task Send Data FFh                                      : tADDR_tWHR_;
+        Task Send Data 00h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command6 Normal
+    {
+        Task Send Data 56h                                      : tIDLE_tCS_tCMD_;
+        Task Send Data 03h                                      : tADDR_tWHR_;
+        Task Send Data 00h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command7 Normal
+    {
+        Task Send Data 56h                                      : tIDLE_tCS_tCMD_;
+        Task Send Data 01h                                      : tADDR_tWHR_;
+        Task Send Data 00h                                      : tSDR_ToggleDataOut;
+    }
+    Phase NoBusySetFeature_Command8 Unconditional Wait
+    {
+        Task Send Data FFh                                      : tIDLE_tCS_tCMD_tWB_tIDLE_;
+    }
+    Phase NoBusySetFeature_Wait Normal
+    {
+        Task Time TIME_1uS                                      : tIDLE_NON_DET_;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Read Retry TLC SSR
+//-----------------------------------------------------------------------------
+Operation cMsReadRetryTlcSSR
+{
+    CChain
+    {
+        Phase ReadRetryTlcSSR_ParameterSet Unconditional Wait
+        {
+            RAC_LOAD_HOLD,PhaseWaitTimePointer_GetSetFeature;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                        : tADDR_tADL_;
+            Task Send Generic Additional 1..2           : tADDR_tADL_;
+            Task Send Generic Additional 4..8           : tSDR_ToggleDataOut;
+        }
+        Phase ReadRetryTlcSSR_SetfeatureStatusCheck Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_GetSetFeature;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+        Phase ReadRetryTlcSSR_ReadRetry Unconditional Wait
+        {
+            RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+            Task Send Data CMD_SET_FEATURE_C9h          : tIDLE_tCS_tCMD_;
+            Task Send Generic Additional 2..3           : tADDR_;
+            Task Send Data CMD_READ_PAGE_00h            : tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_READ_PAGE_30h            : tCMD_tWB_tIDLE_;
+        }
+        Phase ReadRetryTlcSSR_StatusCheck_tRead Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_Read;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+        Phase ReadRetryTlcSSR_DataIn Normal
+        {
+            Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+            Task Recv User                              : tDDR_DataIn;
+        }
+        Phase ReadRetryTlcSSR_TerminateReadRetry Unconditional Wait
+        {
+            RAC_LOAD_HOLD,PhaseWaitTimePointer_GetSetFeature;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                        : tADDR_tADL_;
+            Task Send Generic Additional 1..2           : tADDR_tADL_;
+            Task Send Data 0h 0h 0h 0h                  : tSDR_ToggleDataOut;
+        }
+        Phase ReadRetryTlcSSR_TerminateStatusCheck Static Wait
+        {
+            POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_GetSetFeature;
+            Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+            Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// W/ DLA Read Retry TLC One Descriptor
+//-----------------------------------------------------------------------------
+Operation cMsReadRetryDlaTlcOneDesc
+{
+    CChain
+    {
+        Phase ReadRetryDlaTlcOneDesc_ParameterSet Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                        : tADDR_;
+            Task Send Generic Additional 1..2           : tADDR_tADL_;
+            Task Send Generic Additional 2..6           : tSDR_ToggleDataOut_SFEAT;
+        }
+        Phase ReadRetryDlaTlcOneDesc_ReadRetry Unconditional Wait
+        {
+            RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+            Task Send Data CMD_DLA_READ_26h             : tIDLE_tCS_tCMD_;
+            Task Send Generic 0..1                      : tCMD_;
+            Task Send Data CMD_READ_PAGE_00h            : tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_READ_PAGE_30h            : tCMD_tWB_tIDLE_;
+        }
+    }
+    Phase ReadRetryDlaTlcOneDesc_StatusCheck_tRead Static Wait
+    {
+        POLLING_HISTORY_ENABLE,PHASE_WAIT_TIME_ADJ_ENABLE,PhaseWaitTimePointer_1us;
+        Task Send Data CMD_READ_ENHANCED_STATUS_78h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C0 MASK_C1 MASK_R3      : tADDR_tWHR_;
+        Task Recv Status ReadyBusyCheck             : tSDR_ToggleDataIn;
+    }
+    CChain
+    {
+        Phase ReadRetryDlaTlcOneDesc_DataIn Normal
+        {
+            Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+            Task Send Addr MASK_R3                      : tADDR_;
+            Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+            Task Recv User                              : tDDR_DataIn;
+        }
+        Phase ReadRetryDlaTlcOneDesc_TerminateReadRetry Normal
+        {
+            RAC_LOAD_HOLD;
+            Task Send Data CMD_SET_FEATURE_BY_LUN_D5h   : tIDLE_tCS_tCMD_;
+            Task Send Identifier                        : tADDR_;
+            Task Send Generic Additional 1..2           : tADDR_tADL_;
+            Task Send Data 0h 0h 0h 0h                  : tSDR_ToggleDataOut_SFEAT;
+        }
+    }
+}
+//-----------------------------------------------------------------------------
+// @brief FAST IBB SCAN
+//-----------------------------------------------------------------------------
+
+Operation cMsFastIBBScan
+{
+    Phase FastIBBScan_Command0 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_FAST_BBC_61h     : tIDLE_tCS_tCMD_BBC;//tIDLE_tCS_tCMD_
+        Task Send Data CMD_FAST_BBC_40h        : tIDLE_tCS_tCMD_BBC;//tIDLE_tCS_tCMD_
+        Task Send Data CMD_FAST_BBC_8Fh        : tIDLE_tCS_tCMD_BBC;//tIDLE_tCS_tCMD_
+    }
+
+    Phase FastIBBScan_Command1 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data 55h                : tIDLE_tCS_tCMD_BBC;
+        Task Send Data FFh                      : tADDR_tADL_;
+        Task Send Data 00h                      : tSDR_LegacyDataOut;
+    }
+
+    Phase FastIBBScan_Command2 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data 55h                : tIDLE_tCS_tCMD_BBC;
+        Task Send Data 00h                      : tADDR_tADL_;
+        Task Send Data 01h                      : tSDR_LegacyDataOut;
+    }
+
+    Phase FastIBBScan_Command3 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data 55h                : tIDLE_tCS_tCMD_BBC;
+        Task Send Data 01h                      : tADDR_tADL_;
+        Task Send Data 00h                      : tSDR_LegacyDataOut;
+    }
+
+    Phase FastIBBScan_Command4 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data BBh                      : tIDLE_tCS_tCMD_BBC;
+    }
+
+    Phase FastIBBScan_Command5 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data 2Ah                : tIDLE_tCS_tCMD_BBC;
+    }
+
+    Phase FastIBBScan_Command6 Unconditional Wait
+    {
+    PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data 55h                : tIDLE_tCS_tCMD_BBC;
+        Task Send Data 01h                      : tADDR_tADL_;
+        Task Send Data 18h                      : tSDR_LegacyDataOut;
+    }
+
+    Phase FastIBBScan_Command7 Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data 00h                : tIDLE_tCS_tCMD_BBC;
+        Task Send Addr MASK_R3          : tADDR_tADL_;
+    }
+}
+
+Operation cMsBadBlock_Check
+{
+    Phase BadBlock_Check Unconditional Wait
+    {
+        RAC_LOAD_HOLD, PhaseWaitTimePointer_1us;//PhaseWaitTimePointer_Erase;
+        Task Send Data CMD_FAST_BBC_BBh            : tIDLE_tCS_tCMD_WO_IDLE1;//tIDLE_tCS_tCMD_
+    }
+
+    Phase GetFeatureSdr_StatusWait Static Wait
+    {
+        POLLING_HISTORY_ENABLE, PHASE_WAIT_TIME_ADJ_ENABLE, PHASE_WAIT_TIME_CTRL_ENABLE, PhaseWaitTimePointer_1us;//PhaseWaitTimePointer_Erase;
+        Task Send Data CMD_FAST_BBC_71h          : tIDLE_tCS_tCMD_WO_IDLE1;//tIDLE_tCS_tCMD_
+        Task Recv Status ReadyBusyAndStatusBitCheck : tSDR_LegacyDataIn_BBC;
+    }
+}
+//-----------------------------------------------------------------------------
+// @brief Distribution Read
+//-----------------------------------------------------------------------------
+Operation cMsDisRead_Mode_Entry
+{
+    Phase  Test_Mode Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_DISTRIBUTION_READ_5Ch : tIDLE_tCS_tCMD_;
+        Task Send Data CMD_DISTRIBUTION_READ_C5h : tIDLE_tCS_tCMD_;
+    }
+}
+Operation cMsDisRead_PreDis
+{
+    Phase PreDis Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_DISTRIBUTION_READ_55h                : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_C1 MASK_R0 MASK_R1 MASK_R2 MASK_R3  : tADDR_tADL_;
+        Task Send Generic 4..5                                  : tSDR_LegacyDataOut;
+    }
+}
+Operation cMsDisRead_DisToggleA
+{
+    Phase DisToggle_A Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_DISTRIBUTION_READ_BCh CMD_READ_PAGE_00h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                                     : tADDR_;
+        Task Send Data CMD_DISTRIBUTION_READ_AEh                   : tCMD_tWB_tIDLE_;
+        routine jump : Busy_StatusWait;
+    }
+}
+Operation cMsDisRead_DisToggleB
+{
+    Phase DisToggle_Ba Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_DISTRIBUTION_READ_3Dh CMD_READ_PAGE_00h : tCMD_tWB_tIDLE_;
+        routine jump : Busy_StatusWait;
+    }
+    Phase DisToggle_Bb Normal
+    {
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+        Task Recv User                              : tDDR_DataIn;
+    }
+}
+Operation cMsDisRead_DisToggleA_SLC
+{
+    Phase DisToggle_A Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_DISTRIBUTION_READ_BCh CMD_SLC_PREFIX_A2h CMD_READ_PAGE_00h : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                                                        : tADDR_;
+        Task Send Data CMD_DISTRIBUTION_READ_AEh                                      : tCMD_tWB_tIDLE_;
+        routine jump : Busy_StatusWait;
+    }
+}
+Operation cMsDisRead_DisToggleB_SLC
+{
+    Phase DisToggle_Ba Unconditional Wait
+    {
+        PRIORITY_HIGH,RAC_LOAD_HOLD,PhaseWaitTimePointer_Read;
+        Task Send Data CMD_SLC_PREFIX_A2h CMD_DISTRIBUTION_READ_3Dh CMD_READ_PAGE_00h : tCMD_tWB_tIDLE_;
+        routine jump : Busy_StatusWait;
+    }
+    Phase DisToggle_Bb Normal
+    {
+        Task Send Data CMD_CHANGE_READ_COLUMN_05h   : tIDLE_tCS_tCMD_;
+        Task Send Addr MASK_R3                      : tADDR_;
+        Task Send Data CMD_CHANGE_READ_COLUMN_E0h   : tCMD_tWHR2_;
+        Task Recv User                              : tDDR_DataIn;
+    }
+}
+//-----------------------------------------------------------------------------
+// Temperature Sensor Read 7C
+//-----------------------------------------------------------------------------
+Operation cMsTempRead7C
+{
+    Phase Temp_ReadBytes Normal
+    {
+        Task Send Data 7Ch                          : tIDLE_tCS_tCMD_tWHR_;
+        Task Recv Admin                             : tSDR_ToggleDataIn;
+    }
+}

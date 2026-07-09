@@ -1,0 +1,46 @@
+;-----------------------------------------------------------------------------
+;
+; Copyright (c) 2020 Marvell International Ltd. and its affiliates.
+; All rights reserved.
+;
+;-----------------------------------------------------------------------------
+#include "MemoryMapR8.h"
+
+;----------------------------------------------------------------------------
+; ROM layout : single linear region VS multiple scattered regions
+;----------------------------------------------------------------------------
+#define LOADER_EXE_ADDR    (HW_IDS_ADDR + 0x00100000)
+#define LOADER_MAX_SIZE    0x00300000
+
+;----------------------------------------------------------------------------
+; ROM CODE LOAD
+;----------------------------------------------------------------------------
+MEMORY_LOADER   LOADER_EXE_ADDR LOADER_MAX_SIZE
+{
+    ; Loader execution region
+    LOADER_EXE  +0
+    {
+        * (+RO)
+        * (+RW)
+        * (+ZI)
+    }
+
+    ; To get last used address
+    LOADER_USED_LAST +0  UNINIT
+    {
+        * (ld_used_last)
+    }
+    ; To check overflow
+    LOADER_LAST     (LOADER_EXE_ADDR + LOADER_MAX_SIZE - 0x800)         EMPTY -0x10
+    {
+    }
+
+    ; Set up the Stack and heap region for arm lib
+    ARM_LIB_STACK   (LOADER_EXE_ADDR + LOADER_MAX_SIZE - 0x400) ALIGN 8 EMPTY -0x400
+    {
+    }
+    ARM_LIB_HEAP    +0  EMPTY 0x400
+    {
+    }
+}
+

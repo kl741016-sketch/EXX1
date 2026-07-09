@@ -1,0 +1,199 @@
+; **********************************************************
+; (c) Copyright Kioxia Corporation 2023 All Rights Reserved.
+; Confidential.
+; **********************************************************
+#include "MemoryMapR8.h"
+#include "MemoryMapShared.h"
+
+;----------------------------------------------------------------------------
+; ROM layout : single linear region VS multiple scattered regions
+;----------------------------------------------------------------------------
+#define SBL_BASE_OFFSET    (0x00240000)  ///  Offset of SBL loaction at IDS memory
+#define SBL_EXE_ADDR       (HW_IDS_ADDR + SBL_BASE_OFFSET)              /// SBL execution base address
+#define SBL_MAX_SIZE       (0x00080000) /// Firmware configuration and init data locates at the end of IDS memory
+
+#define MEDIA_EXE_ADDR     (SBL_EXE_ADDR + SBL_MAX_SIZE)
+#define MEDIA_MAX_SIZE     (0x20000)
+
+#define IDS_LOAD_ADDR      (MEDIA_EXE_ADDR + MEDIA_MAX_SIZE)
+#define IDS_LOAD_MAX_SIZE  (HW_IDS_SIZE - SBL_BASE_OFFSET - SBL_MAX_SIZE - MEDIA_MAX_SIZE - BOOT_PARA_MAX_SIZE)
+
+#define BOOT_PARA_MAX_SIZE (0x1000)
+;----------------------------------------------------------------------------
+; ROM CODE LOAD
+;----------------------------------------------------------------------------
+
+MEMORY_SECOND_LOADER   SBL_EXE_ADDR  SBL_MAX_SIZE
+{
+    ; Loader execution region
+    SBL_EXE  +0
+    {
+        * (+RO)
+        * (+RW)
+        * (+ZI)
+    }
+
+    ; To get last used address
+    SBL_USED_LAST +0  UNINIT
+    {
+        * (ld_used_last)
+    }
+    ; To check overflow
+    SBL_LAST     (SBL_EXE_ADDR + SBL_MAX_SIZE - 0x1000)         EMPTY -0x10
+    {
+    }
+
+    ; Set up the Stack and heap region for arm lib
+    ARM_LIB_STACK   (SBL_EXE_ADDR + SBL_MAX_SIZE - 0x800) ALIGN 8 EMPTY -0x800
+    {
+    }
+    ARM_LIB_HEAP    +0  EMPTY 0x800
+    {
+    }
+}
+
+; Media init data load
+IDS_INIT_MEDIA  MEDIA_EXE_ADDR   MEDIA_MAX_SIZE
+{
+    IDS_NFID_MS_OP  +0
+    {
+        * (ids_nfid_ms_op)      ; Temporary store the NFID Micro Sequence Operation memory
+    }
+    IDS_NFID_MS_BC  +0
+    {
+        * (ids_nfid_ms_bc)      ; Temporary store the NFID Micro Sequence Bus Control Table
+    }
+
+    #if (_NAND_MODEL_ == NAND_TSB_BICS5_ETLC_512G)
+    IDS_NFID_MS_BC_WOIF  +0
+    {
+        * (ids_nfid_ms_bc_woif)      ; Temporary store the NFID Micro Sequence Bus Control Table with IF chip
+    }
+    #endif
+
+    IDS_LDPC_DATA   +0
+    {
+        * (ldpc_data)           ; Temporary store the LDPC data
+    }
+
+    ; To check IDS free load region overflow
+    IDS_INIT_MEDIA_LAST (MEDIA_EXE_ADDR + MEDIA_MAX_SIZE)    EMPTY   -0x10
+    {
+    }
+}
+ScatterAssert(LoadBase(IDS_INIT_MEDIA_LAST) < (MEDIA_EXE_ADDR + MEDIA_MAX_SIZE))
+
+; IDS load
+IDS_LOAD    IDS_LOAD_ADDR   IDS_LOAD_MAX_SIZE
+{
+    ; To get last used IDS address
+    IDS_USED_LAST      +0 UNINIT
+    {
+        * (ids_used_last);
+    }
+
+    ; To check STCM overflow
+    IDS_LAST           (IDS_LOAD_ADDR + IDS_LOAD_MAX_SIZE)    EMPTY   -0x10
+    {
+    }
+}
+
+SSPM_CODE_LOAD HW_IDS_R8_MINI_CODE_ADDR HW_SHARED_SPM_CODE_SIZE
+{
+    SSPM_CODE HW_IDS_R8_MINI_CODE_ADDR UNINIT
+    {
+        * (code_mini_sh)
+    }
+
+    ; To check SSPM overflow
+    SSPM_CODE_LAST       HW_IDS_R8_MINI_CODE_ADDR+HW_SHARED_SPM_CODE_SIZE EMPTY -0x10
+    {
+    }
+}
+;----------------------------------------------------------------------------
+; ROM TCM LOAD
+;----------------------------------------------------------------------------
+;ITCM_LOAD   ITCM_C0C0_ADDR  ITCM_C0C0_SIZE
+;{
+;    ; itcm code region
+;    ITCM_CODE   ITCM_C0C0_ADDR  ITCM_C0C0_SIZE
+;    {
+;        ;* (vector_code, +First)     ; Arm vector table
+;
+;        ;* (InRoot$$Sections)        ; All library sections that must be in a root region
+;        ;*armlib/c_* (+RO)           ; All Arm-supplied C library functions
+;        ;*armlib* (+RO)              ; All other Arm-supplied library code
+;
+;        * (itcm_code)
+;
+;        ;.ANY (+RO)
+;    }
+;
+;    ; itcm data region
+;    ITCM_DATA   +0
+;    {
+;        * (itcm_data_ro)
+;        * (itcm_data)
+;    }
+;
+;    ; itcm data UI region
+;    ITCM_DATA_UI +0 UNINIT
+;    {
+;        * (itcm_data_ui)
+;    }
+;
+;    ; To get last used ITCM address
+;    ITCM_USED_LAST  +0  UNINIT
+;    {
+;        * (itcm_used_last)
+;    }
+;}
+
+;----------------------------------------------------------------------------
+; DATA TCM LOAD
+;----------------------------------------------------------------------------
+DTCM_LOAD   DTCM_C0C0_BOOT_START  DTCM_COCO_BOOT_SIZE
+{
+    ;DTCM_CODE   DTCM_C0C0_ADDR
+    ;{
+    ;    * (dtcm_code)
+    ;}
+
+    ; Fast data region
+    DTCM_DATA   +0
+    {
+        ;* (dtcm_data_ro)
+        * (dtcm_data)
+
+        ;* (+RW, +ZI)
+    }
+
+    ;DTCM_DATA_UI    +0  UNINIT
+    ;{
+    ;    * (dtcm_data_ui)
+    ;}
+
+
+    ; To get last used DTCM address
+    DTCM_USED_LAST  +0 UNINIT
+    {
+        * (dtcm_used_last)
+    }
+
+    ; To check DTCM overflow
+    DTCM_LAST       DTCM_C0C0_ADDR + DTCM_C0C0_SIZE EMPTY -0x10
+    {
+    }
+}
+
+;----------------------------------------------------------------------------
+; Symbols in these memory will be removed completely by the build process.
+;----------------------------------------------------------------------------
+;FIRMWAREINFO    0xFF000000  0x00001000
+;FIRMWAREINFO    ImageLimit(SBL_EXE)
+;{
+;    FW_INFO_DATA +0
+;    {
+;        * (fw_info_data)
+;    }
+;}

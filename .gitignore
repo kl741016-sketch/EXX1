@@ -1,0 +1,9 @@
+Bin/
+*.pyc
+_out/
+TimHeader
+*.log
+*.json
+*.htm
+.tag*
+Print.h
